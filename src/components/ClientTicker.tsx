@@ -1,55 +1,74 @@
 import React from 'react';
-import { Building2, Shield, Award, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
 
-const clients = [
-  { name: "DSM B2C Business MANDI", category: "Nutrition & FMCG" },
-  { name: "Tinctura Colour", category: "Manufacturing & Chemicals" },
-  { name: "My Car My Ride", category: "Automotive & Fleet" },
-  { name: "AMA Ahmedabad", category: "Management Association" },
-  { name: "Gujarat Engineering Corp", category: "Industrial Solutions" },
-  { name: "Zenith Retail Group", category: "Retail & Distribution" },
-  { name: "Apex Logistics India", category: "Supply Chain" },
-  { name: "Veda Health & Wellness", category: "Healthcare & Ayurveda" },
-  { name: "Orbit FinTech Global", category: "Financial Services" },
-  { name: "Surat Textile Innovators", category: "Apparel & Textiles" }
+const clientLogos = Array.from({ length: 16 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, '0');
+  return `/images/clients/client-${num}.png`;
+});
+
+const notableEngagements = [
+  'Apple Inc (West India)',
+  'Adani Solar & Power',
+  'Reliance Retail',
+  'Ahmedabad Management Association (AMA)',
+  'OLX Cash My Car',
+  'Volansys',
+  'OmniMD',
+  'DSM B2C BusinessMANDI',
+  'Tinctura Colour',
+  'Nutan Nagarik Sahakari Bank',
+  'MICA Ahmedabad',
+  'NL Dalmia Institute',
+  'GLS University',
+  'Amity University',
+  'IIMM Ahmedabad',
 ];
 
 export default function ClientTicker() {
   return (
     <section className="py-16 bg-white border-y border-slate-200/80 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
-          Trusted by 75+ Leading Organizations, Industry Associations & Fast-Growth SMEs
-        </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center space-y-2">
+        <span className="eyebrow-orange justify-center">Our Clients &amp; Engagements</span>
+        <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900">
+          Adding Value to 75+ Organizations, Corporates &amp; Academic Institutions
+        </h3>
       </div>
 
-      {/* Infinite Scrolling Marquee */}
-      <div className="relative w-full overflow-hidden">
-        {/* Left and Right Fade Gradients */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+      {/* Real Client Logos Marquee */}
+      <div className="relative w-full overflow-hidden mb-8">
+        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-        <div className="animate-marquee flex items-center gap-6 py-2">
-          {/* Double array for seamless loop */}
-          {[...clients, ...clients].map((client, idx) => (
+        <div className="animate-marquee flex items-center gap-4 py-2">
+          {[...clientLogos, ...clientLogos].map((src, idx) => (
             <div
               key={idx}
-              className="flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 shadow-sm shrink-0 hover:border-blue-300 hover:bg-blue-50/50 transition-colors"
+              className="w-36 h-20 rounded-xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-center p-3 shrink-0 hover:border-[#28c2ff] hover:bg-white transition-all"
             >
-              <div className="w-8 h-8 rounded-xl bg-blue-100/80 text-blue-700 flex items-center justify-center font-bold text-xs">
-                {client.name.charAt(0)}
-              </div>
-              <div>
-                <span className="text-sm font-extrabold text-slate-800 tracking-tight block">
-                  {client.name}
-                </span>
-                <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">
-                  {client.category}
-                </span>
+              <div className="relative w-full h-full">
+                <Image
+                  src={src}
+                  alt={`Client partner logo ${(idx % clientLogos.length) + 1}`}
+                  fill
+                  sizes="120px"
+                  className="object-contain"
+                />
               </div>
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Notable Organizations Pill Strip */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-2">
+        {notableEngagements.map((name) => (
+          <span
+            key={name}
+            className="px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700"
+          >
+            {name}
+          </span>
+        ))}
       </div>
     </section>
   );

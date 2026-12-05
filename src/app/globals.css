@@ -5,20 +5,20 @@
     --font-display: var(--font-display), 'Outfit', sans-serif;
     --font-sans: var(--font-sans), 'Inter', sans-serif;
 
-    /* User Requested Brand Palette */
+    /* Hone ST Brand Palette */
     --brand-orange: #e16922;
     --brand-orange-hover: #c95919;
     --brand-orange-light: #fef4ee;
-    
+
     --brand-cyan: #28c2ff;
-    --brand-cyan-hover: #0fb2f2;
+    --brand-cyan-dark: #0284c7;
     --brand-cyan-light: #eefaff;
 
-    /* Light Theme Foundations */
+    /* Clean Light Surfaces */
     --bg-page: #f8fafc;
     --bg-surface: #ffffff;
     --bg-muted: #f1f5f9;
-    
+
     --slate-950: #020617;
     --slate-900: #0f172a;
     --slate-800: #1e293b;
@@ -75,17 +75,6 @@ h1, h2, h3, h4, h5, h6 {
   background: #94a3b8;
 }
 
-/* Rolling Banner Zoom Animation */
-@keyframes kenBurns {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
-
-.animate-ken-burns {
-  animation: kenBurns 18s ease-in-out infinite;
-}
-
 /* Marquee Animation */
 @keyframes marquee {
   0% { transform: translateX(0%); }
@@ -95,60 +84,90 @@ h1, h2, h3, h4, h5, h6 {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 35s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Floating animation */
-@keyframes floatGentle {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: floatGentle 5s ease-in-out infinite;
-}
-
-/* Gradient Utilities with #e16922 and #28c2ff */
+/* Brand Gradient Text Utilities */
 .gradient-text-orange {
   background: linear-gradient(135deg, #e16922 0%, #f97316 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.gradient-text-cyan {
+.gradient-text-cyan,
+.gradient-text-blue {
   background: linear-gradient(135deg, #0284c7 0%, #28c2ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.gradient-text-brand {
-  background: linear-gradient(135deg, #e16922 0%, #ff8c42 50%, #28c2ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Clean Section Eyebrows (Replaces repetitive pill badges) */
+.eyebrow-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #e16922;
+}
+.eyebrow-orange::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #e16922;
 }
 
-/* Glassmorphic Navbar for Light Theme */
-.glass-nav-light {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+.eyebrow-cyan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #0284c7;
+}
+.eyebrow-cyan::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #28c2ff;
 }
 
-/* Card Luxury Treatment */
-.card-rds {
+/* Refined Architectural Card Treatment */
+.card-rds,
+.card-clean {
   background: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card-rds:hover {
-  transform: translateY(-4px);
-  border-color: rgba(40, 194, 255, 0.5);
-  box-shadow: 0 20px 40px -12px rgba(225, 105, 34, 0.12);
+.card-rds:hover,
+.card-clean:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.1);
+}
+
+/* Book Cover Frame Presentation */
+.book-frame {
+  position: relative;
+  border-radius: 0.5rem 0.875rem 0.875rem 0.5rem;
+  box-shadow:
+    -4px 0 0 #e2e8f0,
+    -5px 0 0 #cbd5e1,
+    0 14px 28px -8px rgba(15, 23, 42, 0.18);
 }

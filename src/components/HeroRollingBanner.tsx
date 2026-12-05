@@ -3,25 +3,23 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { 
-  ArrowRight, 
-  ArrowUpRight, 
-  ChevronLeft, 
-  ChevronRight, 
-  Sparkles, 
-  CheckCircle2, 
-  ShieldCheck,
-  Zap,
-  Play
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface Slide {
   id: number;
+  label: string;
   tagline: string;
   title: string;
   highlightText: string;
   subtext: string;
   image: string;
+  imageCaption: string;
   ctaText: string;
   ctaLink: string;
   ctaSecondaryText: string;
@@ -33,60 +31,67 @@ interface Slide {
 const slides: Slide[] = [
   {
     id: 1,
-    tagline: "Next-Gen Digital Transformation",
-    title: "Innovative Digital Solutions for a",
-    highlightText: "Connected World.",
-    subtext: "Unifying autonomous AI agent workflows, sub-second Next.js web architectures, and generative search dominance (GEO/AEO) to engineer exponential enterprise growth.",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop",
-    ctaText: "Explore Digital Suite",
-    ctaLink: "/digital",
-    ctaSecondaryText: "Get Free Digital Audit",
-    ctaSecondaryLink: "/digital#audit",
-    features: ["Autonomous AI Agents", "Sub-0.8s Page Speed", "Generative Engine Search (GEO)"],
-    statsBadge: { value: "10x", label: "Automation Velocity" }
+    label: 'Bhagavad Gita',
+    tagline: 'हर घर गीता • Ancient Wisdom for Holistic Living',
+    title: 'Shrimad Bhagavad Gita:',
+    highlightText: 'Discover the Arjuna in You',
+    subtext:
+      'More than a 5,000-year-old dialogue between Seeker and Guru — a practical manual for leading life by DESIGN and not DEFAULT. Simplifying reading, chanting, and daily application for organizations and families.',
+    image: '/images/gallery/workshop-3.jpeg',
+    imageCaption: 'Live Bhagavad Gita Chanting Session at Our Ahmedabad Training Centre',
+    ctaText: 'Explore Bhagavad Gita',
+    ctaLink: '/bhagavad-gita',
+    ctaSecondaryText: 'Our Books & 50% CSR Cause',
+    ctaSecondaryLink: '/our-books',
+    features: [
+      'Signature Program: Discover the Arjuna in You',
+      'Free In-Person & YouTube Chanting Tutorials',
+      'Programs for Corporates, Youth & Children',
+    ],
+    statsBadge: { value: '25,000+', label: 'Individuals Touched' },
   },
   {
     id: 2,
-    tagline: "Best Business Consultant in Ahmedabad",
-    title: "Strategic Boardroom Advisory:",
-    highlightText: "From Startup to Scale-Up.",
-    subtext: "Mentoring enterprises with battle-tested systems, process re-engineering, and unit-economic clarity. Turn operational hesitation into predictable multi-million-dollar revenue.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop",
-    ctaText: "Consulting Framework",
-    ctaLink: "/#services",
-    ctaSecondaryText: "Book Free Diagnostic",
-    ctaSecondaryLink: "/#contact-cta",
-    features: ["Process & SOP Standardization", "Executive Decision Systems", "Capital Readiness"],
-    statsBadge: { value: "75+", label: "Enterprises Scaled" }
+    label: 'Business Consulting',
+    tagline: 'From Start Up to Scale Up',
+    title: 'Business Consulting for',
+    highlightText: 'Sustainable Scale-Up',
+    subtext:
+      'Mentoring entrepreneurs, SMEs, and enterprises (INR 50 Cr. to INR 500 Cr.) to grow BECAUSE of systems and processes — not IN SPITE of them. Reviewing processes, streamlining operations, and executing to the last mile.',
+    image: '/images/curated/business-strategy.jpg',
+    imageCaption: 'Strategic Planning, Process Alignment & Last-Mile RTM / GTM Execution',
+    ctaText: 'Explore Business Consulting',
+    ctaLink: '/business-consulting',
+    ctaSecondaryText: 'Get in Touch',
+    ctaSecondaryLink: '/contact',
+    features: [
+      'Strategic Planning & Brand Intent',
+      'Robust RTM / GTM Last-Mile Execution',
+      'Operations & Organizational Development',
+    ],
+    statsBadge: { value: '75+', label: 'Organizations Mentored' },
   },
   {
     id: 3,
-    tagline: "Ancient Wisdom for Modern Corporate Excellence",
-    title: "Timeless Leadership Masterclass:",
-    highlightText: "Discover Arjuna in You.",
-    subtext: "Decoded from Chapter 18 of the Shrimad Bhagavad Gita by Mr. Prasun Kundu. Conquering decision fatigue, hesitation, and anxiety to lead life by DESIGN, not DEFAULT.",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop",
-    ctaText: "Discover Arjuna Program",
-    ctaLink: "/#arjuna-program",
-    ctaSecondaryText: "Free Chanting Sessions",
-    ctaSecondaryLink: "/about#centre",
-    features: ["Chapter 18 Executive Synthesis", "Free Chanting at Ahmedabad Hub", "Diction & Sound Mastery"],
-    statsBadge: { value: "25k+", label: "Seekers & Leaders" }
+    label: 'Corporate Training',
+    tagline: '100+ Years Collective Corporate Experience',
+    title: 'Experiential Trainings for',
+    highlightText: 'Higher Ownership',
+    subtext:
+      'Customized workshops built on thorough Training Need Identification (TNI) — connecting management theory with practical on-ground execution across Sales & Marketing, Leadership, Soft Skills, and Public Speaking.',
+    image: '/images/centre/centre-1.png',
+    imageCaption: 'State-of-the-Art Training Centre at Titanium Business Park, Ahmedabad',
+    ctaText: 'Explore Corporate Training',
+    ctaLink: '/corporate-training',
+    ctaSecondaryText: 'Visit Training Centre',
+    ctaSecondaryLink: '/corporate-training#training-centre',
+    features: [
+      'Training Need Identification (TNI) Approach',
+      'Sales, Leadership & Soft Skills Bouquet',
+      '75" Smart Board & 25+ Seat Training Centre',
+    ],
+    statsBadge: { value: '100+ Yrs', label: 'Faculty Experience' },
   },
-  {
-    id: 4,
-    tagline: "100+ Years Faculty Pedigree",
-    title: "Experiential Corporate Training:",
-    highlightText: "Training Need Identification.",
-    subtext: "Tailored boardroom workshops that connect theoretical management with experiential on-the-ground performance. Transforming sales, negotiations, and workplace culture.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop",
-    ctaText: "Explore Training Modules",
-    ctaLink: "/#services",
-    ctaSecondaryText: "Request TNI Proposal",
-    ctaSecondaryLink: "/#contact-cta",
-    features: ["TNI-Based Curriculums", "Boardroom Roleplay Labs", "State-of-the-Art Training Centre"],
-    statsBadge: { value: "100+", label: "Faculty Yrs Pedigree" }
-  }
 ];
 
 export default function HeroRollingBanner() {
@@ -105,92 +110,49 @@ export default function HeroRollingBanner() {
     if (isPaused) return;
     const timer = setInterval(() => {
       nextSlide();
-    }, 6000);
+    }, 6500);
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
 
   const slide = slides[current];
 
   return (
-    <section 
-      className="relative w-full h-[620px] sm:h-[680px] lg:h-[750px] overflow-hidden flex items-center bg-white"
+    <section
+      className="relative w-full bg-white border-b border-slate-200/80"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background Photographic Slides with Ken Burns transition */}
-      {slides.map((s, idx) => (
-        <div
-          key={s.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === current ? 'opacity-100 z-0' : 'opacity-0 -z-10'
-          }`}
-        >
-          <Image
-            src={s.image}
-            alt={s.title}
-            fill
-            priority={idx === 0}
-            className={`object-cover ${idx === current ? 'animate-ken-burns' : ''}`}
-            sizes="100vw"
-          />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left 7 Cols: Crisp Typography & Actions */}
+          <div className="lg:col-span-7 space-y-6">
+            <span className="eyebrow-orange">{slide.tagline}</span>
 
-          {/* Light Theme High-Legibility Gradient Overlays */}
-          <div className="absolute inset-0 bg-white/75 sm:bg-white/60 backdrop-blur-[2px]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 sm:via-white/75 to-transparent w-full lg:w-3/4" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-white/40" />
-        </div>
-      ))}
-
-      {/* Decorative Brand Color Blobs */}
-      <div className="absolute top-20 right-10 w-96 h-96 bg-[#28c2ff]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#e16922]/15 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Foreground Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Text Block */}
-          <div className="lg:col-span-8 space-y-6">
-            
-            {/* Tagline with Orange Horizontal Rule (matching Helpful-Kashata) */}
-            <div className="inline-flex items-center gap-3">
-              <span className="w-12 h-[3px] bg-[#e16922] inline-block rounded-full shrink-0" />
-              <span className="text-[#e16922] font-display font-extrabold uppercase tracking-widest text-xs sm:text-sm">
-                {slide.tagline}
-              </span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-black text-slate-950 leading-[1.08] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 leading-[1.1] tracking-tight">
               {slide.title}{' '}
-              <span className="text-[#e16922] relative inline-block">
-                {slide.highlightText}
-                <span className="absolute left-0 bottom-1 w-full h-1 bg-[#28c2ff]/30 rounded-full" />
-              </span>
+              <span className="text-[#e16922]">{slide.highlightText}</span>
             </h1>
 
-            {/* Subtext */}
-            <p className="text-base sm:text-lg lg:text-xl text-slate-700 leading-relaxed max-w-2xl font-normal">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
               {slide.subtext}
             </p>
 
-            {/* Bullet Highlights with Cyan Checkmarks */}
-            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
-              {slide.features.map((feat, i) => (
-                <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
-                  <div className="w-4 h-4 rounded-full bg-[#28c2ff]/20 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0284c7]" />
-                  </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              {slide.features.map((feat) => (
+                <li
+                  key={feat}
+                  className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
                   <span>{feat}</span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            {/* Dual CTA Buttons (Orange Primary + Cyan Accent Secondary) */}
-            <div className="pt-3 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
                 href={slide.ctaLink}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-display font-bold text-sm text-white bg-[#e16922] hover:bg-[#c95919] shadow-xl shadow-[#e16922]/25 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-display font-bold text-sm text-white bg-[#e16922] hover:bg-[#c95919] shadow-md shadow-[#e16922]/20 transition-all"
               >
                 <span>{slide.ctaText}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -198,97 +160,112 @@ export default function HeroRollingBanner() {
 
               <Link
                 href={slide.ctaSecondaryLink}
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-slate-900 bg-white hover:bg-slate-50 border-2 border-[#28c2ff] shadow-sm transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-display font-bold text-sm text-slate-800 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#0284c7] transition-all"
               >
                 <span>{slide.ctaSecondaryText}</span>
                 <ArrowUpRight className="w-4 h-4 text-[#0284c7]" />
               </Link>
             </div>
-
           </div>
 
-          {/* Right Floating Stat Badge & Preview Graphic */}
-          <div className="lg:col-span-4 hidden lg:flex flex-col items-end justify-center">
-            
-            <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-md border-2 border-[#28c2ff]/30 shadow-2xl space-y-4 max-w-xs animate-float">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#e16922]">
-                  Pillar 0{slide.id} of 0{slides.length}
-                </span>
-                <div className="w-2.5 h-2.5 rounded-full bg-[#28c2ff] animate-ping" />
+          {/* Right 5 Cols: Unwashed, Vibrant Framed Photography */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-lg">
+              <div className="relative aspect-[16/11] w-full">
+                {slides.map((s, idx) => (
+                  <div
+                    key={s.id}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                      idx === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                    }`}
+                  >
+                    <Image
+                      src={s.image}
+                      alt={s.highlightText}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
               </div>
 
-              <div>
-                <div className="text-4xl font-display font-black text-slate-950">
-                  {slide.statsBadge.value}
+              {/* Clean Bottom Info Strip */}
+              <div className="p-4 sm:p-5 bg-white border-t border-slate-200/80 flex items-center justify-between gap-4">
+                <p className="text-xs font-medium text-slate-600 leading-snug">
+                  {slide.imageCaption}
+                </p>
+                <div className="text-right shrink-0 pl-4 border-l border-slate-200">
+                  <div className="text-xl font-display font-black text-[#e16922] leading-none">
+                    {slide.statsBadge.value}
+                  </div>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-1">
+                    {slide.statsBadge.label}
+                  </div>
                 </div>
-                <div className="text-xs font-bold text-slate-600 uppercase tracking-wider mt-0.5">
-                  {slide.statsBadge.label}
-                </div>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600">
-                <span className="font-bold text-slate-900 block mb-0.5">Ahmedabad Hub &bull; Global Scale</span>
-                Empowering 75+ organizations since 2018.
               </div>
             </div>
-
           </div>
-
         </div>
 
-        {/* Bottom Rolling Controls: Progress Lines & Arrows (Inspired by Helpful-Kashata) */}
-        <div className="mt-12 pt-6 border-t border-slate-300/60 flex items-center justify-between gap-4">
-          
-          {/* Slide Progress Lines */}
-          <div className="flex items-center gap-3">
+        {/* Slide Switcher Bar */}
+        <div className="mt-10 pt-6 border-t border-slate-200/80 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 sm:gap-6">
             {slides.map((s, idx) => (
               <button
                 key={s.id}
                 onClick={() => setCurrent(idx)}
-                className="group flex flex-col gap-1 text-left cursor-pointer"
-                aria-label={`Jump to slide ${idx + 1}`}
+                className="group flex flex-col gap-1.5 text-left cursor-pointer"
+                aria-label={`Jump to ${s.label}`}
               >
                 <div className="flex items-center gap-2">
-                  <span className={`text-[11px] font-display font-black tracking-wider transition-colors ${
-                    idx === current ? 'text-[#e16922]' : 'text-slate-400 group-hover:text-slate-700'
-                  }`}>
+                  <span
+                    className={`text-xs font-display font-black transition-colors ${
+                      idx === current
+                        ? 'text-[#e16922]'
+                        : 'text-slate-400 group-hover:text-slate-700'
+                    }`}
+                  >
                     0{s.id}
                   </span>
-                  <span className="hidden md:inline text-[11px] font-bold text-slate-600">
-                    {s.tagline.split(' ')[0]}
+                  <span
+                    className={`hidden sm:inline text-xs font-semibold transition-colors ${
+                      idx === current ? 'text-slate-900' : 'text-slate-500'
+                    }`}
+                  >
+                    {s.label}
                   </span>
                 </div>
-                
-                <div className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === current 
-                    ? 'w-16 sm:w-24 bg-gradient-to-r from-[#e16922] to-[#28c2ff]' 
-                    : 'w-8 bg-slate-300 group-hover:bg-slate-400'
-                }`} />
+
+                <div
+                  className={`h-1 rounded-full transition-all duration-300 ${
+                    idx === current
+                      ? 'w-16 sm:w-24 bg-[#e16922]'
+                      : 'w-8 bg-slate-200 group-hover:bg-slate-300'
+                  }`}
+                />
               </button>
             ))}
           </div>
 
-          {/* Navigation Arrow Circles */}
           <div className="flex items-center gap-2">
             <button
               onClick={prevSlide}
-              className="w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-700 hover:border-[#e16922] hover:text-[#e16922] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#e16922] hover:text-[#e16922] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Previous slide"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={nextSlide}
-              className="w-11 h-11 rounded-full bg-white border border-slate-300 text-slate-700 hover:border-[#28c2ff] hover:text-[#0284c7] shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Next slide"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
-
         </div>
-
       </div>
     </section>
   );

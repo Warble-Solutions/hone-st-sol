@@ -1,0 +1,50 @@
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function proxy(request: NextRequest) {
+  const hostHeader = request.headers.get('host') || '';
+  const [hostnameRaw, port] = hostHeader.split(':');
+  const hostname = hostnameRaw.toLowerCase();
+  const { pathname, search } = request.nextUrl;
+
+  const isDigitalHost =
+    hostname === 'digital.honestsol.com' || hostname.startsWith('digital.');
+
+  if (isDigitalHost) {
+    // Keep URLs on digital.* clean (e.g., digital.honestsol.com/ instead of /digital)
+    if (pathname === '/digital' || pathname.startsWith('/digital/')) {
+      const cleanPath = pathname.slice('/digital'.length) || '/';
+      return NextResponse.redirect(new URL(`${cleanPath}${search}`, request.url));
+    }
+
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = `/digital${pathname === '/' ? '' : pathname}`;
+    return NextResponse.rewrite(rewriteUrl);
+  }
+
+  // On the main host, redirect /digital/* requests to the digital subdomain
+  if (pathname === '/digital' || pathname.startsWith('/digital/')) {
+    const cleanPath = pathname.slice('/digital'.length) || '/';
+    if (hostname.endsWith('honestsol.com')) {
+      return NextResponse.redirect(
+        `https://digital.honestsol.com${cleanPath}${search}`,
+        308
+      );
+    }
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      const portSuffix = port ? `:${port}` : '';
+      return NextResponse.redirect(
+        `http://digital.localhost${portSuffix}${cleanPath}${search}`,
+        307
+      );
+    }
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: [
+    '/((?!api|_next/static|_next/image|favicon\\.ico|logo/|images/|brochures/|.*\\..*$).*)',
+  ],
+};
