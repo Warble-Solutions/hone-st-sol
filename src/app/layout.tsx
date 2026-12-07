@@ -17,9 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  icons: {
-    icon: '/logo/hone-ST-logo.webp',
-  },
+  applicationName: 'Hone ST Solutions',
 };
 
 export default function RootLayout({

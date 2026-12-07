@@ -5,10 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  CheckCircle2,
 } from 'lucide-react';
 
 interface Slide {
@@ -19,12 +17,10 @@ interface Slide {
   highlightText: string;
   subtext: string;
   image: string;
-  imageCaption: string;
   ctaText: string;
   ctaLink: string;
   ctaSecondaryText: string;
   ctaSecondaryLink: string;
-  features: string[];
   statsBadge: { value: string; label: string };
 }
 
@@ -32,65 +28,47 @@ const slides: Slide[] = [
   {
     id: 1,
     label: 'Bhagavad Gita',
-    tagline: 'हर घर गीता • Ancient Wisdom for Holistic Living',
-    title: 'Shrimad Bhagavad Gita:',
-    highlightText: 'Discover the Arjuna in You',
+    tagline: 'हर घर गीता • Practical Wisdom for Everyday Life',
+    title: 'Discover the',
+    highlightText: 'Arjuna in You',
     subtext:
-      'More than a 5,000-year-old dialogue between Seeker and Guru — a practical manual for leading life by DESIGN and not DEFAULT. Simplifying reading, chanting, and daily application for organizations and families.',
-    image: '/images/gallery/workshop-3.jpeg',
-    imageCaption: 'Live Bhagavad Gita Chanting Session at Our Ahmedabad Training Centre',
+      'Making Shrimad Bhagavad Gita easy to read, chant, and practice for working professionals, students, and families through our books, corporate workshops, and free chanting classes in Ahmedabad.',
+    image: '/images/gallery/live-session-06.jpg',
     ctaText: 'Explore Bhagavad Gita',
     ctaLink: '/bhagavad-gita',
-    ctaSecondaryText: 'Our Books & 50% CSR Cause',
-    ctaSecondaryLink: '/our-books',
-    features: [
-      'Signature Program: Discover the Arjuna in You',
-      'Free In-Person & YouTube Chanting Tutorials',
-      'Programs for Corporates, Youth & Children',
-    ],
-    statsBadge: { value: '25,000+', label: 'Individuals Touched' },
+    ctaSecondaryText: 'Browse Programs',
+    ctaSecondaryLink: '/programs',
+    statsBadge: { value: '25,000+', label: 'People Reached' },
   },
   {
     id: 2,
     label: 'Business Consulting',
-    tagline: 'From Start Up to Scale Up',
-    title: 'Business Consulting for',
-    highlightText: 'Sustainable Scale-Up',
+    tagline: 'From Start Up to Scale Up • INR 50 Cr – 500 Cr',
+    title: 'Systems for',
+    highlightText: 'Steady Business Growth',
     subtext:
-      'Mentoring entrepreneurs, SMEs, and enterprises (INR 50 Cr. to INR 500 Cr.) to grow BECAUSE of systems and processes — not IN SPITE of them. Reviewing processes, streamlining operations, and executing to the last mile.',
-    image: '/images/curated/business-strategy.jpg',
-    imageCaption: 'Strategic Planning, Process Alignment & Last-Mile RTM / GTM Execution',
-    ctaText: 'Explore Business Consulting',
+      'We review processes rather than blaming people, helping growing companies put clear SOPs, sales discipline, and last-mile RTM and GTM execution in place.',
+    image: '/images/digital-work/case-b2b-boardroom.jpg',
+    ctaText: 'Business Consulting',
     ctaLink: '/business-consulting',
-    ctaSecondaryText: 'Get in Touch',
+    ctaSecondaryText: 'Contact Us',
     ctaSecondaryLink: '/contact',
-    features: [
-      'Strategic Planning & Brand Intent',
-      'Robust RTM / GTM Last-Mile Execution',
-      'Operations & Organizational Development',
-    ],
-    statsBadge: { value: '75+', label: 'Organizations Mentored' },
+    statsBadge: { value: '75+', label: 'Organizations' },
   },
   {
     id: 3,
     label: 'Corporate Training',
-    tagline: '100+ Years Collective Corporate Experience',
-    title: 'Experiential Trainings for',
-    highlightText: 'Higher Ownership',
+    tagline: '100+ Years Collective Faculty Experience',
+    title: 'Practical',
+    highlightText: 'Corporate Training',
     subtext:
-      'Customized workshops built on thorough Training Need Identification (TNI) — connecting management theory with practical on-ground execution across Sales & Marketing, Leadership, Soft Skills, and Public Speaking.',
-    image: '/images/centre/centre-1.png',
-    imageCaption: 'State-of-the-Art Training Centre at Titanium Business Park, Ahmedabad',
-    ctaText: 'Explore Corporate Training',
+      'Workshops built around your team’s real needs in Sales, Marketing, Leadership, and Soft Skills, conducted at your workplace or at our Ahmedabad Training Centre.',
+    image: '/images/gallery/omnimd-interactive-qa.jpg',
+    ctaText: 'Corporate Training',
     ctaLink: '/corporate-training',
-    ctaSecondaryText: 'Visit Training Centre',
-    ctaSecondaryLink: '/corporate-training#training-centre',
-    features: [
-      'Training Need Identification (TNI) Approach',
-      'Sales, Leadership & Soft Skills Bouquet',
-      '75" Smart Board & 25+ Seat Training Centre',
-    ],
-    statsBadge: { value: '100+ Yrs', label: 'Faculty Experience' },
+    ctaSecondaryText: 'Training Centre',
+    ctaSecondaryLink: '/training-center',
+    statsBadge: { value: '100+ Yrs', label: 'Industry Experience' },
   },
 ];
 
@@ -122,37 +100,25 @@ export default function HeroRollingBanner() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left 7 Cols: Crisp Typography & Actions */}
-          <div className="lg:col-span-7 space-y-6">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-18 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left 5 Cols */}
+          <div className="lg:col-span-5 space-y-6">
             <span className="eyebrow-orange">{slide.tagline}</span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 leading-[1.1] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-display font-black text-slate-950 leading-[1.06] tracking-tight">
               {slide.title}{' '}
-              <span className="text-[#e16922]">{slide.highlightText}</span>
+              <span className="text-[#e16922] block">{slide.highlightText}</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
               {slide.subtext}
             </p>
-
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              {slide.features.map((feat) => (
-                <li
-                  key={feat}
-                  className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
 
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
                 href={slide.ctaLink}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-display font-bold text-sm text-white bg-[#e16922] hover:bg-[#c95919] shadow-md shadow-[#e16922]/20 transition-all"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-display font-bold text-sm text-white bg-[#e16922] hover:bg-[#c95919] shadow-md shadow-[#e16922]/20 transition-all"
               >
                 <span>{slide.ctaText}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -160,18 +126,17 @@ export default function HeroRollingBanner() {
 
               <Link
                 href={slide.ctaSecondaryLink}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-display font-bold text-sm text-slate-800 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#0284c7] transition-all"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-slate-800 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#0284c7] transition-all"
               >
                 <span>{slide.ctaSecondaryText}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#0284c7]" />
               </Link>
             </div>
           </div>
 
-          {/* Right 5 Cols: Unwashed, Vibrant Framed Photography */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-lg">
-              <div className="relative aspect-[16/11] w-full">
+          {/* Right 7 Cols */}
+          <div className="lg:col-span-7">
+            <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xl">
+              <div className="relative aspect-[16/10] w-full">
                 {slides.map((s, idx) => (
                   <div
                     key={s.id}
@@ -184,25 +149,20 @@ export default function HeroRollingBanner() {
                       alt={s.highlightText}
                       fill
                       priority={idx === 0}
-                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      sizes="(max-width: 1024px) 100vw, 60vw"
                       className="object-cover"
                     />
                   </div>
                 ))}
-              </div>
 
-              {/* Clean Bottom Info Strip */}
-              <div className="p-4 sm:p-5 bg-white border-t border-slate-200/80 flex items-center justify-between gap-4">
-                <p className="text-xs font-medium text-slate-600 leading-snug">
-                  {slide.imageCaption}
-                </p>
-                <div className="text-right shrink-0 pl-4 border-l border-slate-200">
-                  <div className="text-xl font-display font-black text-[#e16922] leading-none">
+                {/* Stat Pill */}
+                <div className="absolute bottom-5 right-5 z-20 px-5 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg flex items-center gap-3.5">
+                  <span className="text-2xl sm:text-3xl font-display font-black text-[#e16922] leading-none">
                     {slide.statsBadge.value}
-                  </div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-1">
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 leading-tight">
                     {slide.statsBadge.label}
-                  </div>
+                  </span>
                 </div>
               </div>
             </div>
@@ -210,13 +170,13 @@ export default function HeroRollingBanner() {
         </div>
 
         {/* Slide Switcher Bar */}
-        <div className="mt-10 pt-6 border-t border-slate-200/80 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 sm:gap-6">
+        <div className="mt-12 pt-6 border-t border-slate-200/80 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-5 sm:gap-8">
             {slides.map((s, idx) => (
               <button
                 key={s.id}
                 onClick={() => setCurrent(idx)}
-                className="group flex flex-col gap-1.5 text-left cursor-pointer"
+                className="group flex flex-col gap-2 text-left cursor-pointer"
                 aria-label={`Jump to ${s.label}`}
               >
                 <div className="flex items-center gap-2">
@@ -230,39 +190,38 @@ export default function HeroRollingBanner() {
                     0{s.id}
                   </span>
                   <span
-                    className={`hidden sm:inline text-xs font-semibold transition-colors ${
-                      idx === current ? 'text-slate-900' : 'text-slate-500'
+                    className={`hidden sm:inline text-sm font-bold transition-colors ${
+                      idx === current ? 'text-slate-950' : 'text-slate-500'
                     }`}
                   >
                     {s.label}
                   </span>
                 </div>
-
                 <div
                   className={`h-1 rounded-full transition-all duration-300 ${
                     idx === current
-                      ? 'w-16 sm:w-24 bg-[#e16922]'
-                      : 'w-8 bg-slate-200 group-hover:bg-slate-300'
+                      ? 'w-20 sm:w-28 bg-[#e16922]'
+                      : 'w-10 bg-slate-200 group-hover:bg-slate-300'
                   }`}
                 />
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={prevSlide}
-              className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#e16922] hover:text-[#e16922] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#e16922] hover:text-[#e16922] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Previous slide"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={nextSlide}
-              className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Next slide"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>

@@ -30,11 +30,11 @@ export default function SignatureProgram() {
               </h2>
 
               <p className="text-base text-slate-700 leading-relaxed">
-                Today organizations are facing challenges with regard to Ownership, Leadership, Communication, Values, Speed, Integrity, Negotiation, Productivity, and Excellence in Execution. Shrimad Bhagavad Gita has a solution to all of these challenges — guiding the Arjuna within us to remain focused, perform righteous duties, and emerge as a virtuous winner.
+                Organizations today regularly deal with gaps in Ownership, Leadership, Communication, Values, Speed, Integrity, Negotiation, and Execution. Shrimad Bhagavad Gita addresses each of these directly, helping people stay clear-headed, do the right work well, and handle pressure with composure.
               </p>
 
               <blockquote className="border-l-4 border-[#e16922] pl-5 py-2.5 italic text-slate-800 text-sm sm:text-base font-medium bg-[#fef4ee]/70 rounded-r-xl">
-                &ldquo;Chapter 18 of The Bhagavad Gita outlines the need for living life by DESIGN and not DEFAULT — doing every action with full devotion and single-minded focus, without fear of failure.&rdquo;
+                &ldquo;Chapter 18 of The Bhagavad Gita shows us how to live life by DESIGN and not DEFAULT, doing our work with full focus and commitment without fear of failure.&rdquo;
               </blockquote>
 
               <div className="space-y-3 pt-1">
@@ -42,10 +42,10 @@ export default function SignatureProgram() {
                   <CheckCircle2 className="w-4 h-4 text-[#e16922] shrink-0 mt-1" />
                   <div>
                     <strong className="text-slate-900 text-sm block">
-                      Appreciated Across Leading Corporates &amp; Institutions
+                      Conducted Across Leading Companies &amp; Campuses
                     </strong>
                     <span className="text-xs text-slate-600">
-                      Conducted for teams at Apple Inc, Adani Solar, Reliance Retail, OLX, Volansys, OmniMD &amp; AMA Ahmedabad
+                      Delivered for teams at Apple Inc, Adani Solar, Reliance Retail, OLX, Volansys, OmniMD, and AMA Ahmedabad
                     </span>
                   </div>
                 </div>
@@ -54,10 +54,10 @@ export default function SignatureProgram() {
                   <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0 mt-1" />
                   <div>
                     <strong className="text-slate-900 text-sm block">
-                      Gita Chanting is Enchanting — FREE In-Person &amp; Online
+                      Gita Chanting Is Enchanting (FREE In-Person &amp; Online)
                     </strong>
                     <span className="text-xs text-slate-600">
-                      Learn proper Sanskrit shloka construct and chaste uccharan free of cost at our Ahmedabad Training Centre (Mon–Fri for Adults, Sundays for Children)
+                      Learn Sanskrit shloka structure and accurate pronunciation free of cost at our Ahmedabad Training Centre (Mon to Fri for Adults, Sundays for Children)
                     </span>
                   </div>
                 </div>
@@ -84,14 +84,14 @@ export default function SignatureProgram() {
               </div>
             </div>
 
-            {/* Right Card — Framed Books Showcase */}
+            {/* Right Card: Framed Books Showcase */}
             <div className="lg:col-span-5">
               <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-6 sm:p-7 space-y-5">
                 <div className="flex items-center justify-center gap-4 bg-white p-6 rounded-xl border border-slate-200/70">
                   <div className="relative w-24 sm:w-28 aspect-[2/3] book-frame overflow-hidden bg-white">
                     <Image
                       src="/images/books/corporate-bhagavad-gita.png"
-                      alt="The Corporate Bhagavad Gita – Discover the Arjuna in You"
+                      alt="The Corporate Bhagavad Gita: Discover the Arjuna in You"
                       fill
                       sizes="112px"
                       className="object-cover"
@@ -100,7 +100,7 @@ export default function SignatureProgram() {
                   <div className="relative w-24 sm:w-28 aspect-[2/3] book-frame overflow-hidden bg-white">
                     <Image
                       src="/images/books/bhagavad-gita-story-en.png"
-                      alt="Bhagavad Gita – A Story"
+                      alt="Bhagavad Gita: A Story"
                       fill
                       sizes="112px"
                       className="object-cover"
@@ -109,7 +109,7 @@ export default function SignatureProgram() {
                   <div className="relative w-24 sm:w-28 aspect-[2/3] book-frame overflow-hidden bg-white">
                     <Image
                       src="/images/books/bhagavad-gita-story-hi.png"
-                      alt="भगवद् गीता – एक कहानी स्वरूप"
+                      alt="भगवद् गीता: एक कहानी स्वरूप"
                       fill
                       sizes="112px"
                       className="object-cover"
@@ -119,16 +119,16 @@ export default function SignatureProgram() {
 
                 <div className="space-y-3 text-xs text-slate-600 leading-relaxed">
                   <h3 className="text-lg font-display font-black text-slate-900">
-                    Books Authored by {SITE_CONFIG.founders.prasun.name}
+                    Books Written by {SITE_CONFIG.founders.prasun.name}
                   </h3>
                   <p>
-                    <em>&lsquo;The Corporate Bhagavad Gita – Discover the Arjuna in You&rsquo;</em> and <em>&lsquo;Bhagavad Gita – A Story&rsquo;</em> (English &amp; Hindi) simplify the Song of God so everyone can read, reverberate, and implement its teachings.
+                    <em>&lsquo;The Corporate Bhagavad Gita&rsquo;</em> and <em>&lsquo;Bhagavad Gita – A Story&rsquo;</em> (in English and Hindi) make the original verses approachable so readers of any age can understand and apply them.
                   </p>
 
                   <div className="p-3.5 rounded-xl bg-[#eefaff] border border-[#28c2ff]/30 flex items-center gap-3">
                     <Heart className="w-4 h-4 text-[#e16922] fill-[#e16922] shrink-0" />
                     <p className="text-xs text-slate-800 font-medium leading-snug">
-                      <strong className="text-[#e16922]">50% of all book proceeds</strong> sponsor education for girls and underprivileged children
+                      <strong className="text-[#e16922]">50% of all book proceeds</strong> go toward educating girls and underprivileged children
                     </p>
                   </div>
 

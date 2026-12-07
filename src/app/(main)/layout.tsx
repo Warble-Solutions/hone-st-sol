@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import MainNavbar from '@/components/MainNavbar';
 import MainFooter from '@/components/MainFooter';
+import BookingModalProvider from '@/components/BookingModalProvider';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     template: '%s | Hone ST Solutions',
   },
   description:
-    'One Stop Solution for organizations and individuals since 2018 — Bhagavad Gita programs ("Discover the Arjuna in You"), Business Consulting (Start Up to Scale Up), and TNI-based Corporate Trainings in Ahmedabad.',
+    'Supporting organizations and individuals since 2018 through Bhagavad Gita programs ("Discover the Arjuna in You"), Business Consulting (Start Up to Scale Up), and customized Corporate Trainings in Ahmedabad.',
   keywords: [
     'Hone ST Solutions',
     'Bhagavad Gita Training Ahmedabad',
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Prasun Kundu' }],
   openGraph: {
-    title: 'Hone ST Solutions — What Mind Can Conceive, Man Can Achieve',
+    title: 'Hone ST Solutions | What Mind Can Conceive, Man Can Achieve',
     description:
       'Harmonizing Opportunities to Enhance productivity by Nurturing Synergies to Transform organizations and Individuals.',
     url: 'https://honestsol.com',
@@ -68,9 +69,11 @@ export default function MainSiteLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <MainNavbar />
-      <main className="flex-grow">{children}</main>
-      <MainFooter />
+      <BookingModalProvider>
+        <MainNavbar />
+        <main className="flex-grow">{children}</main>
+        <MainFooter />
+      </BookingModalProvider>
     </>
   );
 }

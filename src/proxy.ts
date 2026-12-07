@@ -2,10 +2,27 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+
+  // Never rewrite static assets, Next.js internals, API routes, icons, or metadata files
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/images/') ||
+    pathname.startsWith('/logo/') ||
+    pathname.startsWith('/brochures/') ||
+    pathname === '/icon.png' ||
+    pathname === '/apple-icon.png' ||
+    pathname === '/favicon.ico' ||
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml'
+  ) {
+    return NextResponse.next();
+  }
+
   const hostHeader = request.headers.get('host') || '';
   const [hostnameRaw, port] = hostHeader.split(':');
   const hostname = hostnameRaw.toLowerCase();
-  const { pathname, search } = request.nextUrl;
 
   const isDigitalHost =
     hostname === 'digital.honestsol.com' || hostname.startsWith('digital.');
@@ -45,6 +62,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon\\.ico|logo/|images/|brochures/|.*\\..*$).*)',
+    '/((?!api|_next/static|_next/image|favicon\\.ico|icon\\.png|apple-icon\\.png|logo/|images/|brochures/|.*\\..*$).*)',
   ],
 };

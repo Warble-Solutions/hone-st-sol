@@ -84,7 +84,7 @@ h1, h2, h3, h4, h5, h6 {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  animation: marquee 65s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -170,4 +170,13 @@ h1, h2, h3, h4, h5, h6 {
     -4px 0 0 #e2e8f0,
     -5px 0 0 #cbd5e1,
     0 14px 28px -8px rgba(15, 23, 42, 0.18);
+}
+
+/* Stripe-Inspired Dark Studio Architectural Grid */
+.bg-studio-grid {
+  background-color: #070B14;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }

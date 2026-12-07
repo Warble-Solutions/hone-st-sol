@@ -47,8 +47,9 @@ export const SITE_CONFIG = {
     linkedin: 'https://www.linkedin.com/company/hone-st-solutions/',
     instagram: 'https://www.instagram.com/hone_st_solutions/',
     facebook: 'https://www.facebook.com/HoneST.Solutions.BhagavadGita',
-    youtube: 'https://www.youtube.com/channel/UCHPXTufZ_8ocSWBi8TpOGiw/',
-    youtubeHandle: 'https://www.youtube.com/@prasunkundu1195',
+    youtube: 'https://www.youtube.com/@har_ghar_gita',
+    youtubeChannelId: 'UCHPXTufZ_8ocSWBi8TpOGiw',
+    youtubeHandle: '@har_ghar_gita',
   },
   founders: {
     prasun: {

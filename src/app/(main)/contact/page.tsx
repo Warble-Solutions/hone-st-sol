@@ -7,7 +7,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with Hone ST Solutions at Titanium Business Park, Makarba, Ahmedabad — Call +91 98240 04696 / +91 96240 04696 or email support@honestsol.com.',
+    'Get in touch with Hone ST Solutions at Titanium Business Park, Makarba, Ahmedabad. Call +91 98240 04696 / +91 96240 04696 or email support@honestsol.com.',
 };
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
             Let&rsquo;s Get in Touch
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl">
-            Please contact us — we look forward to adding value to you as an individual as well as your organization.
+            Reach out to us directly or use the form below. We would be glad to support you or your organization.
           </p>
         </div>
       </section>

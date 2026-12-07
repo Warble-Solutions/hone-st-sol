@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import DigitalNavbar from '@/components/DigitalNavbar';
 import DigitalFooter from '@/components/DigitalFooter';
+import ProposalModalProvider from '@/components/ProposalModalProvider';
 
 export const metadata: Metadata = {
   title: {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | Hone ST Digital Solutions',
   },
   description:
-    'Result-driven Digital Solutions by Hone ST Solutions — Website & App Development, SEO, Google Ads, Social Media Management, Email Marketing, Content Digitalization & Interactive LMS Courses.',
+    'Practical Digital Solutions by Hone ST Solutions including Website & App Development, SEO, Google Ads, Social Media Management, Email Marketing, Content Digitalization & Online LMS Courses.',
   keywords: [
     'Hone ST Digital Solutions',
     'Website Development Ahmedabad',
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     'LMS Interactive Courses',
   ],
   openGraph: {
-    title: 'Hone ST Digital Solutions — Make Your Digital Presence Omnipresent',
+    title: 'Hone ST Digital Solutions | Websites, SEO, Social Media & Content',
     description:
       'Website & App Development, SEO, Social Media Marketing, Email Marketing, Video Creation & Content Digitalization.',
     url: 'https://digital.honestsol.com',
@@ -35,10 +36,10 @@ export default function DigitalSiteLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <ProposalModalProvider>
       <DigitalNavbar />
       <main className="flex-grow">{children}</main>
       <DigitalFooter />
-    </>
+    </ProposalModalProvider>
   );
 }

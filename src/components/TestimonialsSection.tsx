@@ -1,155 +1,132 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Quote, Star, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
+import { Star, ChevronLeft, ChevronRight, Quote, ArrowRight } from 'lucide-react';
 
 const testimonials = [
   {
     id: 1,
     name: 'Amit Bose',
-    title: 'Business Director',
-    company: 'DSM B2C BusinessMANDI (Making a Nutritional Difference to India)',
-    tag: 'Bhagavad Gita & Group Chanting',
+    role: 'Business Director, DSM B2C BusinessMANDI',
     quote:
-      "The Bhagavad Gita is an incredible scripture that teaches one and all how to live life, and how in progressing in spiritual life, it's not really denouncing and giving up actions, but actually how to do the action with full devotion and single minded focus, without the attraction and expectation of results, and neither a fear of failure. While reading the verses and reflecting on the same is great, chanting in a group elevates the entire experience. During the group chanting, different individuals' thoughts become one and merge into one rhythm, creating a huge positive energy that empowers, enlivens and awakens us.",
-    rating: 5,
+      'Chanting in a group merges thoughts into one rhythm, creating positive energy that empowers and awakens us.',
     initials: 'AB',
   },
   {
     id: 2,
     name: 'Varsha Adhikari',
-    title: 'Managing Director',
-    company: 'Tinctura Colour',
-    tag: 'Chaste Uccharan & Sound Energy',
+    role: 'Managing Director, Tinctura Colour',
     quote:
-      "Earlier, chanting for me was to recite some selective shlokas. Though I read Gita, I never gave a real try to Gita chanting. But chanting with Prasun opened up a new vista, a new perspective to understand the importance of sound energy. Prasun helped me to improve my diction with his own chaste uccharan and with simple yet specific instructions. He also made us repeat and absorb the verse completely. The whole process helped me and my family to welcome Gita with love and reverence to our lives.",
-    rating: 5,
+      'Prasun helped me refine my diction with chaste uccharan and helped our family welcome the Gita with reverence.',
     initials: 'VA',
   },
   {
     id: 3,
     name: 'Mr Amit Gulati',
-    title: 'CEO',
-    company: 'My Car My Ride',
-    tag: 'Discover the Arjuna in You (AMA, Ahmedabad)',
+    role: 'CEO, My Car My Ride',
     quote:
-      "I distinctly remember going to a workshop conducted by Mr. Prasun Kundu at AMA, Ahmedabad on the topic, 'Discover the Arjuna in You'. The workshop was nice, and I was awestruck by Prasun's pronunciation of the shlokas of Bhagavad Gita. We started with Chapter 18 and it was Prasun's patience and methodology of teaching that helped me learn. Now I go through Bhagavad Gita shlokas every day — it helps me ease down, betters my composure, solves a lot of day-to-day problems, and helps me overcome delusion each and every time.",
-    rating: 5,
+      'Reading Bhagavad Gita shlokas daily eases my mind, strengthens composure, and helps resolve day-to-day challenges.',
     initials: 'AG',
   },
   {
     id: 4,
     name: 'Mr Biswajit Adhikari',
-    title: 'AVP',
-    company: 'VIVRO Financial Services Private Limited',
-    tag: 'Gita Chanting is Enchanting',
+    role: 'AVP, VIVRO Financial Services',
     quote:
-      'Gita chanting is eternally enchanting. For the first time in my life, I attempted to do Gita chanting by joining the session. There were two distinct takeaways for me: first, Gita chanting is not as difficult as I always thought, and Prasun made it simpler and easier to learn the nuances of chanting. Second, I never thought Gita chanting would be as blissful as I personally experienced. I fall short of words to explain the bliss and peace of doing Gita chanting on a daily basis.',
-    rating: 5,
+      'Gita chanting is not as difficult as I thought. Prasun made it simple, structured, and deeply peaceful.',
     initials: 'BA',
   },
   {
     id: 5,
     name: 'Khushal Lalwani',
-    title: 'Entrepreneur',
-    company: 'Ahmedabad',
-    tag: 'Corporate Relevance & Equipoise',
+    role: 'Entrepreneur, Ahmedabad',
     quote:
-      'Blessed to be a part of enchanting and enticing Shri Bhagavad Gita chanting with Prasun. With every Shloka I felt much decluttered and many confusions were cleared. Every chanting session prepared us for more learning and understanding of modern world day-to-day challenges. Other than the relevance of Bhagavad Gita in today’s corporate world explained by Prasun, what also makes me a big fan is its importance in making us more equipoised in any situation.',
-    rating: 5,
+      'With every shloka I felt clearer and calmer in both daily life and work decisions.',
     initials: 'KL',
   },
 ];
 
 export default function TestimonialsSection() {
-  const [current, setCurrent] = useState(0);
+  const [startIdx, setStartIdx] = useState(0);
 
-  const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);
-  const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  const next = () => setStartIdx((prev) => (prev + 1) % testimonials.length);
+  const prev = () => setStartIdx((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
-  const t = testimonials[current];
+  const visible = [
+    testimonials[startIdx % testimonials.length],
+    testimonials[(startIdx + 1) % testimonials.length],
+    testimonials[(startIdx + 2) % testimonials.length],
+  ];
 
   return (
-    <section id="testimonials" className="py-20 bg-white relative overflow-hidden scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-6">
-          <div className="space-y-3 max-w-2xl">
+    <section id="testimonials" className="py-20 lg:py-24 bg-white relative scroll-mt-20">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-5">
+          <div className="space-y-2.5">
             <span className="eyebrow-orange">Testimonials</span>
-            <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight">
-              Experiences Shared by <span className="text-[#0284c7]">Leaders &amp; Participants</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-slate-950 tracking-tight">
+              Voices of Leaders &amp; Participants
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              Authentic reflections from corporate leaders, entrepreneurs, and participants of our workshops and chanting sessions.
-            </p>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/testimonials"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-display font-bold text-xs uppercase tracking-wider transition-colors"
+            >
+              <span>All Testimonials</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#e16922]" />
+            </Link>
             <button
               onClick={prev}
               className="w-11 h-11 rounded-full border border-slate-200 hover:border-[#e16922] hover:text-[#e16922] transition-colors bg-white flex items-center justify-center cursor-pointer"
-              aria-label="Previous testimonial"
+              aria-label="Previous testimonials"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={next}
               className="w-11 h-11 rounded-full border border-slate-200 hover:border-[#0284c7] hover:text-[#0284c7] transition-colors bg-white flex items-center justify-center cursor-pointer"
-              aria-label="Next testimonial"
+              aria-label="Next testimonials"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        <div className="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-8 sm:p-12 relative overflow-hidden">
-          <div className="absolute top-6 right-8 text-slate-200/70 pointer-events-none">
-            <Quote className="w-20 h-20 sm:w-28 sm:h-28 opacity-40" />
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {visible.map((t) => (
+            <div
+              key={t.id}
+              className="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-8 flex flex-col justify-between space-y-6 card-clean"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1 text-amber-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <Quote className="w-5 h-5 text-slate-300" />
+                </div>
 
-          <div className="relative z-10 max-w-4xl space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1 text-amber-400">
-                {[...Array(t.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
+                <blockquote className="text-base text-slate-800 font-medium leading-relaxed">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
               </div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200/80">
-                {t.tag}
-              </span>
-            </div>
 
-            <blockquote className="text-base sm:text-lg lg:text-xl text-slate-800 font-medium leading-relaxed">
-              &ldquo;{t.quote}&rdquo;
-            </blockquote>
-
-            <div className="pt-5 border-t border-slate-200 flex items-center gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#e16922] text-white font-black text-sm flex items-center justify-center">
-                {t.initials}
-              </div>
-              <div>
-                <h4 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                  {t.name}
-                  <CheckCircle2 className="w-4 h-4 text-[#0284c7]" />
-                </h4>
-                <p className="text-xs text-slate-500 font-medium">
-                  {t.title} &bull; <strong className="text-slate-800">{t.company}</strong>
-                </p>
+              <div className="pt-4 border-t border-slate-200/80 flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#e16922] text-white font-display font-black text-xs flex items-center justify-center shrink-0">
+                  {t.initials}
+                </div>
+                <div>
+                  <h4 className="text-sm font-display font-bold text-slate-950">{t.name}</h4>
+                  <p className="text-xs text-slate-500">{t.role}</p>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="mt-7 pt-3 flex items-center gap-2">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  i === current ? 'w-10 bg-[#e16922]' : 'w-2 bg-slate-300 hover:bg-slate-400'
-                }`}
-                aria-label={`Go to testimonial ${i + 1}`}
-              />
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>
