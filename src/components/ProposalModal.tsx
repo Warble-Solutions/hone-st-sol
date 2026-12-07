@@ -96,7 +96,7 @@ export default function ProposalModal({
           organization: company,
           subject: `Proposal Request: ${selectedServices.join(', ')}`,
           message: `Services Requested: ${selectedServices.join(', ')}\nTarget Timeline: ${timeline}\n\nProject Brief:\n${notes || 'Please share a tailored proposal and schedule a quick discovery call.'}`,
-          sourceSite: 'digital.honestsol.com',
+          sourceSite: 'digital.honestsol.netlify.app',
         }),
       });
       const data = await res.json();

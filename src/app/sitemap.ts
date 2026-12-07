@@ -8,8 +8,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const host = (headersList.get('host') || '').toLowerCase();
   const now = new Date();
 
-  if (host.startsWith('digital.')) {
-    const base = 'https://digital.honestsol.com';
+  if (host.startsWith('digital.') || host.startsWith('digital-')) {
+    const base = 'https://digital.honestsol.netlify.app';
     return [
       { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1 },
       ...DIGITAL_SERVICES.map((svc) => ({

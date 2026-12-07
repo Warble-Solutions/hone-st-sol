@@ -87,7 +87,7 @@ export const MAIN_SITE_ORIGIN =
 
 export const DIGITAL_SITE_ORIGIN =
   process.env.NEXT_PUBLIC_DIGITAL_SITE_URL ||
-  (isDev ? 'http://digital.localhost:3000' : 'https://digital.honestsol.com');
+  'https://digital.honestsol.netlify.app';
 
 export function getMainSiteUrl(path = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
@@ -96,5 +96,5 @@ export function getMainSiteUrl(path = '/'): string {
 
 export function getDigitalSiteUrl(path = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${DIGITAL_SITE_ORIGIN}${normalized === '/' ? '' : normalized}`;
+  return `${DIGITAL_SITE_ORIGIN}${normalized}`;
 }
