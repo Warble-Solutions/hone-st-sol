@@ -15,7 +15,7 @@ import {
   YouTubeIcon,
 } from './SocialIcons';
 import OpenProposalButton from './OpenProposalButton';
-import { SITE_CONFIG, getMainSiteUrl } from '@/lib/site-config';
+import { SITE_CONFIG, getMainSiteUrl, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_SERVICES } from '@/data/digital-services';
 
 export default function DigitalFooter() {
@@ -42,7 +42,7 @@ export default function DigitalFooter() {
           <div className="flex flex-wrap items-center gap-3.5 shrink-0">
             <OpenProposalButton label="Start a Project" variant="orange" />
             <Link
-              href="/contact"
+              href={getDigitalSiteUrl('/contact')}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-display font-bold text-sm transition-colors"
             >
               <span>Contact Team</span>
@@ -56,7 +56,7 @@ export default function DigitalFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3">
+            <Link href={getDigitalSiteUrl('/')} className="inline-flex items-center gap-3">
               <div className="bg-white rounded-xl p-2 shadow-sm">
                 <div className="relative h-12 w-[96px]">
                   <Image
@@ -135,7 +135,7 @@ export default function DigitalFooter() {
             <ul className="space-y-2 text-sm text-slate-400">
               {DIGITAL_SERVICES.map((svc) => (
                 <li key={svc.slug}>
-                  <Link href={`/${svc.slug}`} className="hover:text-white transition-colors">
+                  <Link href={getDigitalSiteUrl(`/${svc.slug}`)} className="hover:text-white transition-colors">
                     {svc.shortTitle}
                   </Link>
                 </li>
@@ -159,7 +159,7 @@ export default function DigitalFooter() {
                 </a>
               </li>
               <li>
-                <Link href="/case-studies" className="hover:text-white transition-colors">
+                <Link href={getDigitalSiteUrl('/case-studies')} className="hover:text-white transition-colors">
                   Case Studies
                 </Link>
               </li>
@@ -179,7 +179,7 @@ export default function DigitalFooter() {
                 </a>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
+                <Link href={getDigitalSiteUrl('/contact')} className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>

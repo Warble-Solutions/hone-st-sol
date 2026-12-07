@@ -203,13 +203,13 @@ export default function ServicesGrid() {
           })}
         </div>
 
-        {/* Dedicated Bridge Banner to digital.honestsol.netlify.app */}
+        {/* Dedicated Bridge Banner to Hone ST Digital Solutions */}
         <div className="rounded-3xl bg-slate-950 text-white p-8 sm:p-12 shadow-lg overflow-hidden relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-widest text-[#28c2ff]">
                 <Globe className="w-4 h-4" />
-                <span>Digital Division &bull; digital.honestsol.netlify.app</span>
+                <span>Digital Division &bull; Hone ST Digital Solutions</span>
               </div>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-black tracking-tight">
                 Websites, SEO, Social Media &amp; Digital Solutions

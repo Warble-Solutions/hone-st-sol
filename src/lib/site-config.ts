@@ -79,22 +79,24 @@ export const SITE_CONFIG = {
   },
 } as const;
 
-const isDev = process.env.NODE_ENV === 'development';
+const configuredMainOrigin = process.env.NEXT_PUBLIC_MAIN_SITE_URL?.replace(/\/+$/, '') || '';
+const configuredDigitalOrigin = process.env.NEXT_PUBLIC_DIGITAL_SITE_URL?.replace(/\/+$/, '') || '';
 
-export const MAIN_SITE_ORIGIN =
-  process.env.NEXT_PUBLIC_MAIN_SITE_URL ||
-  (isDev ? 'http://localhost:3000' : 'https://honestsol.com');
-
-export const DIGITAL_SITE_ORIGIN =
-  process.env.NEXT_PUBLIC_DIGITAL_SITE_URL ||
-  'https://digital.honestsol.netlify.app';
+export const MAIN_SITE_ORIGIN = configuredMainOrigin || 'https://honestsol.com';
+export const DIGITAL_SITE_ORIGIN = configuredDigitalOrigin || 'https://digital.honestsol.com';
 
 export function getMainSiteUrl(path = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${MAIN_SITE_ORIGIN}${normalized === '/' ? '' : normalized}`;
+  if (configuredMainOrigin) {
+    return `${configuredMainOrigin}${normalized === '/' ? '' : normalized}`;
+  }
+  return normalized;
 }
 
 export function getDigitalSiteUrl(path = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  return `${DIGITAL_SITE_ORIGIN}${normalized}`;
+  if (configuredDigitalOrigin) {
+    return `${configuredDigitalOrigin}${normalized === '/' ? '' : normalized}`;
+  }
+  return normalized === '/' ? '/digital' : `/digital${normalized}`;
 }

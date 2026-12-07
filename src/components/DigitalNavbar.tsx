@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight, ArrowUpLeft, ChevronDown } from 'lucide-react';
-import { SITE_CONFIG, getMainSiteUrl } from '@/lib/site-config';
+import { SITE_CONFIG, getMainSiteUrl, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_SERVICES } from '@/data/digital-services';
 import { useProposalModal } from './ProposalModalProvider';
 
@@ -46,7 +46,7 @@ export default function DigitalNavbar() {
       <div className="w-full px-3 sm:px-5 lg:px-7">
         <div className="flex items-center justify-between h-20 sm:h-22 lg:h-[92px]">
           {/* Brand Logo + Digital Tag */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link href={getDigitalSiteUrl('/')} className="flex items-center gap-3 shrink-0">
             <div className="relative h-14 w-[106px] sm:h-16 sm:w-[122px] lg:h-[74px] lg:w-[140px]">
               <Image
                 src="/logo/hone-ST-logo.webp"
@@ -65,7 +65,7 @@ export default function DigitalNavbar() {
           {/* Desktop Navigation with Dedicated Services Dropdown */}
           <nav className="hidden lg:flex items-center justify-center gap-1.5">
             <Link
-              href="/"
+              href={getDigitalSiteUrl('/')}
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
                 cleanPathname === '/' ? 'text-[#0284c7]' : 'text-slate-700 hover:text-[#0284c7]'
               }`}
@@ -90,7 +90,7 @@ export default function DigitalNavbar() {
                   {DIGITAL_SERVICES.map((svc) => (
                     <Link
                       key={svc.slug}
-                      href={`/${svc.slug}`}
+                      href={getDigitalSiteUrl(`/${svc.slug}`)}
                       className={`p-3 rounded-xl transition-colors ${
                         cleanPathname === `/${svc.slug}`
                           ? 'bg-[#eefaff] text-[#0284c7]'
@@ -106,7 +106,7 @@ export default function DigitalNavbar() {
             </div>
 
             <Link
-              href="/case-studies"
+              href={getDigitalSiteUrl('/case-studies')}
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
                 cleanPathname.startsWith('/case-studies')
                   ? 'text-[#0284c7]'
@@ -159,7 +159,7 @@ export default function DigitalNavbar() {
       {/* Mobile Drawer */}
       {isOpen && (
         <div className="lg:hidden border-t border-slate-100 bg-white px-5 pb-6 pt-4 space-y-2 max-h-[80vh] overflow-y-auto">
-          <Link href="/" onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
+          <Link href={getDigitalSiteUrl('/')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
             Home
           </Link>
 
@@ -170,7 +170,7 @@ export default function DigitalNavbar() {
             {DIGITAL_SERVICES.map((svc) => (
               <Link
                 key={svc.slug}
-                href={`/${svc.slug}`}
+                href={getDigitalSiteUrl(`/${svc.slug}`)}
                 onClick={() => setIsOpen(false)}
                 className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
               >
@@ -179,7 +179,7 @@ export default function DigitalNavbar() {
             ))}
           </div>
 
-          <Link href="/case-studies" onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
+          <Link href={getDigitalSiteUrl('/case-studies')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
             Case Studies
           </Link>
 

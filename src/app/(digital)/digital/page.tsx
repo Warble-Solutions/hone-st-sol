@@ -22,7 +22,7 @@ import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
 import OpenProposalButton from '@/components/OpenProposalButton';
 import { DigitalHeroShowcase } from '@/components/DigitalVisualShowcase';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
 import {
   DIGITAL_SERVICES,
   DIGITAL_CASE_STUDIES,
@@ -197,7 +197,7 @@ export default function DigitalHomePage() {
               {DIGITAL_SERVICES.map((svc) => (
                 <Link
                   key={svc.slug}
-                  href={`/${svc.slug}`}
+                  href={getDigitalSiteUrl(`/${svc.slug}`)}
                   className="rounded-3xl bg-white border border-slate-200/90 overflow-hidden card-clean flex flex-col justify-between group"
                 >
                   <div>
@@ -276,7 +276,7 @@ export default function DigitalHomePage() {
             </div>
 
             <Link
-              href="/case-studies"
+              href={getDigitalSiteUrl('/case-studies')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-display font-bold text-xs uppercase tracking-wider transition-colors shrink-0"
             >
               <span>View All Case Studies</span>
@@ -288,7 +288,7 @@ export default function DigitalHomePage() {
             {DIGITAL_CASE_STUDIES.map((cs) => (
               <Link
                 key={cs.slug}
-                href={`/case-studies/${cs.slug}`}
+                href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
                 className="rounded-3xl bg-[#0D1424] border border-white/10 hover:border-[#28c2ff]/50 overflow-hidden flex flex-col justify-between transition-all group"
               >
                 <div>

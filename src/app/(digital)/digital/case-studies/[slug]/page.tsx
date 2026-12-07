@@ -11,6 +11,7 @@ import {
 } from '@/data/digital-services';
 import ContactForm from '@/components/ContactForm';
 import OpenProposalButton from '@/components/OpenProposalButton';
+import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
 
 export const dynamicParams = false;
 
@@ -31,7 +32,7 @@ export async function generateMetadata({
     title: cs.title,
     description: cs.objective,
     alternates: {
-      canonical: `https://digital.honestsol.com/case-studies/${cs.slug}`,
+      canonical: `${DIGITAL_SITE_ORIGIN}/case-studies/${cs.slug}`,
     },
   };
 }
@@ -57,7 +58,7 @@ export default async function DigitalCaseStudyDetailPage({
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
           <Link
-            href="/case-studies"
+            href={getDigitalSiteUrl('/case-studies')}
             className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-slate-400 hover:text-[#28c2ff] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -100,7 +101,7 @@ export default async function DigitalCaseStudyDetailPage({
                 />
                 {relatedService && (
                   <Link
-                    href={`/${relatedService.slug}`}
+                    href={getDigitalSiteUrl(`/${relatedService.slug}`)}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/15 font-display font-bold text-xs uppercase tracking-wider transition-colors"
                   >
                     <span>Explore {relatedService.shortTitle}</span>
@@ -177,7 +178,7 @@ export default async function DigitalCaseStudyDetailPage({
             {relatedService && (
               <div className="pt-4 border-t border-white/10">
                 <Link
-                  href={`/${relatedService.slug}`}
+                  href={getDigitalSiteUrl(`/${relatedService.slug}`)}
                   className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#28c2ff] hover:text-white transition-colors"
                 >
                   <span>Explore {relatedService.shortTitle}</span>
@@ -211,7 +212,7 @@ export default async function DigitalCaseStudyDetailPage({
             {otherCases.map((oc) => (
               <Link
                 key={oc.slug}
-                href={`/case-studies/${oc.slug}`}
+                href={getDigitalSiteUrl(`/case-studies/${oc.slug}`)}
                 className="rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 hover:shadow-md transition-all overflow-hidden group"
               >
                 <div className="relative h-36 w-full bg-[#070B14] overflow-hidden">

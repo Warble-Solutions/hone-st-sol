@@ -25,13 +25,12 @@ export function proxy(request: NextRequest) {
   const hostname = hostnameRaw.toLowerCase();
 
   const isDigitalHost =
-    hostname === 'digital.honestsol.netlify.app' ||
-    hostname === 'digital-honestsol.netlify.app' ||
     hostname === 'digital.honestsol.com' ||
+    hostname === 'digital-honestsol.netlify.app' ||
     hostname.startsWith('digital.');
 
   if (isDigitalHost) {
-    // Keep URLs on digital.* clean (e.g., digital.honestsol.netlify.app/ instead of /digital)
+    // Keep URLs on digital.* clean (e.g., digital.honestsol.com/ instead of /digital)
     if (pathname === '/digital' || pathname.startsWith('/digital/')) {
       const cleanPath = pathname.slice('/digital'.length) || '/';
       return NextResponse.redirect(new URL(`${cleanPath}${search}`, request.url));
@@ -42,25 +41,11 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(rewriteUrl);
   }
 
-  // On the main host, redirect /digital/* requests to the digital site
-  if (pathname === '/digital' || pathname.startsWith('/digital/')) {
+  // Only redirect /digital/* away from the main host when NEXT_PUBLIC_DIGITAL_SITE_URL is explicitly configured
+  const externalDigitalOrigin = process.env.NEXT_PUBLIC_DIGITAL_SITE_URL?.replace(/\/+$/, '');
+  if (externalDigitalOrigin && (pathname === '/digital' || pathname.startsWith('/digital/'))) {
     const cleanPath = pathname.slice('/digital'.length) || '/';
-    if (
-      hostname.endsWith('honestsol.com') ||
-      (hostname.endsWith('netlify.app') && !isDigitalHost)
-    ) {
-      return NextResponse.redirect(
-        `https://digital.honestsol.netlify.app${cleanPath}${search}`,
-        308
-      );
-    }
-    if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      const portSuffix = port ? `:${port}` : '';
-      return NextResponse.redirect(
-        `http://digital.localhost${portSuffix}${cleanPath}${search}`,
-        307
-      );
-    }
+    return NextResponse.redirect(`${externalDigitalOrigin}${cleanPath}${search}`, 308);
   }
 
   return NextResponse.next();

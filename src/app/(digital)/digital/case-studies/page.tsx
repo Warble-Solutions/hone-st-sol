@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CheckCircle2, ArrowRight, FileDown } from 'lucide-react';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_CASE_STUDIES } from '@/data/digital-services';
 import OpenProposalButton from '@/components/OpenProposalButton';
 
@@ -116,7 +116,7 @@ export default function DigitalCaseStudiesPage() {
 
               <div className="px-7 sm:px-9 pb-8 pt-2 flex flex-wrap items-center gap-3">
                 <Link
-                  href={`/case-studies/${cs.slug}`}
+                  href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14] hover:bg-[#e16922] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
                 >
                   <span>Read Full Case Study</span>

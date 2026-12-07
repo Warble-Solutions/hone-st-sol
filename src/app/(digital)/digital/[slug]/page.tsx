@@ -30,7 +30,7 @@ import { DigitalServiceHeroVisual } from '@/components/DigitalVisualShowcase';
 import OpenProposalButton from '@/components/OpenProposalButton';
 import FAQAccordion from '@/components/FAQAccordion';
 import ContactForm from '@/components/ContactForm';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
 
 export const dynamicParams = false;
 
@@ -52,7 +52,7 @@ export async function generateMetadata({
     description: service.metaDescription,
     keywords: service.keywords,
     alternates: {
-      canonical: `https://digital.honestsol.com/${service.slug}`,
+      canonical: `${DIGITAL_SITE_ORIGIN}/${service.slug}`,
     },
   };
 }
@@ -105,7 +105,7 @@ export default async function DigitalServiceLandingPage({
       <section className="bg-studio-grid text-white border-b border-white/10 py-14 sm:py-18 lg:py-24">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
           <Link
-            href="/"
+            href={getDigitalSiteUrl('/')}
             className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-slate-400 hover:text-[#28c2ff] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -452,7 +452,7 @@ export default async function DigitalServiceLandingPage({
               </div>
               <div className="pt-2">
                 <Link
-                  href={`/case-studies/${relatedCase.slug}`}
+                  href={getDigitalSiteUrl(`/case-studies/${relatedCase.slug}`)}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#28c2ff] hover:bg-[#0ea5e9] text-slate-950 font-display font-black text-sm transition-colors"
                 >
                   <span>Read Full Case Study</span>
@@ -508,7 +508,7 @@ export default async function DigitalServiceLandingPage({
             {otherServices.map((item) => (
               <Link
                 key={item.slug}
-                href={`/${item.slug}`}
+                href={getDigitalSiteUrl(`/${item.slug}`)}
                 className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden card-clean flex flex-col justify-between group"
               >
                 <div className="relative h-36 w-full bg-[#070B14] overflow-hidden">
