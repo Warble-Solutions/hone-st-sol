@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
-import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
+import { getDigitalSiteUrl } from '@/lib/site-config';
 
 interface DropdownLink {
   label: string;
@@ -30,7 +30,7 @@ const aboutLinks: DropdownLink[] = [
 const resourceLinks: DropdownLink[] = [
   { label: 'Blogs', href: '/blogs' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'Corporate Brochure (PDF)', href: SITE_CONFIG.brochures.corporate, external: true },
+  { label: 'Brochures', href: '/brochure' },
 ];
 
 export default function MainNavbar() {

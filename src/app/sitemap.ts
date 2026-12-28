@@ -72,6 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${base}/digital/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/brochure`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${base}/gallery`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/testimonials`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

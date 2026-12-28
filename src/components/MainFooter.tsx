@@ -186,14 +186,9 @@ export default function MainFooter() {
                 </Link>
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.brochures.corporate}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#e16922] transition-colors"
-                >
-                  Brochure
-                </a>
+                <Link href="/brochure" className="hover:text-[#e16922] transition-colors">
+                  Brochures
+                </Link>
               </li>
             </ul>
           </div>
