@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import CinematicBanner from '@/components/CinematicBanner';
 import { Star, Quote } from 'lucide-react';
 
 interface TestimonialItem {
@@ -130,14 +131,20 @@ export default function TestimonialsPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-5">
-          <span className="eyebrow-orange">25,000+ Individuals Touched</span>
-          <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-950 tracking-tight">
-            Testimonials
-          </h1>
+      <CinematicBanner
+        image="/images/gallery/nutan-bank-cohort.jpg"
+        imageAlt="Hone ST Solutions Participant Testimonials"
+        label="25,000+ Lives Touched"
+        labelColor="orange"
+        titlePrefix="Participant"
+        titleHighlight="Testimonials"
+        highlightColor="orange"
+        subtitle="Feedback from corporate leaders, teams, and daily Bhagavad Gita learners."
+      />
 
-          <div className="flex flex-wrap gap-2.5 pt-1">
+      <section className="bg-white border-b border-slate-200/80 py-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap gap-2.5">
             {tabs.map((tab) => (
               <button
                 key={tab}

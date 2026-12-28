@@ -15,6 +15,7 @@ import {
   FacebookIcon,
   InstagramIcon,
 } from '@/components/SocialIcons';
+import CinematicBanner from '@/components/CinematicBanner';
 import { VisionMissionSection, OurValuesSection } from '@/components/HonestBlueprintSection';
 import ClientTicker from '@/components/ClientTicker';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
@@ -76,18 +77,21 @@ export default function AboutUsPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* 1. Header + Stat Strip */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <span className="eyebrow-orange">About Us &bull; Founded 2018</span>
-            <h1 className="text-3xl sm:text-5xl font-display font-black tracking-tight leading-[1.1] text-slate-950">
-              &ldquo;WHAT MIND CAN CONCEIVE, <span className="text-[#e16922]">MAN CAN ACHIEVE</span>&rdquo;
-            </h1>
-            <p className="text-base text-slate-600 leading-relaxed">
-              Started in 2018 in Ahmedabad, Hone ST Solutions works with companies and individuals across Business Consulting, Corporate Training, Bhagavad Gita education, and Digital Solutions.
-            </p>
-          </div>
+      {/* 1. Full-Bleed Cinematic Banner */}
+      <CinematicBanner
+        image="/images/gallery/reliance-workshop-cohort.jpg"
+        imageAlt="Hone ST Solutions Founders and Corporate Cohort"
+        label="Founded 2018 · Ahmedabad"
+        labelColor="orange"
+        titlePrefix="What Mind Can Conceive,"
+        titleHighlight="Man Can Achieve"
+        highlightColor="orange"
+        subtitle="Serving organizations and individuals across Consulting, Training, Bhagavad Gita, and Digital Solutions."
+      />
+
+      {/* Compact Stats Strip */}
+      <section className="bg-white border-b border-slate-200/80 py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {stats.map((s) => {

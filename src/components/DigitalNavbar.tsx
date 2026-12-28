@@ -97,9 +97,6 @@ export default function DigitalNavbar() {
                           : 'hover:bg-slate-50 text-slate-800 hover:text-[#0284c7]'
                       }`}
                     >
-                      <span className="text-[10px] font-mono font-bold text-[#e16922] block mb-0.5">
-                        {svc.num}
-                      </span>
                       <span className="text-sm font-display font-bold block">{svc.shortTitle}</span>
                       <span className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">{svc.tagline}</span>
                     </Link>

@@ -12,6 +12,7 @@ import {
   Clock,
   FileDown,
 } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
@@ -150,79 +151,20 @@ export default function CorporateTrainingPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* 1. Split Hero */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-20">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="eyebrow-orange">Corporate Training &bull; 100+ Yrs Combined Experience</span>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 tracking-tight leading-[1.08]">
-                Customized <span className="text-[#e16922]">TNI Workshops</span> Built Around Real Teams
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Led by trainers who have spent decades in real corporate sales, operations, and leadership roles, our workshops connect classroom ideas directly to everyday work, helping teams take stronger ownership and communicate clearly.
-              </p>
-
-              <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-center">
-                  <div className="text-xl sm:text-2xl font-display font-black text-[#e16922]">75+</div>
-                  <div className="text-[11px] font-semibold text-slate-600">Organizations</div>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-center">
-                  <div className="text-xl sm:text-2xl font-display font-black text-[#0284c7]">25,000+</div>
-                  <div className="text-[11px] font-semibold text-slate-600">Participants</div>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 text-center">
-                  <div className="text-xl sm:text-2xl font-display font-black text-slate-950">15+</div>
-                  <div className="text-[11px] font-semibold text-slate-600">AMA Batches</div>
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/contact?program=Corporate%20Training%20(TNI)"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm shadow-sm transition-colors"
-                >
-                  <span>Discuss Corporate Training</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <a
-                  href={SITE_CONFIG.brochures.corporate}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-slate-50 hover:bg-white text-slate-800 font-display font-bold text-sm border border-slate-300 transition-colors"
-                >
-                  <FileDown className="w-4 h-4 text-[#0284c7]" />
-                  <span>Corporate Brochure</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-100">
-                <Image
-                  src="/images/gallery/live-session-12.jpg"
-                  alt="Hone ST Solutions Corporate Training Session"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute bottom-5 right-5 px-5 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md">
-                  <div className="text-base sm:text-lg font-display font-black text-slate-950 leading-none">
-                    On-Site or at Our Centre
-                  </div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0284c7] mt-1">
-                    Customized via TNI
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Full-Bleed Cinematic Banner */}
+      <CinematicBanner
+        image="/images/gallery/live-session-12.jpg"
+        imageAlt="Hone ST Solutions Corporate Training Session"
+        label="Corporate Training"
+        labelColor="orange"
+        titlePrefix="Customized"
+        titleHighlight="Corporate Training"
+        highlightColor="orange"
+        subtitle="Interactive TNI workshops led by practitioners with 100+ years combined experience."
+        ctaType="link"
+        ctaLabel="Discuss Training"
+        ctaHref="/contact?program=Corporate%20Training%20(TNI)"
+      />
 
       {/* 2. 4-Step TNI Approach */}
       <section className="py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">

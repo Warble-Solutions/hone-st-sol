@@ -147,9 +147,6 @@ export default function ServicesGrid() {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
-                    <span className="absolute top-5 left-5 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-sm text-sm font-display font-black text-slate-950 shadow-sm">
-                      {v.num}
-                    </span>
                   </div>
 
                   {/* Content Half */}

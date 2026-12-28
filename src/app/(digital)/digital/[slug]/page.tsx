@@ -4,15 +4,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
-  Bot,
-  Globe,
-  Search,
-  Layers,
   CheckCircle2,
   ArrowRight,
   ArrowUpRight,
-  ArrowLeft,
-  FileDown,
   Building2,
   AlertCircle,
 } from 'lucide-react';
@@ -21,13 +15,13 @@ import {
   DIGITAL_CASE_STUDIES,
   getDigitalServiceBySlug,
   getDigitalCaseStudyBySlug,
-  type DigitalServiceItem,
 } from '@/data/digital-services';
+import CinematicBanner from '@/components/CinematicBanner';
 import { DigitalServiceHeroVisual } from '@/components/DigitalVisualShowcase';
 import OpenProposalButton from '@/components/OpenProposalButton';
 import FAQAccordion from '@/components/FAQAccordion';
 import ContactForm from '@/components/ContactForm';
-import { SITE_CONFIG, DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
+import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
 
 export const dynamicParams = false;
 
@@ -54,25 +48,6 @@ export async function generateMetadata({
   };
 }
 
-function ServiceIcon({
-  name,
-  className = 'w-5 h-5',
-}: {
-  name: DigitalServiceItem['iconName'];
-  className?: string;
-}) {
-  switch (name) {
-    case 'bot':
-      return <Bot className={className} aria-hidden="true" />;
-    case 'search':
-      return <Search className={className} aria-hidden="true" />;
-    case 'globe':
-      return <Globe className={className} aria-hidden="true" />;
-    case 'layers':
-      return <Layers className={className} aria-hidden="true" />;
-  }
-}
-
 export default async function DigitalServiceLandingPage({
   params,
 }: {
@@ -90,162 +65,41 @@ export default async function DigitalServiceLandingPage({
 
   return (
     <div className="bg-white min-h-screen">
-      {/* 1. ARCHITECTURAL DARK STAGE HERO WITH SERVICE PHOTOGRAPHY BACKDROP */}
-      <section className="bg-[#070B14] text-white border-b border-white/10 py-14 sm:py-18 lg:py-22 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-          <Image
-            src={service.studioImage}
-            alt={service.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/82 to-[#070B14]/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-[#070B14]/55" />
-        </div>
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 relative z-10">
-          <Link
-            href={getDigitalSiteUrl('/')}
-            className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-slate-400 hover:text-[#28c2ff] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] rounded-md"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>All Digital Solutions</span>
-          </Link>
+      {/* 1. CLEAN FULL-BLEED CINEMATIC HERO BANNER */}
+      <CinematicBanner
+        image={service.studioImage}
+        imageAlt={service.title}
+        label="Hone ST Digital Solutions"
+        labelColor={service.accent === '#e16922' ? 'orange' : 'cyan'}
+        titlePrefix={service.shortTitle}
+        subtitle={service.tagline}
+        ctaType="proposal"
+        ctaLabel="Get a Proposal"
+        proposalServiceSlug={service.slug}
+        backLink={{ label: 'All Digital Solutions', href: getDigitalSiteUrl('/') }}
+      />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <div className="studio-enter inline-flex items-center gap-2.5" style={{ '--enter-delay': '0ms' } as React.CSSProperties}>
-                <span
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-white"
-                  style={{ backgroundColor: service.accent }}
-                >
-                  <ServiceIcon name={service.iconName} className="w-4 h-4" />
-                </span>
-                <span className="text-xs font-display font-extrabold uppercase tracking-wider text-[#28c2ff]">
-                  {service.shortTitle}
-                </span>
-              </div>
-
-              <h1
-                className="studio-enter text-3xl sm:text-5xl font-display font-black text-white tracking-[-0.03em] leading-[1.06]"
-                style={{ '--enter-delay': '50ms' } as React.CSSProperties}
-              >
-                {service.heroHeadline}
-              </h1>
-
-              <p
-                className="studio-enter text-base sm:text-lg text-slate-300 leading-relaxed max-w-[54ch]"
-                style={{ '--enter-delay': '110ms' } as React.CSSProperties}
-              >
-                {service.heroSummary}
-              </p>
-
-              <div
-                className="studio-enter pt-1 flex flex-wrap gap-3"
-                style={{ '--enter-delay': '160ms' } as React.CSSProperties}
-              >
-                <OpenProposalButton
-                  serviceSlug={service.slug}
-                  label="Get a Proposal"
-                  variant="orange"
-                />
-                <a
-                  href={SITE_CONFIG.brochures.digital}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-white border border-white/15 font-display font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
-                >
-                  <FileDown className="w-4 h-4 text-[#28c2ff]" aria-hidden="true" />
-                  <span>Digital Brochure</span>
-                </a>
-              </div>
-
-              {/* Quiet Divided Outcomes Rail */}
-              <div
-                className="studio-enter pt-6 border-t border-white/10 grid grid-cols-3 gap-4"
-                style={{ '--enter-delay': '200ms' } as React.CSSProperties}
-              >
-                {service.outcomes.map((o, i) => (
-                  <div key={o.label} className={i > 0 ? 'border-l border-white/10 pl-4' : ''}>
-                    <div className="text-base sm:text-lg font-display font-black text-[#28c2ff] leading-none tabular-nums">
-                      {o.metric}
-                    </div>
-                    <div className="text-[11px] font-medium text-slate-400 mt-1">{o.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Playable Per-Pillar Software Demo */}
-            <div className="lg:col-span-7">
-              <DigitalServiceHeroVisual slug={service.slug} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. EDITORIAL OVERVIEW + PROBLEMS SOLVED (Subtle Paper Dot Texture) */}
-      <section className="py-20 lg:py-24 bg-paper-dots border-b border-slate-200/80">
+      {/* 2. INTERACTIVE PREVIEW + CONCISE OVERVIEW */}
+      <section className="py-18 lg:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Documentary Studio Photo + Platforms Strip */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Concise Overview Copy + Bottlenecks */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-slate-200 bg-[#070B14] shadow-lg">
-                <Image
-                  src={service.studioImage}
-                  alt={service.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/70 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                  <span className="px-3 py-1 rounded-full bg-[#070B14]/85 border border-white/15 text-xs font-bold text-[#28c2ff]">
-                    {service.shortTitle}
-                  </span>
-                  <span className="text-xs font-bold text-white">6 Key Outcomes</span>
-                </div>
-              </div>
-
-              <div className="pt-2 space-y-3">
-                <h3 className="text-xs font-display font-extrabold uppercase tracking-wider text-slate-500">
-                  Key Outcomes Delivered
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {service.platformsAndFormats.map((pf) => (
-                    <span
-                      key={pf}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-slate-200/90 text-xs font-bold text-slate-800 shadow-2xs"
-                    >
-                      {pf}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Overview Copy + Clean Hairline Bottlenecks List */}
-            <div className="lg:col-span-7 space-y-6">
               <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-[-0.025em] leading-[1.1]">
                 {service.overviewTitle}
               </h2>
 
-              <div className="space-y-4 max-w-[65ch]">
-                {service.overviewParagraphs.map((para, i) => (
-                  <p key={i} className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {para}
-                  </p>
-                ))}
-              </div>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                {service.overviewParagraphs[0]}
+              </p>
 
-              <div className="pt-4 border-t border-slate-200/90 space-y-4">
-                <h3 className="text-sm font-display font-extrabold uppercase tracking-wider text-[#0284c7]">
-                  Common Bottlenecks We Eliminate
+              <div className="pt-4 border-t border-slate-200/90 space-y-3.5">
+                <h3 className="text-xs font-display font-extrabold uppercase tracking-wider text-[#0284c7]">
+                  Problems Solved
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                <div className="space-y-2.5">
                   {service.painPointsSolved.map((pain) => (
-                    <div key={pain} className="flex items-start gap-3">
+                    <div key={pain} className="flex items-start gap-2.5">
                       <AlertCircle className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" aria-hidden="true" />
                       <span className="text-sm font-semibold text-slate-800 leading-snug">
                         {pain}
@@ -254,6 +108,11 @@ export default async function DigitalServiceLandingPage({
                   ))}
                 </div>
               </div>
+            </div>
+
+            {/* Interactive Live Product Preview */}
+            <div className="lg:col-span-7">
+              <DigitalServiceHeroVisual slug={service.slug} />
             </div>
           </div>
         </div>
@@ -282,18 +141,9 @@ export default async function DigitalServiceLandingPage({
             {service.capabilities.map((cap, idx) => (
               <div
                 key={cap.title}
-                className="bg-white p-7 sm:p-8 flex flex-col justify-between gap-6"
+                className="bg-white p-7 sm:p-8 flex flex-col justify-between gap-5"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="text-xs font-mono font-bold tabular-nums"
-                      style={{ color: idx % 2 === 0 ? '#e16922' : '#0284c7' }}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <span className="h-px flex-1 bg-slate-100" aria-hidden="true" />
-                  </div>
+                <div className="space-y-2.5">
                   <h3 className="text-xl font-display font-black text-slate-950 leading-snug">
                     {cap.title}
                   </h3>

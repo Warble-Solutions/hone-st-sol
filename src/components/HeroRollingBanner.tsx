@@ -15,65 +15,46 @@ import { SITE_CONFIG } from '@/lib/site-config';
 interface Slide {
   id: number;
   label: string;
-  tagline: string;
-  title: string;
-  highlightText: string;
-  subtext: string;
+  titlePrefix: string;
+  titleHighlight: string;
+  subtitle: string;
   image: string;
   ctaText: string;
   ctaLink: string;
-  ctaSecondaryText: string;
-  ctaSecondaryLink: string;
-  ctaSecondaryExternal?: boolean;
-  statsBadge: { value: string; label: string };
+  ctaYoutube?: boolean;
 }
 
 const slides: Slide[] = [
   {
     id: 1,
-    label: 'Bhagavad Gita',
-    tagline: 'हर घर गीता • Free Daily Chanting on @har_ghar_gita',
-    title: 'Learn Gita Chanting on',
-    highlightText: '@har_ghar_gita',
-    subtext:
-      'Making Shrimad Bhagavad Gita simple to read, chant, and practice for families, students, and professionals through daily YouTube tutorials on @har_ghar_gita, free Ahmedabad classes, corporate workshops, and books.',
+    label: 'हर घर गीता · @har_ghar_gita',
+    titlePrefix: 'Learn Gita Chanting on',
+    titleHighlight: '@har_ghar_gita',
+    subtitle: 'Daily Sanskrit shloka tutorials on YouTube and free weekly classes in Ahmedabad.',
     image: '/images/gallery/live-session-06.jpg',
-    ctaText: 'Explore Bhagavad Gita',
-    ctaLink: '/bhagavad-gita',
-    ctaSecondaryText: 'Watch on YouTube',
-    ctaSecondaryLink: SITE_CONFIG.socials.youtube,
-    ctaSecondaryExternal: true,
-    statsBadge: { value: '25,000+', label: 'People Reached' },
+    ctaText: 'Watch on YouTube',
+    ctaLink: SITE_CONFIG.socials.youtube,
+    ctaYoutube: true,
   },
   {
     id: 2,
-    label: 'Business Consulting',
-    tagline: 'From Start Up to Scale Up • INR 50 Cr – 500 Cr',
-    title: 'Systems for',
-    highlightText: 'Steady Business Growth',
-    subtext:
-      'We review processes rather than blaming people, helping growing companies put clear SOPs, sales discipline, and last-mile RTM and GTM execution in place.',
+    label: 'Start Up to Scale Up',
+    titlePrefix: 'Systems for',
+    titleHighlight: 'Steady Growth',
+    subtitle: 'Hands-on business consulting, written SOPs, and field execution for growing companies.',
     image: '/images/digital-work/case-b2b-boardroom.jpg',
     ctaText: 'Business Consulting',
     ctaLink: '/business-consulting',
-    ctaSecondaryText: 'Contact Us',
-    ctaSecondaryLink: '/contact',
-    statsBadge: { value: '75+', label: 'Organizations' },
   },
   {
     id: 3,
-    label: 'Corporate Training',
-    tagline: '100+ Years Collective Faculty Experience',
-    title: 'Practical',
-    highlightText: 'Corporate Training',
-    subtext:
-      'Workshops built around real team needs in Sales, Marketing, Leadership, and Soft Skills, conducted on-site at client workplaces or at our Ahmedabad Training Centre.',
+    label: '100+ Years Collective Faculty',
+    titlePrefix: 'Practical',
+    titleHighlight: 'Corporate Training',
+    subtitle: 'Customized leadership, sales, and ownership workshops conducted across India.',
     image: '/images/gallery/omnimd-interactive-qa.jpg',
     ctaText: 'Corporate Training',
     ctaLink: '/corporate-training',
-    ctaSecondaryText: 'Training Centre',
-    ctaSecondaryLink: '/training-center',
-    statsBadge: { value: '100+ Yrs', label: 'Industry Experience' },
   },
 ];
 
@@ -91,9 +72,7 @@ export default function HeroRollingBanner() {
 
   useEffect(() => {
     if (isPaused) return;
-    const timer = setInterval(() => {
-      nextSlide();
-    }, 6500);
+    const timer = setInterval(nextSlide, 6500);
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
 
@@ -101,148 +80,115 @@ export default function HeroRollingBanner() {
 
   return (
     <section
-      className="relative w-full bg-white border-b border-slate-200/80"
+      className="relative w-full bg-[#070B14] text-white overflow-hidden min-h-[70vh] sm:min-h-[78vh] max-h-[820px] flex items-center justify-center py-24 sm:py-32"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-18 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left 5 Cols */}
-          <div className="lg:col-span-5 space-y-6">
-            <span className="eyebrow-orange">{slide.tagline}</span>
-
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-display font-black text-slate-950 leading-[1.06] tracking-tight">
-              {slide.title}{' '}
-              <span className="text-[#e16922] block">{slide.highlightText}</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              {slide.subtext}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <Link
-                href={slide.ctaLink}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-display font-bold text-sm text-white bg-[#e16922] hover:bg-[#c95919] shadow-md shadow-[#e16922]/20 transition-all"
-              >
-                <span>{slide.ctaText}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              {slide.ctaSecondaryExternal ? (
-                <a
-                  href={slide.ctaSecondaryLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-white bg-red-600 hover:bg-red-700 shadow-sm transition-all"
-                >
-                  <YouTubeIcon className="w-4 h-4" />
-                  <span>{slide.ctaSecondaryText}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              ) : (
-                <Link
-                  href={slide.ctaSecondaryLink}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-slate-800 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#0284c7] transition-all"
-                >
-                  <span>{slide.ctaSecondaryText}</span>
-                </Link>
-              )}
-            </div>
+      {/* Full-Bleed Crossfading Photography */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        {slides.map((s, idx) => (
+          <div
+            key={s.id}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+              idx === current ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <Image
+              src={s.image}
+              alt={s.titleHighlight}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className="object-cover object-center brightness-[0.55]"
+            />
           </div>
+        ))}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(7,11,20,0.32) 0%, rgba(7,11,20,0.72) 55%, rgba(7,11,20,0.92) 100%)',
+          }}
+        />
+      </div>
 
-          {/* Right 7 Cols */}
-          <div className="lg:col-span-7">
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xl">
-              <div className="relative aspect-[16/10] w-full">
-                {slides.map((s, idx) => (
-                  <div
-                    key={s.id}
-                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                      idx === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
-                    }`}
-                  >
-                    <Image
-                      src={s.image}
-                      alt={s.highlightText}
-                      fill
-                      priority={idx === 0}
-                      sizes="(max-width: 1024px) 100vw, 60vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
+      {/* Centered Minimal Typography */}
+      <div
+        key={slide.id}
+        className="studio-panel-swap relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-5"
+      >
+        <p className="text-xs font-display font-extrabold uppercase tracking-[0.24em] text-[#ff8c42]">
+          {slide.label}
+        </p>
 
-                {/* Stat Pill */}
-                <div className="absolute bottom-5 right-5 z-20 px-5 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg flex items-center gap-3.5">
-                  <span className="text-2xl sm:text-3xl font-display font-black text-[#e16922] leading-none">
-                    {slide.statsBadge.value}
-                  </span>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700 leading-tight">
-                    {slide.statsBadge.label}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-display font-black tracking-[-0.03em] leading-[1.05] text-white">
+          {slide.titlePrefix}{' '}
+          <span className="text-[#ff8c42]">{slide.titleHighlight}</span>
+        </h1>
 
-        {/* Slide Switcher Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-200/80 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5 sm:gap-8">
-            {slides.map((s, idx) => (
-              <button
-                key={s.id}
-                onClick={() => setCurrent(idx)}
-                className="group flex flex-col gap-2 text-left cursor-pointer"
-                aria-label={`Jump to ${s.label}`}
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`text-xs font-display font-black transition-colors ${
-                      idx === current
-                        ? 'text-[#e16922]'
-                        : 'text-slate-400 group-hover:text-slate-700'
-                    }`}
-                  >
-                    0{s.id}
-                  </span>
-                  <span
-                    className={`hidden sm:inline text-sm font-bold transition-colors ${
-                      idx === current ? 'text-slate-950' : 'text-slate-500'
-                    }`}
-                  >
-                    {s.label}
-                  </span>
-                </div>
-                <div
-                  className={`h-1 rounded-full transition-all duration-300 ${
-                    idx === current
-                      ? 'w-20 sm:w-28 bg-[#e16922]'
-                      : 'w-10 bg-slate-200 group-hover:bg-slate-300'
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
+        <p className="text-base sm:text-xl text-slate-200 max-w-xl mx-auto leading-relaxed">
+          {slide.subtitle}
+        </p>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={prevSlide}
-              className="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#e16922] hover:text-[#e16922] flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Previous slide"
+        <div className="pt-3 flex items-center justify-center">
+          {slide.ctaYoutube ? (
+            <a
+              href={slide.ctaLink}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-press inline-flex items-center gap-2.5 px-9 py-4 rounded-full bg-red-600 hover:bg-red-500 text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-red-600/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
             >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="w-11 h-11 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-[#0284c7] hover:text-[#0284c7] flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Next slide"
+              <YouTubeIcon className="w-4 h-4" />
+              <span>{slide.ctaText}</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link
+              href={slide.ctaLink}
+              className="btn-press inline-flex items-center gap-2 px-9 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
             >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+              <span>{slide.ctaText}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          )}
         </div>
+      </div>
+
+      {/* Bottom Minimal Slide Dots */}
+      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        {slides.map((s, idx) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setCurrent(idx)}
+            aria-label={`Show slide ${s.id}`}
+            className={`h-1.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42] ${
+              idx === current
+                ? 'w-9 bg-[#e16922]'
+                : 'w-2.5 bg-white/35 hover:bg-white/60'
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Bottom-Right Circular Arrows */}
+      <div className="hidden sm:flex items-center gap-2.5 absolute bottom-6 right-8 z-20">
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="btn-press w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+        >
+          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="btn-press w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+        >
+          <ChevronRight className="w-5 h-5" aria-hidden="true" />
+        </button>
       </div>
     </section>
   );

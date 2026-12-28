@@ -1,8 +1,8 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Phone, Mail, MapPin, FileDown, ArrowUpRight, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_SERVICES } from '@/data/digital-services';
@@ -34,46 +34,19 @@ const onboardingSteps = [
 export default function DigitalContactPage() {
   return (
     <div className="bg-white min-h-screen">
-      {/* Architectural Dark Stage Header with Studio Backdrop */}
-      <section className="bg-[#070B14] text-white border-b border-white/10 py-16 sm:py-22 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-          <Image
-            src="/images/digital-work/web-app-office.jpg"
-            alt="Hone ST Digital Solutions engineering team in Ahmedabad"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/84 to-[#070B14]/62" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-[#070B14]/55" />
-        </div>
-
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
-          <div className="space-y-4 max-w-3xl">
-            <div className="studio-enter inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#070B14]/70 backdrop-blur-md border border-white/15 text-xs font-display font-bold text-[#28c2ff]" style={{ '--enter-delay': '0ms' } as React.CSSProperties}>
-              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Response Within 1 Business Day</span>
-            </div>
-            <h1 className="studio-enter text-4xl sm:text-5xl lg:text-[56px] font-display font-black text-white tracking-[-0.03em] leading-[1.05]" style={{ '--enter-delay': '40ms' } as React.CSSProperties}>
-              Contact <span className="text-[#28c2ff]">Hone ST Digital Solutions</span>
-            </h1>
-            <p className="studio-enter text-base sm:text-lg text-slate-200 max-w-[60ch] leading-relaxed" style={{ '--enter-delay': '100ms' } as React.CSSProperties}>
-              Reach out for AI Agents &amp; Workflow Automation, SEO / AEO / GEO, Web, App &amp; Custom Software, or Interactive LMS &amp; Content Digitization.
-            </p>
-          </div>
-
-          <a
-            href={SITE_CONFIG.brochures.digital}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14]/70 hover:bg-white/[0.14] backdrop-blur-md text-white border border-white/20 font-display font-bold text-xs uppercase tracking-wider shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
-          >
-            <FileDown className="w-4 h-4 text-[#28c2ff]" aria-hidden="true" />
-            <span>Download Digital Brochure</span>
-          </a>
-        </div>
-      </section>
+      <CinematicBanner
+        image="/images/digital-work/web-app-office.jpg"
+        imageAlt="Hone ST Digital Solutions team in Ahmedabad"
+        label="Contact Digital Team"
+        labelColor="cyan"
+        titlePrefix="Start a"
+        titleHighlight="Project"
+        highlightColor="cyan"
+        subtitle="Connect with our Ahmedabad team for AI automation, search visibility, custom software, or LMS courses."
+        ctaType="external"
+        ctaLabel="Digital Brochure (PDF)"
+        ctaHref={SITE_CONFIG.brochures.digital}
+      />
 
       {/* Balanced 5 / 7 Contact & Engineering Onboarding Grid */}
       <section className="py-16 sm:py-22 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">

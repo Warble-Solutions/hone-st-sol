@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FileDown, ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -57,18 +58,16 @@ const brochures = [
 export default function BrochurePage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* Header */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-4">
-          <span className="eyebrow-orange">Resources &bull; Official Downloads</span>
-          <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-950 tracking-tight leading-[1.08]">
-            Company <span className="text-[#e16922]">Brochures</span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-            View online or download shareable PDF overviews of Hone ST Solutions and Hone ST Digital Solutions for internal reviews and management discussions.
-          </p>
-        </div>
-      </section>
+      <CinematicBanner
+        image="/images/centre/centre-1.png"
+        imageAlt="Hone ST Solutions Brochures"
+        label="Official Downloads"
+        labelColor="orange"
+        titlePrefix="Company"
+        titleHighlight="Brochures"
+        highlightColor="orange"
+        subtitle="Shareable PDF overviews of Hone ST Solutions and Hone ST Digital Solutions."
+      />
 
       {/* Two Brochure Showcase Cards */}
       <section className="py-16 sm:py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">

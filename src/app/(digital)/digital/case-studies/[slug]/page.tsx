@@ -3,14 +3,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
   DIGITAL_CASE_STUDIES,
   getDigitalCaseStudyBySlug,
   getDigitalServiceBySlug,
 } from '@/data/digital-services';
+import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
-import OpenProposalButton from '@/components/OpenProposalButton';
 import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
 
 export const dynamicParams = false;
@@ -51,89 +51,34 @@ export default async function DigitalCaseStudyDetailPage({
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Architectural Dark Stage Split Case Header with Atmospheric Backdrop */}
-      <section className="bg-[#070B14] text-white border-b border-white/10 py-16 sm:py-22 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-          <Image
-            src={cs.coverImage}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center opacity-25 blur-[2px] scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/96 via-[#070B14]/86 to-[#070B14]/70" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-[#070B14]/55" />
-        </div>
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 relative z-10">
-          <Link
-            href={getDigitalSiteUrl('/case-studies')}
-            className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-slate-400 hover:text-[#28c2ff] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] rounded-md"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Case Studies</span>
-          </Link>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-3">
-                <span className="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-wider text-[#ff8c42]">
-                  {cs.category} &bull; {cs.sector}
-                </span>
-                <h1 className="text-3xl sm:text-5xl font-display font-black text-white tracking-[-0.03em] leading-[1.06]">
-                  {cs.title}
-                </h1>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 py-4">
-                {cs.metrics.map((m, i) => (
-                  <div key={m.label} className={i > 0 ? 'pt-3 sm:pt-0 sm:pl-5' : 'pb-3 sm:pb-0 sm:pr-5'}>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-                      {m.label}
-                    </span>
-                    <strong className="text-base sm:text-lg font-display font-black text-[#28c2ff] mt-0.5 block">
-                      {m.value}
-                    </strong>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-1 flex flex-wrap items-center gap-3">
-                <OpenProposalButton
-                  serviceSlug={cs.relatedServiceSlug}
-                  label="Plan a Similar Project"
-                  variant="orange"
-                  className="text-xs uppercase tracking-wider px-6 py-3.5"
-                />
-                {relatedService && (
-                  <Link
-                    href={getDigitalSiteUrl(`/${relatedService.slug}`)}
-                    className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14]/70 hover:bg-white/[0.14] backdrop-blur-md text-white border border-white/20 font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
-                  >
-                    <span>Explore {relatedService.shortTitle}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-white/15 bg-[#0D1424] shadow-2xl">
-                <Image
-                  src={cs.coverImage}
-                  alt={cs.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Clean Full-Bleed Cinematic Case Banner */}
+      <CinematicBanner
+        image={cs.coverImage}
+        imageAlt={cs.title}
+        label={`${cs.category} · ${cs.sector}`}
+        labelColor={cs.accent === '#e16922' ? 'orange' : 'cyan'}
+        titlePrefix={cs.title}
+        subtitle={cs.objective}
+        ctaType="proposal"
+        ctaLabel="Plan a Similar Project"
+        proposalServiceSlug={cs.relatedServiceSlug}
+        backLink={{ label: 'Back to Case Studies', href: getDigitalSiteUrl('/case-studies') }}
+      />
 
       {/* Case Breakdown Ledger */}
-      <section className="py-18 sm:py-22 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 rounded-2xl bg-slate-50 border border-slate-200/90 p-5">
+          {cs.metrics.map((m, i) => (
+            <div key={m.label} className={i > 0 ? 'pt-3 sm:pt-0 sm:pl-6' : 'pb-3 sm:pb-0 sm:pr-6'}>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                {m.label}
+              </span>
+              <strong className="text-base sm:text-lg font-display font-black text-slate-950 mt-0.5 block">
+                {m.value}
+              </strong>
+            </div>
+          ))}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-y border-slate-200 py-8">
           <div className="pb-6 md:pb-0 md:pr-8 space-y-2.5">
             <span className="text-xs font-display font-extrabold uppercase tracking-wider text-[#e16922]">

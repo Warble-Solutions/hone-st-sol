@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { X, ZoomIn } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 
 interface GalleryItem {
   src: string;
@@ -53,14 +54,20 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-5">
-          <span className="eyebrow-orange">Real Sessions &amp; Spaces</span>
-          <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-950 tracking-tight">
-            Gallery
-          </h1>
+      <CinematicBanner
+        image="/images/gallery/live-session-10.jpg"
+        imageAlt="Hone ST Solutions Sessions and Training Centre Gallery"
+        label="Real Sessions & Spaces"
+        labelColor="orange"
+        titlePrefix="Photo"
+        titleHighlight="Gallery"
+        highlightColor="orange"
+        subtitle="Inside our Bhagavad Gita sessions, corporate workshops, and Ahmedabad Training Centre."
+      />
 
-          <div className="flex flex-wrap gap-2.5 pt-1">
+      <section className="bg-white border-b border-slate-200/80 py-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap gap-2.5">
             {filters.map((f) => (
               <button
                 key={f}

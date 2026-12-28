@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Monitor, Users, Wifi, Mic, CheckCircle2, MapPin } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -56,53 +57,20 @@ const eventCards = [
 export default function TrainingCenterPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* Split Hero */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="eyebrow-orange">{SITE_CONFIG.contact.addressLine1}, Makarba, Ahmedabad</span>
-              <h1 className="text-3xl sm:text-5xl font-display font-black text-slate-950 tracking-tight leading-[1.1]">
-                State-of-the-Art <span className="text-[#e16922]">Training Centre</span> &amp; Podcast Space
-              </h1>
-              <p className="text-base text-slate-600 leading-relaxed">
-                Fitted with a <strong>75&Prime; HD Smart Board</strong>, 25+ ergonomic chairs with writing pads, fast Wi-Fi, and quiet acoustics. Available for rent from an hour to a full day.
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {eventTypes.map((ev) => (
-                  <span key={ev} className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0284c7]" />
-                    {ev}
-                  </span>
-                ))}
-              </div>
-
-              <div className="pt-2">
-                <a
-                  href="#book-centre"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm transition-colors shadow-sm"
-                >
-                  <span>Contact for Bookings</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-100">
-                <Image
-                  src="/images/centre/centre-1.png"
-                  alt="Hone ST Solutions State-of-the-Art Training Centre"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Full-Bleed Cinematic Banner */}
+      <CinematicBanner
+        image="/images/centre/centre-1.png"
+        imageAlt="Hone ST Solutions Training Centre in Ahmedabad"
+        label="Makarba · Ahmedabad"
+        labelColor="orange"
+        titlePrefix="Ahmedabad"
+        titleHighlight="Training Centre"
+        highlightColor="orange"
+        subtitle="75-inch Smart Board, 25+ ergonomic seating, fast Wi-Fi, and podcast-ready acoustics."
+        ctaType="anchor"
+        ctaLabel="Book the Venue"
+        ctaHref="#book-centre"
+      />
 
       {/* 8-Photo Venue Showcase */}
       <section className="py-18 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">

@@ -14,18 +14,15 @@ import {
   BookOpen,
   Sparkles,
   PlayCircle,
-  Play,
-  ExternalLink,
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import VideoWisdom from '@/components/VideoWisdom';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
-import { YouTubeIcon } from '@/components/SocialIcons';
-import { getLatestHarGharGitaVideos } from '@/lib/youtube';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -145,130 +142,24 @@ const gitaFaqs = [
   },
 ];
 
-export default async function BhagavadGitaPage() {
-  const latestVideos = await getLatestHarGharGitaVideos(1);
-  const featuredVideo = latestVideos[0];
-
+export default function BhagavadGitaPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* 1. YOUTUBE-FIRST HERO (@har_ghar_gita Primary Funnel) */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-20">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-xs font-display font-extrabold uppercase tracking-wider text-red-700">
-                <YouTubeIcon className="w-4 h-4 text-red-600" />
-                <span>हर घर गीता &bull; @har_ghar_gita on YouTube</span>
-              </span>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 tracking-tight leading-[1.08]">
-                Learn Bhagavad Gita Chanting Daily on{' '}
-                <span className="text-[#e16922]">@har_ghar_gita</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Want to read and chant all 700 shlokas of Shrimad Bhagavad Gita cleanly from home? Our{' '}
-                <strong>@har_ghar_gita</strong> YouTube channel breaks down every verse word by word with simple pronunciation rules and everyday meaning, completely free for learners of all ages.
-              </p>
-
-              <div className="flex flex-wrap gap-2.5 text-xs font-bold text-slate-800">
-                {[
-                  'Daily Shloka Tutorials',
-                  'Full Chapter Recitations',
-                  'Zero Prior Sanskrit Needed',
-                ].map((pill) => (
-                  <span
-                    key={pill}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200/80"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-red-600 shrink-0" />
-                    <span>{pill}</span>
-                  </span>
-                ))}
-              </div>
-
-              <div className="pt-2 flex flex-wrap gap-3.5">
-                <a
-                  href={SITE_CONFIG.socials.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-sm shadow-md shadow-red-600/20 transition-colors"
-                >
-                  <YouTubeIcon className="w-4 h-4" />
-                  <span>Watch &amp; Subscribe on YouTube</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-                <a
-                  href="#youtube-channel"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-900 font-display font-bold text-sm border border-slate-300 transition-colors"
-                >
-                  <PlayCircle className="w-4 h-4 text-[#e16922]" />
-                  <span>Browse Latest Videos</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Featured Live YouTube Channel Spotlight Card */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl bg-slate-950 text-white border border-slate-800 overflow-hidden shadow-2xl">
-                <a
-                  href={featuredVideo ? featuredVideo.url : SITE_CONFIG.socials.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="relative aspect-video w-full bg-slate-900 block group overflow-hidden"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      featuredVideo
-                        ? featuredVideo.thumbnail
-                        : '/images/curated/gita-scripture-rehal.jpg'
-                    }
-                    alt={featuredVideo ? featuredVideo.title : '@har_ghar_gita YouTube Channel'}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex items-center justify-center">
-                    <div className="w-18 h-18 rounded-full bg-red-600 group-hover:bg-red-500 text-white shadow-xl flex items-center justify-center group-hover:scale-110 transition-all">
-                      <Play className="w-8 h-8 fill-current ml-1" />
-                    </div>
-                  </div>
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
-                    Latest Upload on @har_ghar_gita
-                  </span>
-                </a>
-
-                <div className="p-6 sm:p-7 space-y-4">
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#28c2ff] block">
-                      youtube.com/@har_ghar_gita
-                    </span>
-                    <h2 className="text-lg sm:text-xl font-display font-black text-white leading-snug">
-                      {featuredVideo
-                        ? featuredVideo.title
-                        : 'Daily Bhagavad Gita Shloka Chanting Tutorials'}
-                    </h2>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
-                    <span className="text-xs text-slate-300 font-medium">
-                      Taught by Mr Prasun Kundu &amp; Mrs Sandhya Kundu
-                    </span>
-                    <a
-                      href={SITE_CONFIG.socials.youtube}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#ff8c42] hover:text-white transition-colors"
-                    >
-                      <span>Open Channel</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. CLEAN FULL-BLEED CINEMATIC YOUTUBE-FIRST HERO BANNER */}
+      <CinematicBanner
+        image="/images/gallery/gita-auditorium-audience.jpg"
+        imageAlt="Har Ghar Gita session with families and learners"
+        label="हर घर गीता · @har_ghar_gita"
+        labelColor="orange"
+        titlePrefix="Learn Gita Chanting on"
+        titleHighlight="@har_ghar_gita"
+        highlightColor="orange"
+        subtitle="Daily Sanskrit shloka tutorials on YouTube and free weekly classes in Ahmedabad."
+        ctaType="youtube"
+        ctaLabel="Watch on YouTube"
+        ctaHref={SITE_CONFIG.socials.youtube}
+        tall
+      />
 
       {/* 2. LIVE YOUTUBE CHANNEL VIDEO GRID (Primary Focus Right Below Hero) */}
       <VideoWisdom

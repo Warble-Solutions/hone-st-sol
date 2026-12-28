@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Clock, Users, CheckCircle2, MapPin } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import { PROGRAMS_CATALOG } from '@/data/programs';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
 
@@ -18,19 +19,21 @@ export default function ProgramsPage() {
 
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* Header */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-5">
-          <span className="eyebrow-orange">100+ Years Collective Faculty Experience</span>
-          <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-950 tracking-tight">
-            Programs &amp; Workshops
-          </h1>
-          <p className="text-base text-slate-600 max-w-2xl">
-            Click <strong>Register Now</strong> on any program below to pick a preferred date, reserve seats, and receive instant booking confirmation.
-          </p>
+      <CinematicBanner
+        image="/images/gallery/reliance-workshop-cohort.jpg"
+        imageAlt="Hone ST Solutions Programs and Workshops"
+        label="100+ Years Collective Faculty"
+        labelColor="orange"
+        titlePrefix="Programs &"
+        titleHighlight="Workshops"
+        highlightColor="orange"
+        subtitle="Pick an upcoming date, reserve seats online, and receive instant confirmation."
+      />
 
-          {/* Category Filter Chips */}
-          <div className="flex flex-wrap gap-2.5 pt-2">
+      {/* Filter Bar */}
+      <section className="bg-white border-b border-slate-200/80 py-6">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap gap-2.5">
             {categories.map((cat) => (
               <button
                 key={cat}

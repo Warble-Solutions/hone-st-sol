@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -13,17 +14,16 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <span className="eyebrow-orange">Happy to Help</span>
-          <h1 className="text-4xl sm:text-5xl font-display font-black text-slate-950 tracking-tight">
-            Let&rsquo;s Get in Touch
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl">
-            Reach out directly or use the form below. Our team is glad to assist individuals and organizations across India.
-          </p>
-        </div>
-      </section>
+      <CinematicBanner
+        image="/images/centre/centre-2.png"
+        imageAlt="Contact Hone ST Solutions Ahmedabad"
+        label="Ahmedabad · India"
+        labelColor="orange"
+        titlePrefix="Let’s Get in"
+        titleHighlight="Touch"
+        highlightColor="orange"
+        subtitle="Connect with our team for Bhagavad Gita programs, consulting, training, or venue bookings."
+      />
 
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">

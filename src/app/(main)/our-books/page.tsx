@@ -9,6 +9,7 @@ import {
   Quote,
 } from 'lucide-react';
 import { YouTubeIcon } from '@/components/SocialIcons';
+import CinematicBanner from '@/components/CinematicBanner';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
@@ -80,19 +81,32 @@ const bookMoments = [
 export default function OurBooksPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* 1. Top Book Showcase */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-18">
+      {/* 1. Full-Bleed Cinematic Banner */}
+      <CinematicBanner
+        image="/images/books/launch-ama-stage.jpg"
+        imageAlt="Hone ST Solutions published Bhagavad Gita books"
+        label="Our Books"
+        labelColor="orange"
+        titlePrefix="Books on"
+        titleHighlight="Everyday Wisdom"
+        highlightColor="orange"
+        subtitle="50% of all book proceeds fund education for girls and underprivileged children."
+        ctaType="link"
+        ctaLabel="Order a Copy"
+        ctaHref="/contact?program=Order%20Book%3A%20Bhagavad%20Gita%20-%20A%20Story"
+      />
+
+      {/* Book Covers Showcase */}
+      <section className="bg-white border-b border-slate-200/80 py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="eyebrow-orange">Our Books</span>
-
-              <h1 className="text-3xl sm:text-5xl font-display font-black text-slate-950 tracking-tight leading-[1.1]">
+              <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-[1.1]">
                 Bhagavad Gita – A Story &amp; <span className="text-[#e16922]">एक कहानी स्वरूप</span>
-              </h1>
+              </h2>
 
               <p className="text-base text-slate-600 leading-relaxed">
-                A faithful word-for-word translation of all shlokas written as a natural story in English and Hindi, printed alongside the original Sanskrit verses.
+                A faithful word-for-word translation written as a natural story in English and Hindi alongside the original Sanskrit verses.
               </p>
 
               <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 border border-red-200/70 text-xs sm:text-sm font-bold text-red-700">

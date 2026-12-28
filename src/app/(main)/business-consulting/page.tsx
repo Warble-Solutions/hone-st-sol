@@ -22,6 +22,7 @@ import {
   Package,
 } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
+import CinematicBanner from '@/components/CinematicBanner';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
@@ -151,76 +152,20 @@ const consultingFaqs = [
 export default function BusinessConsultingPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* 1. Split Hero */}
-      <section className="bg-white border-b border-slate-200/80 py-14 sm:py-20">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="eyebrow-cyan">Business Consulting &bull; INR 50 Cr – 500 Cr</span>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 tracking-tight leading-[1.08]">
-                Growth <span className="text-[#e16922]">&ldquo;BECAUSE&rdquo;</span> and Not{' '}
-                <span className="text-[#0284c7]">&ldquo;IN SPITE&rdquo;</span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Markets change fast, and growing companies cannot rely on individual firefighting forever. We work with startups, SMEs, and mid-sized enterprises to put practical systems, clear SOPs, and disciplined RTM/GTM execution in place by reviewing <strong>processes, not people</strong>.
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {['Process Over People', 'Ground-Level RTM / GTM', '27+ Yrs Industry Experience'].map((pill) => (
-                  <span
-                    key={pill}
-                    className="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800"
-                  >
-                    {pill}
-                  </span>
-                ))}
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#get-in-touch"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm shadow-sm transition-colors"
-                >
-                  <span>Talk to Our Consulting Team</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={SITE_CONFIG.brochures.corporate}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-slate-50 hover:bg-white text-slate-800 font-display font-bold text-sm border border-slate-300 transition-colors"
-                >
-                  <FileDown className="w-4 h-4 text-[#0284c7]" />
-                  <span>Corporate Brochure</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-100">
-                <Image
-                  src="/images/digital-work/case-b2b-boardroom.jpg"
-                  alt="Hone ST Solutions Business Consulting Discussion"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute bottom-5 right-5 px-5 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md">
-                  <div className="text-lg font-display font-black text-[#e16922] leading-none">
-                    Start Up &rarr; Scale Up
-                  </div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mt-1">
-                    Systems, Processes &amp; Execution
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Full-Bleed Cinematic Banner */}
+      <CinematicBanner
+        image="/images/digital-work/case-b2b-boardroom.jpg"
+        imageAlt="Hone ST Solutions Business Consulting Discussion"
+        label="Business Consulting"
+        labelColor="cyan"
+        titlePrefix="From Start Up to"
+        titleHighlight="Scale Up"
+        highlightColor="orange"
+        subtitle="Reviewing processes, not people, with clear systems and field execution."
+        ctaType="anchor"
+        ctaLabel="Discuss Business Goals"
+        ctaHref="#get-in-touch"
+      />
 
       {/* 2. Start Up to Scale Up Diagram */}
       <section className="py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">

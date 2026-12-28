@@ -55,7 +55,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     ],
     capabilities: [
       {
-        title: '24/7 Lead Qualification & Support Assistants',
+        title: '24/7 AI Lead Assistants',
         summary: 'Smart assistants on websites and WhatsApp that answer routine buyer questions, collect requirements, and book calls automatically',
         points: [
           'Answers strictly from approved product catalogs, pricing rules, and FAQs',
@@ -63,7 +63,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'WhatsApp, Email & CRM Workflow Automation',
+        title: 'WhatsApp & CRM Automation',
         summary: 'Connect enquiry forms, WhatsApp Business, email inboxes, spreadsheets, and sales trackers so every lead moves forward automatically',
         points: [
           'Zero manual copy-pasting between lead sources and the sales pipeline',
@@ -71,7 +71,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Private Company Knowledge Assistants',
+        title: 'Private Company Knowledge AI',
         summary: 'Instant internal search assistants built over company SOPs, product manuals, policies, and past proposals',
         points: [
           'Answers based strictly on verified company files with clear page references',
@@ -79,7 +79,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Document Reading & Automated Daily Reports',
+        title: 'Automated Invoice & MIS Reports',
         summary: 'Automatically read key details from invoices, enquiry forms, or PDFs and prepare clean daily or weekly summaries for leadership',
         points: [
           'Turns messy PDFs, forms, and emails into clean, ready-to-use records',
@@ -87,7 +87,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Customer Onboarding & Operations Triggers',
+        title: 'Client Onboarding Triggers',
         summary: 'Automate welcome messages, document collection checklists, booking confirmations, and project status updates',
         points: [
           'Consistent, polite customer onboarding across every new order or client',
@@ -95,7 +95,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Safety Rules, Monitoring & Ongoing Care',
+        title: 'Safety Rules & Ongoing Care',
         summary: 'Thorough real-world testing, approval checkpoints, and ongoing care so automations stay accurate as operations expand',
         points: [
           'Clear fallback rules and human approval steps for sensitive decisions',
@@ -207,7 +207,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     ],
     capabilities: [
       {
-        title: 'Google Search & Site Health Foundations (SEO)',
+        title: 'Google Search SEO Foundations',
         summary: 'Fix hidden speed, mobile, and indexing issues so Google clearly understands and ranks every important service page',
         points: [
           'Faster mobile loading and clean navigation across all commercial pages',
@@ -215,7 +215,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Direct Answer Visibility (AEO)',
+        title: 'Featured Direct Answers (AEO)',
         summary: 'Structure clear service explanations and buyer FAQs so Google featured answer boxes and voice searches show the brand answer first',
         points: [
           'Concise question-and-answer sections written around real buyer enquiries',
@@ -223,7 +223,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'AI Assistant Recommendations (GEO)',
+        title: 'ChatGPT & AI Citations (GEO)',
         summary: 'Strengthen brand clarity, verifiable facts, and proof points so ChatGPT, Perplexity, and Gemini recommend the company accurately',
         points: [
           'Clear descriptions of services, industries served, locations, and real results',
@@ -231,7 +231,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Dedicated Service & Industry Pages',
+        title: 'High-Intent Service Pages',
         summary: 'Build focused landing pages tailored to the exact products, regions, and problems ideal customers search for',
         points: [
           'Separate, clear pages for each core offer instead of one vague overview',
@@ -239,7 +239,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Local Search & Google Business Profile',
+        title: 'Local Maps & Google Profile',
         summary: 'Strengthen regional discovery for companies serving Ahmedabad, Gujarat, pan-India industrial corridors, or international buyers',
         points: [
           'Google Business Profile categories, service listings, and review strategy',
@@ -247,7 +247,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Plain-English Monthly Lead & Visibility Reports',
+        title: 'Monthly Lead & Rank Reports',
         summary: 'Straightforward monthly check-ins showing search visibility, keyword progress, AI recommendation checks, and real inbound enquiries',
         points: [
           'Clear tracking of website enquiries and calls coming from organic search',
@@ -359,7 +359,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     ],
     capabilities: [
       {
-        title: 'Corporate Websites & Service Portals',
+        title: 'Fast Corporate Websites',
         summary: 'Fast, clear websites designed to build immediate buyer confidence and turn visitors into genuine business enquiries',
         points: [
           'Smooth mobile-first experience built for quick loading and strong search visibility',
@@ -367,7 +367,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Custom Business Software & Admin Dashboards',
+        title: 'Custom Operations Dashboards',
         summary: 'Tailored browser-based software for order tracking, client portals, bookings, approvals, and management reporting',
         points: [
           'Clean staff logins, role permissions, and organized business records',
@@ -375,7 +375,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Mobile App Development (Android & iOS)',
+        title: 'Android & iOS Mobile Apps',
         summary: 'Practical mobile apps built for customers, dealers, field staff, or learners',
         points: [
           'Simple, responsive screens tested on real Android and iOS phones',
@@ -383,7 +383,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Payment, CRM & Business Tool Connections',
+        title: 'Payment & CRM Integrations',
         summary: 'Connect websites or custom software smoothly with payment gateways, CRMs, accounting tools, email, and WhatsApp',
         points: [
           'Reliable automatic data sync so enquiries and orders never fall through the cracks',
@@ -391,7 +391,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Website Redesign & Legacy Tool Upgrades',
+        title: 'Legacy Website Modernization',
         summary: 'Modernize older websites or aging internal software cleanly without losing search rankings or past business records',
         points: [
           'Safe data transfer and clean link forwarding so existing Google traffic stays protected',
@@ -399,7 +399,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Ongoing Maintenance & Support (AMC)',
+        title: 'Annual Maintenance (AMC)',
         summary: 'Predictable post-launch care covering uptime monitoring, regular backups, security updates, and incremental improvements',
         points: [
           'Scheduled backups, security checks, and timely software updates',
@@ -493,7 +493,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     num: '04',
     title: 'LMS & Content Digitization',
     shortTitle: 'LMS & Content Digitization',
-    tagline: 'Interactive Employee Training Courses, Vernacular E-Learning & Digital Manuals',
+    tagline: 'Interactive E-Learning, Multilingual Courses & Digital Manuals',
     heroHeadline: 'Interactive E-Learning Courses & Content Digitization Built for High Completion',
     heroSummary:
       'Turn static slide decks, printed SOP binders, and classroom workshops into engaging, trackable online training courses. Hone ST Digital Solutions handles instructional design, interactive simulations, Hindi and regional Indian language localization, voiceovers, and ready-to-launch LMS delivery so every branch trains consistently.',
@@ -511,7 +511,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     ],
     capabilities: [
       {
-        title: 'Instructional Design & Course Storyboarding',
+        title: 'Instructional Course Design',
         summary: 'Turn raw subject-matter notes, SOP manuals, and workshop slides into clear, engaging course scripts and visual storyboards',
         points: [
           'Practical workplace scenarios, clear learning goals, and crisp on-screen text',
@@ -519,7 +519,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Interactive E-Learning & Hands-On Simulations',
+        title: 'Interactive Hands-On Simulations',
         summary: 'Build custom interactive training modules, guided software walkthroughs, real-life decision scenarios, and graded quizzes',
         points: [
           'Step-by-step practice simulations for store, plant, billing, and field workflows',
@@ -527,7 +527,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Hindi & Regional Indian Language Localization',
+        title: 'Hindi & Regional Localization',
         summary: 'Adapt English training courses into natural Hindi and regional Indian languages with clear voiceovers, captions, and clean native text',
         points: [
           'Natural-sounding voiceover pacing with synchronized on-screen subtitles per screen',
@@ -535,7 +535,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'LMS-Ready Delivery & Training Portal Setup',
+        title: 'LMS Portal & Tracking Setup',
         summary: 'Deliver ready-to-upload training packages tested on existing company LMS portals, or set up a dedicated online training hub',
         points: [
           'Verified completion status, bookmarking, and quiz score reporting on any standard LMS',
@@ -543,7 +543,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Printed Manual & Handbook Digitization',
+        title: 'Searchable Digital Handbooks',
         summary: 'Convert physical books, safety handbooks, and printed SOP binders into clean, searchable digital libraries and interactive handbooks',
         points: [
           'High-clarity digitization with instant text search across English and Indian languages',
@@ -551,7 +551,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
         ],
       },
       {
-        title: 'Course Audits, Fixes & Policy Updates',
+        title: 'Course QA & Policy Updates',
         summary: 'Review existing digital training modules, fix broken interactions or audio timing issues, and update screens whenever company policies change',
         points: [
           'Screen-by-screen quality review covering quizzes, clickable steps, audio, and captions',
