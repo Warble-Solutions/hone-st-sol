@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
 import { Outfit, Inter } from 'next/font/google';
+import BrochureModalProvider from '@/components/BrochureModalProvider';
 import './globals.css';
 
 const outfit = Outfit({
   subsets: ['latin'],
   variable: '--font-display',
-  weight: ['400', '500', '600', '700', '800', '900'],
   display: 'swap',
 });
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
-  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -28,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${inter.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans antialiased selection:bg-[#e16922] selection:text-white">
-        {children}
+        <BrochureModalProvider>{children}</BrochureModalProvider>
       </body>
     </html>
   );

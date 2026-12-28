@@ -66,7 +66,7 @@ export default function TrainingCenterPage() {
         titlePrefix="Ahmedabad"
         titleHighlight="Training Centre"
         highlightColor="orange"
-        subtitle="75-inch Smart Board, 25+ ergonomic seating, fast Wi-Fi, and podcast-ready acoustics."
+        subtitle="75-inch Smart Board, 25+ ergonomic seating, fast Wi-Fi, and podcast-ready acoustics"
         ctaType="anchor"
         ctaLabel="Book the Venue"
         ctaHref="#book-centre"

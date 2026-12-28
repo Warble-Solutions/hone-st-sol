@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { YouTubeIcon } from './SocialIcons';
 import OpenProposalButton from './OpenProposalButton';
+import BrochureDownloadButton from './BrochureDownloadButton';
+import type { BrochureId } from './BrochureModal';
 
 export interface CinematicBannerProps {
   image: string;
@@ -15,10 +17,11 @@ export interface CinematicBannerProps {
   titleSuffix?: string;
   highlightColor?: 'orange' | 'cyan';
   subtitle: string;
-  ctaType?: 'link' | 'anchor' | 'external' | 'youtube' | 'proposal' | 'none';
+  ctaType?: 'link' | 'anchor' | 'external' | 'youtube' | 'proposal' | 'brochure' | 'none';
   ctaLabel?: string;
   ctaHref?: string;
   proposalServiceSlug?: string;
+  brochureId?: BrochureId;
   tall?: boolean;
   backLink?: { label: string; href: string };
 }
@@ -37,6 +40,7 @@ export default function CinematicBanner({
   ctaLabel,
   ctaHref,
   proposalServiceSlug,
+  brochureId = 'digital',
   tall = false,
   backLink,
 }: CinematicBannerProps) {
@@ -111,7 +115,7 @@ export default function CinematicBanner({
         </h1>
 
         <p className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto leading-relaxed">
-          {subtitle}
+          {subtitle.replace(/\.+$/, '')}
         </p>
 
         {ctaType !== 'none' && ctaLabel && (
@@ -119,6 +123,15 @@ export default function CinematicBanner({
             {ctaType === 'proposal' && (
               <OpenProposalButton
                 serviceSlug={proposalServiceSlug}
+                label={ctaLabel}
+                variant="orange"
+                className="px-8 py-4 text-sm uppercase tracking-wider"
+              />
+            )}
+
+            {ctaType === 'brochure' && (
+              <BrochureDownloadButton
+                brochureId={brochureId}
                 label={ctaLabel}
                 variant="orange"
                 className="px-8 py-4 text-sm uppercase tracking-wider"

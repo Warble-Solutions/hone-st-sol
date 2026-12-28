@@ -18,6 +18,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
+import CorporateGitaPart2Cover from '@/components/CorporateGitaPart2Cover';
 import VideoWisdom from '@/components/VideoWisdom';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
@@ -154,7 +155,7 @@ export default function BhagavadGitaPage() {
         titlePrefix="Learn Gita Chanting on"
         titleHighlight="@har_ghar_gita"
         highlightColor="orange"
-        subtitle="Daily Sanskrit shloka tutorials on YouTube and free weekly classes in Ahmedabad."
+        subtitle="Daily Sanskrit shloka tutorials on YouTube and free weekly classes in Ahmedabad"
         ctaType="youtube"
         ctaLabel="Watch on YouTube"
         ctaHref={SITE_CONFIG.socials.youtube}
@@ -417,17 +418,17 @@ export default function BhagavadGitaPage() {
         </div>
       </section>
 
-      {/* 5. Books Companion Section (50% Girls' Education CSR) */}
+      {/* 5. Books Companion Section (All 4 Authored Books • 50% Girls' Education CSR) */}
       <section className="py-20 bg-white border-y border-slate-200/80">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="eyebrow-orange">Companion Books</span>
+            <div className="lg:col-span-5 space-y-5">
+              <span className="eyebrow-orange">4 Published Books</span>
               <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-tight">
-                Bhagavad Gita – A Story &amp; एक कहानी स्वरूप
+                Bhagavad Gita – A Story &amp; The Corporate Bhagavad Gita (Parts 1 &amp; 2)
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Read alongside our @har_ghar_gita YouTube videos with a faithful word-for-word story edition in English and Hindi, printed next to the original Sanskrit shlokas.
+                Pair daily @har_ghar_gita chanting with our English and Hindi story editions plus The Corporate Bhagavad Gita Part 1 and the newly released Part 2.
               </p>
               <div className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 border border-red-200/80 text-xs sm:text-sm font-bold text-red-700">
                 <Heart className="w-4 h-4 fill-red-500 text-red-500 shrink-0" />
@@ -439,31 +440,66 @@ export default function BhagavadGitaPage() {
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-sm transition-colors"
                 >
                   <BookOpen className="w-4 h-4 text-[#28c2ff]" />
-                  <span>Explore Our Books</span>
+                  <span>Explore All 4 Books</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200/90 flex items-center justify-center gap-6 sm:gap-8">
-                <div className="relative w-32 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-white">
-                  <Image
-                    src="/images/books/bhagavad-gita-story-en.png"
-                    alt="Bhagavad Gita – A Story (English Edition)"
-                    fill
-                    sizes="160px"
-                    className="object-cover"
-                  />
+            <div className="lg:col-span-7">
+              <div className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/90 grid grid-cols-2 sm:grid-cols-4 gap-5 items-start">
+                <div className="space-y-2 text-center">
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                    <Image
+                      src="/images/books/bhagavad-gita-story-en.png"
+                      alt="Bhagavad Gita – A Story (English Edition)"
+                      fill
+                      sizes="(max-width: 640px) 45vw, 170px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
+                    A Story (English)
+                  </p>
                 </div>
-                <div className="relative w-32 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-white">
-                  <Image
-                    src="/images/books/bhagavad-gita-story-hi.png"
-                    alt="भगवद् गीता – एक कहानी स्वरूप (Hindi Edition)"
-                    fill
-                    sizes="160px"
-                    className="object-cover"
-                  />
+
+                <div className="space-y-2 text-center">
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                    <Image
+                      src="/images/books/bhagavad-gita-story-hi.png"
+                      alt="भगवद् गीता – एक कहानी स्वरूप (Hindi Edition)"
+                      fill
+                      sizes="(max-width: 640px) 45vw, 170px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
+                    एक कहानी स्वरूप (Hindi)
+                  </p>
+                </div>
+
+                <div className="space-y-2 text-center">
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                    <Image
+                      src="/images/books/corporate-bhagavad-gita.png"
+                      alt="The Corporate Bhagavad Gita Part 1"
+                      fill
+                      sizes="(max-width: 640px) 45vw, 170px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
+                    Corporate Gita · Part 1
+                  </p>
+                </div>
+
+                <div className="space-y-2 text-center">
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-[#0F172A]">
+                    <CorporateGitaPart2Cover compact />
+                  </div>
+                  <p className="text-[11px] font-display font-bold text-[#e16922] leading-snug">
+                    Corporate Gita · Part 2
+                  </p>
                 </div>
               </div>
             </div>

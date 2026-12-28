@@ -2,9 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FileDown, ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
-import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
+import BrochureDownloadButton from '@/components/BrochureDownloadButton';
+import { getDigitalSiteUrl } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Brochures',
@@ -14,13 +15,11 @@ export const metadata: Metadata = {
 
 const brochures = [
   {
-    id: 'corporate',
+    id: 'corporate' as const,
     tag: 'Who Are We?',
     title: 'Hone ST Solutions Corporate Brochure',
     subtitle:
       'An overview of Hone ST Solutions across Business Consulting, Corporate Training, Bhagavad Gita Programs, Published Books, and the Ahmedabad Training Centre.',
-    pdfUrl: SITE_CONFIG.brochures.corporate,
-    downloadName: 'Hone-ST-Corporate-Brochure.pdf',
     coverImage: '/images/gallery/live-session-12.jpg',
     coverAlt: 'Hone ST Solutions Corporate Brochure cover preview',
     accent: '#e16922' as const,
@@ -34,13 +33,11 @@ const brochures = [
     exploreLabel: 'Explore Corporate Training',
   },
   {
-    id: 'digital',
+    id: 'digital' as const,
     tag: 'Digital Solutions',
     title: 'Digital Transformation Brochure',
     subtitle:
       'Capabilities overview from Hone ST Digital Solutions covering AI Agents & Automation, SEO / AEO / GEO Search Visibility, Web, App & Custom Software, and Interactive LMS & Content Digitization.',
-    pdfUrl: SITE_CONFIG.brochures.digital,
-    downloadName: 'Hone-ST-Digital-Transformation-Brochure.pdf',
     coverImage: '/images/digital-work/ai-automation-studio.jpg',
     coverAlt: 'Hone ST Digital Transformation Brochure cover preview',
     accent: '#0284c7' as const,
@@ -66,7 +63,7 @@ export default function BrochurePage() {
         titlePrefix="Company"
         titleHighlight="Brochures"
         highlightColor="orange"
-        subtitle="Shareable PDF overviews of Hone ST Solutions and Hone ST Digital Solutions."
+        subtitle="Shareable PDF overviews of Hone ST Solutions and Hone ST Digital Solutions"
       />
 
       {/* Two Brochure Showcase Cards */}
@@ -135,28 +132,11 @@ export default function BrochurePage() {
 
                 <div className="px-7 sm:px-9 pb-8 pt-2 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={b.pdfUrl}
-                      download={b.downloadName}
-                      className={`btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-display font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
-                        isOrange
-                          ? 'bg-[#e16922] hover:bg-[#c95919] focus-visible:ring-[#e16922]'
-                          : 'bg-[#0284c7] hover:bg-[#0369a1] focus-visible:ring-[#0284c7]'
-                      }`}
-                    >
-                      <FileDown className="w-4 h-4" aria-hidden="true" />
-                      <span>Download PDF</span>
-                    </a>
-
-                    <a
-                      href={b.pdfUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 font-display font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
-                    >
-                      <span>View in Browser</span>
-                      <ExternalLink className="w-4 h-4 text-slate-500" aria-hidden="true" />
-                    </a>
+                    <BrochureDownloadButton
+                      brochureId={b.id}
+                      label="Download Brochure PDF"
+                      variant={isOrange ? 'orange' : 'cyan'}
+                    />
                   </div>
 
                   <div className="pt-3 border-t border-slate-100">

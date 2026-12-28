@@ -139,7 +139,7 @@ export default function TestimonialsPage() {
         titlePrefix="Participant"
         titleHighlight="Testimonials"
         highlightColor="orange"
-        subtitle="Feedback from corporate leaders, teams, and daily Bhagavad Gita learners."
+        subtitle="Feedback from corporate leaders, teams, and daily Bhagavad Gita learners"
       />
 
       <section className="bg-white border-b border-slate-200/80 py-6">

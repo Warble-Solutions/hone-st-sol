@@ -1,13 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, FileDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
 import DigitalHeroBanner from '@/components/DigitalHeroBanner';
 import DigitalServicesStage from '@/components/DigitalServicesStage';
-import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
+import BrochureDownloadButton from '@/components/BrochureDownloadButton';
+import { getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_CASE_STUDIES } from '@/data/digital-services';
 
 const digitalFaqs = [
@@ -152,15 +153,12 @@ export default function DigitalHomePage() {
             <h3 className="text-lg sm:text-xl font-display font-black text-white">
               Need a Shareable PDF Overview for Leadership?
             </h3>
-            <a
-              href={SITE_CONFIG.brochures.digital}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-press inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-display font-bold text-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
-            >
-              <FileDown className="w-4 h-4 text-[#0284c7]" aria-hidden="true" />
-              <span>Download Brochure</span>
-            </a>
+            <BrochureDownloadButton
+              brochureId="digital"
+              label="Download Brochure"
+              variant="white"
+              className="py-3 shrink-0"
+            />
           </div>
         </div>
       </section>

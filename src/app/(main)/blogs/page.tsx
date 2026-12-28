@@ -23,7 +23,7 @@ export default function BlogsIndexPage() {
         titlePrefix="Articles &"
         titleHighlight="Reflections"
         highlightColor="orange"
-        subtitle="Bhagavad Gita insights, management principles, and daily chanting guides by our founders."
+        subtitle="Bhagavad Gita insights, management principles, and daily chanting guides by our founders"
       />
 
       <section className="py-16 sm:py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">

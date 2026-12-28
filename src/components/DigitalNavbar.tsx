@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowRight, ArrowUpLeft, ChevronDown } from 'lucide-react';
-import { SITE_CONFIG, getMainSiteUrl, getDigitalSiteUrl } from '@/lib/site-config';
+import { getMainSiteUrl, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_SERVICES } from '@/data/digital-services';
 import { useProposalModal } from './ProposalModalProvider';
 
@@ -117,12 +117,10 @@ export default function DigitalNavbar() {
             </Link>
 
             <a
-              href={SITE_CONFIG.brochures.digital}
-              target="_blank"
-              rel="noreferrer"
+              href={getMainSiteUrl('/brochure')}
               className="px-3.5 py-2 text-[15px] font-semibold text-slate-700 hover:text-[#e16922] rounded-lg transition-colors"
             >
-              Brochure
+              Brochures
             </a>
 
             <a
@@ -184,12 +182,11 @@ export default function DigitalNavbar() {
           </Link>
 
           <a
-            href={SITE_CONFIG.brochures.digital}
-            target="_blank"
-            rel="noreferrer"
+            href={getMainSiteUrl('/brochure')}
+            onClick={() => setIsOpen(false)}
             className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >
-            Digital Transformation Brochure
+            Brochures
           </a>
 
           <a

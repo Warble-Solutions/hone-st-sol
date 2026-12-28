@@ -160,7 +160,7 @@ export default function CorporateTrainingPage() {
         titlePrefix="Customized"
         titleHighlight="Corporate Training"
         highlightColor="orange"
-        subtitle="Interactive TNI workshops led by practitioners with 100+ years combined experience."
+        subtitle="Interactive TNI workshops led by practitioners with 100+ years combined experience"
         ctaType="link"
         ctaLabel="Discuss Training"
         ctaHref="/contact?program=Corporate%20Training%20(TNI)"

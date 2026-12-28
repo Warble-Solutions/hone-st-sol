@@ -22,7 +22,7 @@ export default function ContactPage() {
         titlePrefix="Let’s Get in"
         titleHighlight="Touch"
         highlightColor="orange"
-        subtitle="Connect with our team for Bhagavad Gita programs, consulting, training, or venue bookings."
+        subtitle="Connect with our team for Bhagavad Gita programs, consulting, training, or venue bookings"
       />
 
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

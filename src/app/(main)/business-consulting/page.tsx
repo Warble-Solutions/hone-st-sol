@@ -8,7 +8,6 @@ import {
   Network,
   Users,
   CheckCircle2,
-  FileDown,
   ArrowRight,
   Award,
   Sun,
@@ -20,13 +19,18 @@ import {
   Repeat,
   Building,
   Package,
+  HeartPulse,
+  Landmark,
+  GraduationCap,
+  FlaskConical,
+  Utensils,
+  Truck,
 } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import CinematicBanner from '@/components/CinematicBanner';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
-import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Business Consulting | From Start Up to Scale Up',
@@ -128,6 +132,12 @@ const industries = [
   { icon: Repeat, name: 'Trading' },
   { icon: Building, name: 'Infrastructure' },
   { icon: Package, name: 'FMCG' },
+  { icon: HeartPulse, name: 'Healthcare & Life Sciences' },
+  { icon: Landmark, name: 'Banking & Finance' },
+  { icon: GraduationCap, name: 'Education & Institutes' },
+  { icon: FlaskConical, name: 'Pharmaceuticals' },
+  { icon: Utensils, name: 'Food & Beverages' },
+  { icon: Truck, name: 'Logistics & Distribution' },
 ];
 
 const consultingFaqs = [
@@ -161,7 +171,7 @@ export default function BusinessConsultingPage() {
         titlePrefix="From Start Up to"
         titleHighlight="Scale Up"
         highlightColor="orange"
-        subtitle="Reviewing processes, not people, with clear systems and field execution."
+        subtitle="Reviewing processes, not people, with clear systems and field execution"
         ctaType="anchor"
         ctaLabel="Discuss Business Goals"
         ctaHref="#get-in-touch"

@@ -42,10 +42,10 @@ export default function DigitalContactPage() {
         titlePrefix="Start a"
         titleHighlight="Project"
         highlightColor="cyan"
-        subtitle="Connect with our Ahmedabad team for AI automation, search visibility, custom software, or LMS courses."
-        ctaType="external"
+        subtitle="Connect with our Ahmedabad team for AI automation, search visibility, custom software, or LMS courses"
+        ctaType="brochure"
+        brochureId="digital"
         ctaLabel="Digital Brochure (PDF)"
-        ctaHref={SITE_CONFIG.brochures.digital}
       />
 
       {/* Balanced 5 / 7 Contact & Engineering Onboarding Grid */}

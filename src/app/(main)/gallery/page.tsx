@@ -62,7 +62,7 @@ export default function GalleryPage() {
         titlePrefix="Photo"
         titleHighlight="Gallery"
         highlightColor="orange"
-        subtitle="Inside our Bhagavad Gita sessions, corporate workshops, and Ahmedabad Training Centre."
+        subtitle="Inside our Bhagavad Gita sessions, corporate workshops, and Ahmedabad Training Centre"
       />
 
       <section className="bg-white border-b border-slate-200/80 py-6">

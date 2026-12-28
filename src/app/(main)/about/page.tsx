@@ -16,6 +16,7 @@ import {
   InstagramIcon,
 } from '@/components/SocialIcons';
 import CinematicBanner from '@/components/CinematicBanner';
+import CorporateGitaPart2Cover from '@/components/CorporateGitaPart2Cover';
 import { VisionMissionSection, OurValuesSection } from '@/components/HonestBlueprintSection';
 import ClientTicker from '@/components/ClientTicker';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
@@ -86,7 +87,7 @@ export default function AboutUsPage() {
         titlePrefix="What Mind Can Conceive,"
         titleHighlight="Man Can Achieve"
         highlightColor="orange"
-        subtitle="Serving organizations and individuals across Consulting, Training, Bhagavad Gita, and Digital Solutions."
+        subtitle="Serving organizations and individuals across Consulting, Training, Bhagavad Gita, and Digital Solutions"
       />
 
       {/* Compact Stats Strip */}
@@ -169,34 +170,37 @@ export default function AboutUsPage() {
         {/* Our Books Callout */}
         <div className="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-10 shadow-2xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-6 space-y-4">
               <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-red-600">
                 <Heart className="w-4 h-4 fill-red-500 text-red-500" /> 50% Proceeds Support Girls&rsquo; Education
               </span>
               <h3 className="text-2xl sm:text-3xl font-display font-black text-slate-950">
-                Our Books
+                Our 4 Books
               </h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                <em>The Corporate Bhagavad Gita</em> (focused on Chapter 18 and living by DESIGN, not DEFAULT) and <em>Bhagavad Gita – A Story</em> (in English and Hindi) make the Gita approachable for readers of every age.
+                <em>Bhagavad Gita – A Story</em> (English and Hindi) plus <em>The Corporate Bhagavad Gita</em> Part 1 and the newly released Part 2 make the Gita approachable for readers of every age.
               </p>
               <Link
                 href="/our-books"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                <span>Explore Our Books</span>
+                <span>Explore All 4 Books</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="lg:col-span-5 flex items-center justify-center gap-5 bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
-              <div className="relative w-28 sm:w-32 aspect-[2/3] book-frame overflow-hidden bg-white">
-                <Image src="/images/books/corporate-bhagavad-gita.png" alt="The Corporate Bhagavad Gita" fill sizes="130px" className="object-cover" />
-              </div>
-              <div className="relative w-28 sm:w-32 aspect-[2/3] book-frame overflow-hidden bg-white">
+            <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
+              <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
                 <Image src="/images/books/bhagavad-gita-story-en.png" alt="Bhagavad Gita – A Story" fill sizes="130px" className="object-cover" />
               </div>
-              <div className="relative w-28 sm:w-32 aspect-[2/3] book-frame overflow-hidden bg-white">
+              <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
                 <Image src="/images/books/bhagavad-gita-story-hi.png" alt="भगवद् गीता – एक कहानी स्वरूप" fill sizes="130px" className="object-cover" />
+              </div>
+              <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                <Image src="/images/books/corporate-bhagavad-gita.png" alt="The Corporate Bhagavad Gita Part 1" fill sizes="130px" className="object-cover" />
+              </div>
+              <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-[#0F172A]">
+                <CorporateGitaPart2Cover compact />
               </div>
             </div>
           </div>

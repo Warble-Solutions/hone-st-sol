@@ -6,7 +6,6 @@ import {
   Phone,
   MapPin,
   ArrowUpLeft,
-  FileDown,
 } from 'lucide-react';
 import {
   LinkedInIcon,
@@ -15,6 +14,7 @@ import {
   YouTubeIcon,
 } from './SocialIcons';
 import OpenProposalButton from './OpenProposalButton';
+import BrochureDownloadButton from './BrochureDownloadButton';
 import { SITE_CONFIG, getMainSiteUrl, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_SERVICES } from '@/data/digital-services';
 
@@ -75,15 +75,11 @@ export default function DigitalFooter() {
               Practical digital solutions for growing companies: AI Agents &amp; Workflow Automation, SEO / AEO / GEO, Web, App &amp; Custom Software, and Interactive LMS &amp; Content Digitization.
             </p>
 
-            <a
-              href={SITE_CONFIG.brochures.digital}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white transition-colors"
-            >
-              <FileDown className="w-4 h-4 text-[#28c2ff]" />
-              <span>Digital Transformation Brochure (PDF)</span>
-            </a>
+            <BrochureDownloadButton
+              brochureId="digital"
+              label="Digital Transformation Brochure (PDF)"
+              variant="ghost-dark"
+            />
 
             <div className="pt-1 flex items-center gap-2.5 text-slate-300">
               <a

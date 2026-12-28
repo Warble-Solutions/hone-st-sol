@@ -20,7 +20,7 @@ export default function DigitalCaseStudiesPage() {
         titlePrefix="Selected"
         titleHighlight="Client Work"
         highlightColor="cyan"
-        subtitle="Real outcomes across AI automation, Google and AI search, custom software, and LMS training."
+        subtitle="Real outcomes across AI automation, Google and AI search, custom software, and LMS training"
         ctaType="proposal"
         ctaLabel="Get a Proposal"
       />

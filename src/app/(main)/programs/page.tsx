@@ -27,7 +27,7 @@ export default function ProgramsPage() {
         titlePrefix="Programs &"
         titleHighlight="Workshops"
         highlightColor="orange"
-        subtitle="Pick an upcoming date, reserve seats online, and receive instant confirmation."
+        subtitle="Pick an upcoming date, reserve seats online, and receive instant confirmation"
       />
 
       {/* Filter Bar */}
