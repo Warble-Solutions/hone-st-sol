@@ -26,7 +26,7 @@ export default function ProgramsPage() {
             Programs &amp; Workshops
           </h1>
           <p className="text-base text-slate-600 max-w-2xl">
-            Click <strong>Register Now</strong> on any program below to pick your preferred date, reserve seats, and receive instant booking confirmation.
+            Click <strong>Register Now</strong> on any program below to pick a preferred date, reserve seats, and receive instant booking confirmation.
           </p>
 
           {/* Category Filter Chips */}

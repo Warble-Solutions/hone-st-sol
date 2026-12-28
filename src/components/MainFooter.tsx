@@ -63,7 +63,7 @@ export default function MainFooter() {
             </Link>
 
             <p className="text-sm text-slate-600 leading-relaxed">
-              Hone ST Solutions strives to equip you with the right resources to help your business succeed in today&rsquo;s hyper competitive markets. Our team with collective experience of 50+ years will take care of all your needs.
+              Hone ST Solutions strives to equip businesses and individuals with the right systems and training to succeed in today&rsquo;s hyper competitive markets. Our team brings over 50+ years of collective corporate leadership experience.
             </p>
 
             <div className="pt-1 flex items-center gap-2.5 text-slate-600">

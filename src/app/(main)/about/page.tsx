@@ -67,10 +67,10 @@ export default function AboutUsPage() {
     },
     {
       title: 'Digital Solutions',
-      summary: 'Websites, apps, SEO, social media & content digitization',
-      image: '/images/digital-work/social-creative-team.jpg',
+      summary: 'AI Automation, SEO/AEO/GEO, Web & Software, and Interactive LMS Courses',
+      image: '/images/digital-work/ai-automation-studio.jpg',
       href: digitalUrl,
-      external: true,
+      external: false,
     },
   ];
 
@@ -89,25 +89,27 @@ export default function AboutUsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {stats.map((s) => {
               const Icon = s.icon;
               return (
                 <div
                   key={s.label}
-                  className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-4"
+                  className="p-3.5 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3 sm:gap-4 min-w-0"
                 >
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0"
+                    className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-white shrink-0"
                     style={{ backgroundColor: s.color }}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <div className="text-2xl sm:text-3xl font-display font-black text-slate-950 leading-none">
+                  <div className="min-w-0">
+                    <div className="text-lg sm:text-3xl font-display font-black text-slate-950 leading-none tabular-nums">
                       {s.value}
                     </div>
-                    <div className="text-xs font-semibold text-slate-500 mt-1">{s.label}</div>
+                    <div className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1 leading-tight">
+                      {s.label}
+                    </div>
                   </div>
                 </div>
               );

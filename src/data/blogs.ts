@@ -66,13 +66,13 @@ export const REAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'quote',
-        text: 'Do your best with commitment and care, and stay calm about results because they arrive naturally from right action.',
+        text: 'Give every task full commitment and care, and stay calm about results because they arrive naturally from right action.',
       },
       {
         type: 'p',
         text: 'When managers work this way, review meetings stay fair and action plans stay clear. Teams handle pressure better, stay honest about challenges, and stick together longer.',
       },
-      { type: 'h2', text: 'Practice What You Preach' },
+      { type: 'h2', text: 'Lead by Personal Example' },
       {
         type: 'shloka',
         lines: [
@@ -111,11 +111,11 @@ export const REAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'In any managerial role, knowing your ground reality well (Product, Price, Promotion, Packaging, Competition, and Customer) gives you the confidence to handle both good quarters and tough ones with composure.',
+        text: 'In any managerial role, knowing the ground reality well (Product, Price, Promotion, Packaging, Competition, and Customer) gives leaders the confidence to handle both good quarters and tough ones with composure.',
       },
       {
         type: 'p',
-        text: 'People are the real strength of any company. Taking the time to understand your team members removes personal bias, improves mentoring, and builds dependable teams. Our books "The Corporate Bhagavad Gita" and "Bhagavad Gita – A Story" share these practical lessons for everyday work and life.',
+        text: 'People are the real strength of any company. Taking the time to understand team members removes personal bias, improves mentoring, and builds dependable teams. Our books "The Corporate Bhagavad Gita" and "Bhagavad Gita – A Story" share these practical lessons for everyday work and life.',
       },
     ],
   },
@@ -129,7 +129,7 @@ export const REAL_BLOG_POSTS: BlogPost[] = [
     readTime: '4 min read',
     coverImage: '/images/gallery/arjuna-gunas-whiteboard.jpg',
     excerpt:
-      'Unlike books that ask people to walk away from worldly duties, Shrimad Bhagavad Gita shows how to live a full life by doing good work in your own field of strength.',
+      'Unlike books that ask people to walk away from worldly duties, Shrimad Bhagavad Gita shows how to live a full life by doing good work in one’s own field of strength.',
     blocks: [
       {
         type: 'p',
@@ -146,7 +146,7 @@ export const REAL_BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'quote',
-        text: 'The teachings of Shrimad Bhagavad Gita are like an ocean of practical wisdom: the deeper you read, the more useful insights you find for your own life.',
+        text: 'The teachings of Shrimad Bhagavad Gita are like an ocean of practical wisdom: the deeper one reads, the more useful insights emerge for daily life.',
       },
       { type: 'h2', text: 'Addressing Everyday Workplace Challenges' },
       {
@@ -310,7 +310,7 @@ export const REAL_BLOG_POSTS: BlogPost[] = [
         items: [
           'Step 1: Learn to read the original Sanskrit shlokas by understanding word structure and clean pronunciation',
           'Step 2: Grasp the plain meaning of each word and sentence',
-          'Step 3: Reflect on what the verse says to you in the middle of your own daily responsibilities',
+          'Step 3: Reflect on how the verse applies directly to daily responsibilities',
           'Step 4: Practice one small takeaway at a time in daily work and family life',
           'Step 5: Keep improving steadily with patience and inner calm',
         ],

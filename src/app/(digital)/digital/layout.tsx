@@ -5,24 +5,23 @@ import ProposalModalProvider from '@/components/ProposalModalProvider';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Hone ST Digital Solutions | Websites, Apps, SEO & Digital Transformation',
+    default: 'Hone ST Digital Solutions | AI Automation, SEO/AEO/GEO, Web Software & LMS',
     template: '%s | Hone ST Digital Solutions',
   },
   description:
-    'Practical Digital Solutions by Hone ST Solutions including Website & App Development, SEO, Google Ads, Social Media Management, Email Marketing, Content Digitalization & Online LMS Courses.',
+    'Practical digital solutions by Hone ST Solutions: AI Agents & Workflow Automation, SEO/AEO/GEO Search Visibility, Web, App & Custom Software, and Interactive LMS & Content Digitization.',
   keywords: [
     'Hone ST Digital Solutions',
-    'Website Development Ahmedabad',
-    'App Development Ahmedabad',
-    'SEO and Google Ads Agency',
-    'Content Digitalization',
-    'Social Media Marketing Ahmedabad',
-    'LMS Interactive Courses',
+    'AI Agents & Workflow Automation',
+    'SEO AEO GEO Services',
+    'Web App & Custom Software Development',
+    'Interactive LMS E-Learning Development',
+    'Instructional Design & Content Digitization',
   ],
   openGraph: {
-    title: 'Hone ST Digital Solutions | Websites, SEO, Social Media & Content',
+    title: 'Hone ST Digital Solutions | AI Automation, SEO/AEO/GEO, Web Software & LMS',
     description:
-      'Website & App Development, SEO, Social Media Marketing, Email Marketing, Video Creation & Content Digitalization.',
+      'AI Agents & Automation, SEO/AEO/GEO, Web, App & Custom Software, and Interactive LMS & Content Digitization.',
     url: 'https://digital.honestsol.com',
     siteName: 'Hone ST Digital Solutions',
     locale: 'en_IN',

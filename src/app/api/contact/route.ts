@@ -16,7 +16,7 @@ export async function POST(request: Request) {
 
     if (!body.name?.trim() || !body.email?.trim() || !body.message?.trim()) {
       return NextResponse.json(
-        { error: 'Please fill in your name, email, and message' },
+        { error: 'Please fill in full name, email, and message' },
         { status: 400 }
       );
     }

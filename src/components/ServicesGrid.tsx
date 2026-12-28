@@ -9,8 +9,10 @@ import {
   Award,
   CheckCircle2,
   Globe,
+  ExternalLink,
 } from 'lucide-react';
-import { getDigitalSiteUrl } from '@/lib/site-config';
+import { YouTubeIcon } from './SocialIcons';
+import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
 
 export default function ServicesGrid() {
   const digitalUrl = getDigitalSiteUrl('/');
@@ -18,18 +20,19 @@ export default function ServicesGrid() {
   const coreVerticals = [
     {
       num: '01',
-      eyebrow: 'हर घर गीता • Ancient Wisdom',
+      eyebrow: 'हर घर गीता • @har_ghar_gita on YouTube',
       title: 'The Bhagavad Gita',
       summary:
-        'A 5,000-year-old practical guide for everyday life, clear thinking, and steady leadership at work and at home.',
+        'Daily shloka chanting tutorials on our @har_ghar_gita YouTube channel, paired with free classes in Ahmedabad, corporate workshops, and story editions for every age.',
       image: '/images/gallery/live-session-07.jpg',
       href: '/bhagavad-gita',
       cta: 'Explore Bhagavad Gita',
+      youtubeCta: true,
       accent: 'orange' as const,
       highlights: [
-        'Corporate leadership workshop: "Discover the Arjuna in You"',
+        'Daily shloka chanting & meaning tutorials on @har_ghar_gita (YouTube)',
         'FREE weekly Gita Chanting classes for Adults & Children in Ahmedabad',
-        'Authored books where 50% of proceeds fund girls’ education',
+        'Corporate workshop "Discover the Arjuna in You" & books (50% to girls’ education)',
       ],
     },
     {
@@ -53,7 +56,7 @@ export default function ServicesGrid() {
       eyebrow: 'Training Need Identification (TNI)',
       title: 'Corporate Training',
       summary:
-        'Interactive workshops led by trainers with over 100 years of combined corporate experience, built around the real challenges your managers face.',
+        'Interactive workshops led by trainers with over 100 years of combined corporate experience, built around the real challenges managers face every day.',
       image: '/images/gallery/live-session-10.jpg',
       href: '/corporate-training',
       cta: 'Explore Corporate Training',
@@ -183,7 +186,7 @@ export default function ServicesGrid() {
                       ))}
                     </ul>
 
-                    <div className="pt-2">
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
                         href={v.href}
                         className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-display font-bold text-sm text-white transition-colors shadow-sm ${
@@ -195,6 +198,18 @@ export default function ServicesGrid() {
                         <span>{v.cta}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
+                      {'youtubeCta' in v && v.youtubeCta && (
+                        <a
+                          href={SITE_CONFIG.socials.youtube}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-sm transition-colors shadow-sm"
+                        >
+                          <YouTubeIcon className="w-4 h-4" />
+                          <span>Watch @har_ghar_gita</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -212,10 +227,10 @@ export default function ServicesGrid() {
                 <span>Digital Division &bull; Hone ST Digital Solutions</span>
               </div>
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-black tracking-tight">
-                Websites, SEO, Social Media &amp; Digital Solutions
+                AI Automation, SEO / AEO / GEO, Web Software &amp; LMS
               </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                Visit our dedicated Digital Solutions site for Website and App Development, SEO, Google Ads, Social Media, Email Marketing, Brochures, Video Editing, and Content Digitalization.
+                Visit our dedicated Digital Solutions site for AI Agents &amp; Workflow Automation, SEO / AEO / GEO search visibility, Web, App &amp; Custom Software, and Interactive LMS &amp; Content Digitization.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">

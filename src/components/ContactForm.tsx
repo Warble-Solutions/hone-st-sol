@@ -69,10 +69,10 @@ export default function ContactForm({
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <h3 className="text-xl font-display font-bold text-emerald-950">
-          Thank You for Reaching Out
+          Enquiry Received
         </h3>
         <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
-          We have received your enquiry{subject ? ` regarding "${subject}"` : ''}. Our team will connect with you shortly, or you can call us directly at{' '}
+          We have received the enquiry{subject ? ` regarding "${subject}"` : ''}. Our team will connect shortly, or reach us directly at{' '}
           <strong>{SITE_CONFIG.contact.phones[0]}</strong>.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -98,90 +98,114 @@ export default function ContactForm({
     );
   }
 
+  const isDigital = sourceSite.toLowerCase().includes('digital');
+  const subjectPlaceholder = isDigital
+    ? 'AI Automation / SEO, AEO & GEO / Web Software / LMS Course'
+    : 'Business Consulting / Training Centre Booking / Corporate Training';
+  const messagePlaceholder = isDigital
+    ? 'Share workflow goals, current website URL, or training modules to build...'
+    : 'Share brief details about organizational or program requirements...';
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="text-xs font-bold text-slate-700 mb-1.5 block">
-            Your Name *
+          <label htmlFor="contact-name" className="text-xs font-bold text-slate-700 mb-1.5 block">
+            Full Name *
           </label>
           <input
+            id="contact-name"
+            name="name"
             type="text"
+            autoComplete="name"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full Name"
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#e16922]"
+            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
           />
         </div>
         <div>
-          <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+          <label htmlFor="contact-phone" className="text-xs font-bold text-slate-700 mb-1.5 block">
             Phone Number *
           </label>
           <input
+            id="contact-phone"
+            name="phone"
             type="tel"
+            autoComplete="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98240 04696"
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#e16922]"
+            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="text-xs font-bold text-slate-700 mb-1.5 block">
-            Your Email *
+          <label htmlFor="contact-email" className="text-xs font-bold text-slate-700 mb-1.5 block">
+            Email Address *
           </label>
           <input
+            id="contact-email"
+            name="email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#e16922]"
+            placeholder="name@example.com"
+            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
           />
         </div>
         <div>
-          <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+          <label htmlFor="contact-org" className="text-xs font-bold text-slate-700 mb-1.5 block">
             Organization (Optional)
           </label>
           <input
+            id="contact-org"
+            name="organization"
             type="text"
+            autoComplete="organization"
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
             placeholder="Company / Institution"
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#e16922]"
+            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
           />
         </div>
       </div>
 
       <div>
-        <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+        <label htmlFor="contact-subject" className="text-xs font-bold text-slate-700 mb-1.5 block">
           Subject *
         </label>
         <input
+          id="contact-subject"
+          name="subject"
           type="text"
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          placeholder="Business Consulting / Training Centre Booking / Corporate Training"
-          className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#e16922]"
+          placeholder={subjectPlaceholder}
+          className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
         />
       </div>
 
       <div>
-        <label className="text-xs font-bold text-slate-700 mb-1.5 block">
-          Your Message *
+        <label htmlFor="contact-message" className="text-xs font-bold text-slate-700 mb-1.5 block">
+          Message *
         </label>
         <textarea
+          id="contact-message"
+          name="message"
           rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us how we can add value to you or your organization..."
-          className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#e16922]"
+          placeholder={messagePlaceholder}
+          className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
         />
       </div>
 
@@ -194,7 +218,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] disabled:opacity-60 text-white font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+        className="btn-press w-full py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] disabled:opacity-60 text-white font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922] focus-visible:ring-offset-2"
       >
         {submitting ? (
           <>

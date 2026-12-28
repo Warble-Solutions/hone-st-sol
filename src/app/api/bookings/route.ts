@@ -77,7 +77,7 @@ async function sendConfirmationEmails(record: {
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #0f172a;">
           <h2 style="color: #e16922;">Registration Confirmed</h2>
           <p>Namaste <strong>${record.full_name}</strong>,</p>
-          <p>Your registration with <strong>Hone ST Solutions</strong> is confirmed:</p>
+          <p>Registration with <strong>Hone ST Solutions</strong> is confirmed:</p>
           <ul style="line-height: 1.8;">
             <li><strong>Booking Reference:</strong> ${record.booking_ref}</li>
             <li><strong>Program:</strong> ${record.program_title}</li>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Play, X, ExternalLink, Calendar } from 'lucide-react';
+import { Play, X, ExternalLink, Calendar, BookOpen, Repeat, Sparkles } from 'lucide-react';
 import { YouTubeIcon } from './SocialIcons';
 import { SITE_CONFIG } from '@/lib/site-config';
 import type { YouTubeVideoItem } from '@/lib/youtube';
@@ -17,14 +17,36 @@ function formatDate(iso: string): string {
   });
 }
 
+const channelTracks = [
+  {
+    icon: Repeat,
+    title: 'Daily Shloka-by-Shloka Chanting',
+    detail: 'Short daily videos breaking down compound Sanskrit words and pronunciation one verse at a time',
+  },
+  {
+    icon: BookOpen,
+    title: 'Complete Chapter Recitations',
+    detail: 'Full chapter chanting playlists so learners can listen, repeat, and practice along at home',
+  },
+  {
+    icon: Sparkles,
+    title: 'Plain-English Life & Work Insights',
+    detail: 'Practical explanations connecting Shrimad Bhagavad Gita shlokas to everyday decisions',
+  },
+];
+
 export default function VideoWisdomClient({
+  id = 'youtube-channel',
   videos,
   heading = 'Our YouTube Channel',
   eyebrow = '@har_ghar_gita • Latest Uploads',
+  showChannelTracks = true,
 }: {
+  id?: string;
   videos: YouTubeVideoItem[];
   heading?: string;
   eyebrow?: string;
+  showChannelTracks?: boolean;
 }) {
   const [activeVideo, setActiveVideo] = useState<YouTubeVideoItem | null>(null);
 
@@ -43,36 +65,47 @@ export default function VideoWisdomClient({
   }, [activeVideo]);
 
   return (
-    <section className="py-20 lg:py-24 bg-slate-50/80 border-t border-slate-200/80">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-12 gap-5">
-          <div className="space-y-2.5">
+    <section
+      id={id}
+      className="py-20 lg:py-24 bg-slate-50/80 border-t border-slate-200/80 scroll-mt-20"
+    >
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl">
             <span className="eyebrow-orange">{eyebrow}</span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-slate-950 tracking-tight">
               {heading}
             </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Follow our free daily shloka tutorials and full chapter chanting lessons directly on YouTube at{' '}
+              <strong className="text-slate-900">@har_ghar_gita</strong>.
+            </p>
           </div>
 
           <a
             href={SITE_CONFIG.socials.youtube}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-xs uppercase tracking-wider shadow-sm transition-colors shrink-0"
+            className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-red-600/20 transition-colors shrink-0"
           >
             <YouTubeIcon className="w-4 h-4" />
             <span>Subscribe to @har_ghar_gita</span>
+            <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {videos.map((vid) => (
-            <button
+            <div
               key={vid.videoId}
-              type="button"
-              onClick={() => setActiveVideo(vid)}
-              className="text-left rounded-2xl overflow-hidden border border-slate-200/90 bg-white card-clean group cursor-pointer flex flex-col"
+              className="rounded-2xl overflow-hidden border border-slate-200/90 bg-white card-clean group flex flex-col"
             >
-              <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setActiveVideo(vid)}
+                className="relative aspect-video w-full bg-slate-900 overflow-hidden cursor-pointer text-left"
+                aria-label={`Play ${vid.title}`}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={vid.thumbnail}
@@ -98,17 +131,92 @@ export default function VideoWisdomClient({
                     {formatDate(vid.publishedAt)}
                   </span>
                 )}
-              </div>
+              </button>
 
-              <div className="p-5 flex-1 flex flex-col justify-between gap-2">
-                <h3 className="text-base font-display font-bold text-slate-950 group-hover:text-[#e16922] transition-colors leading-snug line-clamp-2">
-                  {vid.title}
-                </h3>
-                <span className="text-xs font-bold text-[#0284c7]">Watch Now &rarr;</span>
+              <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(vid)}
+                  className="text-left cursor-pointer"
+                >
+                  <h3 className="text-base font-display font-bold text-slate-950 group-hover:text-[#e16922] transition-colors leading-snug line-clamp-2">
+                    {vid.title}
+                  </h3>
+                </button>
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(vid)}
+                    className="text-xs font-bold text-[#0284c7] hover:text-[#e16922] transition-colors cursor-pointer"
+                  >
+                    Play Preview &rarr;
+                  </button>
+                  <a
+                    href={vid.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700 transition-colors"
+                  >
+                    <span>Watch on YouTube</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
-            </button>
+            </div>
           ))}
         </div>
+
+        {showChannelTracks && (
+          <div className="rounded-3xl bg-slate-950 text-white p-7 sm:p-10 shadow-lg space-y-7">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <span className="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-widest text-red-400">
+                  <YouTubeIcon className="w-4 h-4" />
+                  <span>youtube.com/@har_ghar_gita</span>
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-display font-black text-white tracking-tight">
+                  Start Learning Directly on Our YouTube Channel
+                </h3>
+              </div>
+
+              <a
+                href={SITE_CONFIG.socials.youtube}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-sm transition-colors shrink-0 shadow-md"
+              >
+                <YouTubeIcon className="w-4 h-4" />
+                <span>Open @har_ghar_gita on YouTube</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {channelTracks.map((tr) => {
+                const Icon = tr.icon;
+                return (
+                  <a
+                    key={tr.title}
+                    href={SITE_CONFIG.socials.youtube}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors space-y-2 block"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Icon className="w-4 h-4 text-[#ff8c42] shrink-0" />
+                      <h4 className="text-sm sm:text-base font-display font-bold text-white">
+                        {tr.title}
+                      </h4>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      {tr.detail}
+                    </p>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Inline Video Player Lightbox Modal */}
@@ -136,9 +244,9 @@ export default function VideoWisdomClient({
                   href={activeVideo.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
                 >
-                  <span>YouTube</span>
+                  <span>Open on YouTube</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <button

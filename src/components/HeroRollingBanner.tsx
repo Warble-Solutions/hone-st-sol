@@ -7,7 +7,10 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
 } from 'lucide-react';
+import { YouTubeIcon } from './SocialIcons';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 interface Slide {
   id: number;
@@ -21,6 +24,7 @@ interface Slide {
   ctaLink: string;
   ctaSecondaryText: string;
   ctaSecondaryLink: string;
+  ctaSecondaryExternal?: boolean;
   statsBadge: { value: string; label: string };
 }
 
@@ -28,16 +32,17 @@ const slides: Slide[] = [
   {
     id: 1,
     label: 'Bhagavad Gita',
-    tagline: 'हर घर गीता • Practical Wisdom for Everyday Life',
-    title: 'Discover the',
-    highlightText: 'Arjuna in You',
+    tagline: 'हर घर गीता • Free Daily Chanting on @har_ghar_gita',
+    title: 'Learn Gita Chanting on',
+    highlightText: '@har_ghar_gita',
     subtext:
-      'Making Shrimad Bhagavad Gita easy to read, chant, and practice for working professionals, students, and families through our books, corporate workshops, and free chanting classes in Ahmedabad.',
+      'Making Shrimad Bhagavad Gita simple to read, chant, and practice for families, students, and professionals through daily YouTube tutorials on @har_ghar_gita, free Ahmedabad classes, corporate workshops, and books.',
     image: '/images/gallery/live-session-06.jpg',
     ctaText: 'Explore Bhagavad Gita',
     ctaLink: '/bhagavad-gita',
-    ctaSecondaryText: 'Browse Programs',
-    ctaSecondaryLink: '/programs',
+    ctaSecondaryText: 'Watch on YouTube',
+    ctaSecondaryLink: SITE_CONFIG.socials.youtube,
+    ctaSecondaryExternal: true,
     statsBadge: { value: '25,000+', label: 'People Reached' },
   },
   {
@@ -62,7 +67,7 @@ const slides: Slide[] = [
     title: 'Practical',
     highlightText: 'Corporate Training',
     subtext:
-      'Workshops built around your team’s real needs in Sales, Marketing, Leadership, and Soft Skills, conducted at your workplace or at our Ahmedabad Training Centre.',
+      'Workshops built around real team needs in Sales, Marketing, Leadership, and Soft Skills, conducted on-site at client workplaces or at our Ahmedabad Training Centre.',
     image: '/images/gallery/omnimd-interactive-qa.jpg',
     ctaText: 'Corporate Training',
     ctaLink: '/corporate-training',
@@ -124,12 +129,25 @@ export default function HeroRollingBanner() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <Link
-                href={slide.ctaSecondaryLink}
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-slate-800 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#0284c7] transition-all"
-              >
-                <span>{slide.ctaSecondaryText}</span>
-              </Link>
+              {slide.ctaSecondaryExternal ? (
+                <a
+                  href={slide.ctaSecondaryLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-white bg-red-600 hover:bg-red-700 shadow-sm transition-all"
+                >
+                  <YouTubeIcon className="w-4 h-4" />
+                  <span>{slide.ctaSecondaryText}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              ) : (
+                <Link
+                  href={slide.ctaSecondaryLink}
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-display font-bold text-sm text-slate-800 bg-slate-50 hover:bg-white border border-slate-300 hover:border-[#0284c7] transition-all"
+                >
+                  <span>{slide.ctaSecondaryText}</span>
+                </Link>
+              )}
             </div>
           </div>
 

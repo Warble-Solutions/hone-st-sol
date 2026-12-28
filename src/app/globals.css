@@ -29,6 +29,11 @@
     --slate-200: #e2e8f0;
     --slate-100: #f1f5f9;
     --slate-50: #f8fafc;
+
+    /* Emil Kowalski Motion Tokens */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 }
 
@@ -43,12 +48,19 @@ html {
   color: var(--slate-900);
 }
 
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
   background-color: #f8fafc;
   color: #0f172a;
+  -webkit-tap-highlight-color: rgba(225, 105, 34, 0.14);
 }
 
 .font-display {
@@ -57,7 +69,8 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 /* Custom Scrollbar */
@@ -91,6 +104,12 @@ h1, h2, h3, h4, h5, h6 {
   animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-duration: 180s;
+  }
+}
+
 /* Brand Gradient Text Utilities */
 .gradient-text-orange {
   background: linear-gradient(135deg, #e16922 0%, #f97316 100%);
@@ -105,7 +124,7 @@ h1, h2, h3, h4, h5, h6 {
   -webkit-text-fill-color: transparent;
 }
 
-/* Clean Section Eyebrows (Replaces repetitive pill badges) */
+/* Main Site Section Eyebrows */
 .eyebrow-orange {
   display: inline-flex;
   align-items: center;
@@ -146,20 +165,32 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #28c2ff;
 }
 
-/* Refined Architectural Card Treatment */
+/* Refined Architectural Card Treatment (Explicit properties + fine-pointer hover gate) */
 .card-rds,
 .card-clean {
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.95);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -16px rgba(15, 23, 42, 0.08);
+  transition: transform 220ms var(--ease-out), border-color 180ms ease, box-shadow 220ms var(--ease-out);
 }
 
-.card-rds:hover,
-.card-clean:hover {
-  transform: translateY(-2px);
-  border-color: #cbd5e1;
-  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .card-rds:hover,
+  .card-clean:hover {
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.14);
+  }
+}
+
+/* Tactile Pressable Control */
+.btn-press {
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms var(--ease-out);
+}
+
+.btn-press:active {
+  transform: scale(0.97);
 }
 
 /* Book Cover Frame Presentation */
@@ -172,11 +203,101 @@ h1, h2, h3, h4, h5, h6 {
     0 14px 28px -8px rgba(15, 23, 42, 0.18);
 }
 
-/* Stripe-Inspired Dark Studio Architectural Grid */
+/* Architectural Dark Studio Grid & Directional Lighting Stage */
 .bg-studio-grid {
   background-color: #070B14;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+.bg-studio-stage {
+  background-color: #070B14;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 50% -8%, rgba(40, 194, 255, 0.15), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(225, 105, 34, 0.10), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Subtle Architectural Dot Texture for Light Editorial Sections */
+.bg-paper-dots {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Elevated Obsidian Glass/Specular Panel (Directional top highlight + grounded shadow) */
+.studio-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(7, 11, 20, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 56px -18px rgba(2, 6, 23, 0.78);
+}
+
+/* Bento Card (Dark Variant) */
+.bento-dark {
+  background: linear-gradient(180deg, #0E172A 0%, #090F1D 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 20px 44px -20px rgba(2, 6, 23, 0.65);
+  transition: transform 240ms var(--ease-out), border-color 180ms ease, box-shadow 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-dark:hover {
+    transform: translateY(-3px);
+    border-color: rgba(40, 194, 255, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(40, 194, 255, 0.2),
+      0 26px 52px -18px rgba(2, 6, 23, 0.85);
+  }
+}
+
+/* Deliberate Hero Choreography Wave (Compositor-Only + Reduced Motion Safe) */
+@keyframes studioReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes studioFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.studio-enter {
+  animation: studioReveal 520ms var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.studio-panel-swap {
+  animation: studioReveal 220ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-enter,
+  .studio-panel-swap {
+    animation-name: studioFade;
+    animation-duration: 180ms;
+    animation-delay: 0ms;
+  }
+  .btn-press:active {
+    transform: none;
+  }
 }

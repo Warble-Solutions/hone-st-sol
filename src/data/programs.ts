@@ -119,7 +119,7 @@ export const PROGRAMS_CATALOG: ProgramItem[] = [
     highlights: [
       'Basics of sound energy and clean Sanskrit uccharan',
       'How to split long compound Sanskrit words easily',
-      'Confidence to read all 700 shlokas on your own',
+      'Confidence to read all 700 shlokas independently',
     ],
   },
   {
@@ -138,7 +138,7 @@ export const PROGRAMS_CATALOG: ProgramItem[] = [
     priceInr: 0,
     dateRule: 'saturdays',
     highlights: [
-      'Build Highly Engaged Individuals (HEI) in your team',
+      'Build Highly Engaged Individuals (HEI) across teams',
       'Practical habits for prioritization and accountability',
       'Turn individual focus into consistent team output',
     ],

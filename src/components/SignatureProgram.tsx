@@ -4,10 +4,11 @@ import Image from 'next/image';
 import {
   CheckCircle2,
   ArrowUpRight,
-  Video,
   MapPin,
   Heart,
+  ExternalLink,
 } from 'lucide-react';
+import { YouTubeIcon } from './SocialIcons';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export default function SignatureProgram() {
@@ -73,13 +74,14 @@ export default function SignatureProgram() {
                 </Link>
 
                 <a
-                  href="https://youtu.be/68fLyFiaDoM"
+                  href={SITE_CONFIG.socials.youtube}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-display font-bold text-sm border border-slate-300 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-sm transition-colors shadow-sm"
                 >
-                  <Video className="w-4 h-4 text-red-600" />
-                  <span>Watch AMA Session Talk</span>
+                  <YouTubeIcon className="w-4 h-4" />
+                  <span>Watch @har_ghar_gita on YouTube</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>

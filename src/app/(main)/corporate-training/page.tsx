@@ -34,7 +34,7 @@ const tniSteps = [
   {
     step: '02',
     title: 'Custom Workshop Design',
-    detail: 'We prepare relevant examples, role-plays, and group exercises drawn from your own industry and daily work',
+    detail: 'We prepare relevant examples, role-plays, and group exercises drawn from the organization’s own industry and daily work',
   },
   {
     step: '03',
@@ -53,7 +53,7 @@ const trainingPillars = [
     eyebrow: 'Leadership & Values',
     title: 'Bhagavad Gita Corporate Trainings',
     image: '/images/gallery/omnimd-interactive-qa.jpg',
-    desc: 'Practical workshops on ownership, decision-making, and composure based on Shrimad Bhagavad Gita. Conducted for teams at Apple Inc, Adani Solar, Reliance Retail, OLX, and Volansys.',
+    desc: 'Practical workshops on ownership, decision-making, and composure based on Shrimad Bhagavad Gita, conducted for teams at Apple Inc, Adani Solar, Reliance Retail, OLX, and Volansys',
     modules: [
       'Discover the Arjuna in You (Working by DESIGN, not DEFAULT)',
       'Leadership from The Bhagavad Gita',
@@ -64,7 +64,7 @@ const trainingPillars = [
     eyebrow: 'Sales, Marketing & Finance',
     title: 'Commercial & Managerial Skills',
     image: '/images/gallery/ama-certificate-handover.jpg',
-    desc: 'Hands-on business programs for middle managers, startups, SMEs, and non-finance leaders, including more than 15 certification batches conducted at AMA Ahmedabad.',
+    desc: 'Hands-on business programs for middle managers, startups, SMEs, and non-finance leaders, including more than 15 certification batches conducted at AMA Ahmedabad',
     modules: [
       'Sales & Marketing Certification for Middle Management & SMEs',
       'Field Sales Execution, Negotiation & Key Account Handling',
@@ -75,7 +75,7 @@ const trainingPillars = [
     eyebrow: 'Team & Behavioural Skills',
     title: 'Personal & Team Effectiveness',
     image: '/images/gallery/live-session-02.jpg',
-    desc: 'Interactive sessions that help managers and teams listen better, set priorities, resolve friction across departments, and take responsibility together.',
+    desc: 'Interactive sessions that help managers and teams listen better, set priorities, resolve friction across departments, and take responsibility together',
     modules: [
       '7 Habits of Highly Effective People (7 Modules)',
       'First-Time Manager Transition & Team Accountability',
@@ -86,7 +86,7 @@ const trainingPillars = [
     eyebrow: '9 Focused Skill Modules',
     title: 'Individual & Campus Upskilling',
     image: '/images/gallery/ama-campus-cohort.jpg',
-    desc: 'Practical communication, reasoning, and career-preparation workshops for working professionals, college students, and speakers of all age groups.',
+    desc: 'Practical communication, reasoning, and career-preparation workshops for working professionals, college students, and speakers of all age groups',
     modules: [
       'Leadership Communication, Business Communication & Public Speaking',
       'Logical Reasoning, Negotiation Skills & Time Management',
@@ -121,20 +121,20 @@ const galleryPhotos = [
 
 const trainingFaqs = [
   {
-    q: 'Are your corporate workshops standard presentations or customized for our team?',
-    a: 'Every corporate workshop starts with Training Need Identification (TNI). We adjust the examples, group exercises, and discussion points to match your industry, team roles, and current challenges.',
+    q: 'Are corporate workshops standard presentations or customized per team?',
+    a: 'Every corporate workshop starts with Training Need Identification (TNI). Examples, group exercises, and discussion points are tailored to match each organization’s industry, team roles, and current challenges.',
   },
   {
-    q: 'Can you conduct sessions at our office as well as at your Training Centre?',
-    a: 'Yes. We travel across India to run workshops at client offices and plants, and we also host offsites at our Training Centre in Titanium Business Park, Makarba, Ahmedabad.',
+    q: 'Can sessions be conducted on-site at client offices as well as at the Training Centre?',
+    a: 'Yes. Our faculty travels across India to run workshops at client offices and plants, and also hosts offsites at our Training Centre in Titanium Business Park, Makarba, Ahmedabad.',
   },
   {
-    q: 'Can other companies rent your Ahmedabad Training Centre for their own meetings or shoots?',
-    a: 'Yes. Our hall includes a 75" Smart Board, 25+ writing-pad chairs, fast Wi-Fi, power backup, and quiet acoustics for podcasts or video shoots. You can book it by the hour, half-day, or full day through our Contact page.',
+    q: 'Can other companies rent the Ahmedabad Training Centre for meetings or shoots?',
+    a: 'Yes. The hall includes a 75" Smart Board, 25+ writing-pad chairs, fast Wi-Fi, power backup, and quiet acoustics for podcasts or video shoots. Hourly, half-day, and full-day bookings can be scheduled via the Contact page.',
   },
   {
     q: 'How can individuals register for open workshops like Finance for Non-Finance or 7 Habits?',
-    a: 'Click the Register Now button on any program card below to pick an upcoming date and reserve your seat right away.',
+    a: 'Click the Register Now button on any program card below to pick an upcoming date and reserve seats right away.',
   },
 ];
 
@@ -158,7 +158,7 @@ export default function CorporateTrainingPage() {
               <span className="eyebrow-orange">Corporate Training &bull; 100+ Yrs Combined Experience</span>
 
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 tracking-tight leading-[1.08]">
-                Customized <span className="text-[#e16922]">TNI Workshops</span> Built Around Your Team
+                Customized <span className="text-[#e16922]">TNI Workshops</span> Built Around Real Teams
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -185,7 +185,7 @@ export default function CorporateTrainingPage() {
                   href="/contact?program=Corporate%20Training%20(TNI)"
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm shadow-sm transition-colors"
                 >
-                  <span>Discuss Training for Your Team</span>
+                  <span>Discuss Corporate Training</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
@@ -212,7 +212,7 @@ export default function CorporateTrainingPage() {
                 />
                 <div className="absolute bottom-5 right-5 px-5 py-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md">
                   <div className="text-base sm:text-lg font-display font-black text-slate-950 leading-none">
-                    At Your Office or Our Centre
+                    On-Site or at Our Centre
                   </div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-[#0284c7] mt-1">
                     Customized via TNI
@@ -232,7 +232,7 @@ export default function CorporateTrainingPage() {
             Our Training Need Identification (TNI) Process
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            No two teams face the exact same bottlenecks, so we listen and understand your context before designing the session.
+            No two teams face the exact same bottlenecks, so we listen and understand the real workplace context before designing every session.
           </p>
         </div>
 

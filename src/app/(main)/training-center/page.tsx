@@ -37,19 +37,19 @@ const eventTypes = [
 const eventCards = [
   {
     title: 'Workshops & Training Batches',
-    desc: 'Comfortable seating with attached writing pads, a 75" Smart Board, and whiteboard support for skill classes and certification batches.',
+    desc: 'Comfortable seating with attached writing pads, a 75" Smart Board, and whiteboard support for skill classes and certification batches',
   },
   {
     title: 'Corporate Meetings & Reviews',
-    desc: 'Clean, air-conditioned hall setup for monthly business reviews, client presentations, and management offsites.',
+    desc: 'Clean, air-conditioned hall setup for monthly business reviews, client presentations, and management offsites',
   },
   {
     title: 'Hourly, Half-Day & Full-Day Bookings',
-    desc: 'Flexible booking durations with reception support, clean washrooms, drinking water, and power backup.',
+    desc: 'Flexible booking durations with reception support, clean washrooms, drinking water, and power backup',
   },
   {
     title: 'Video Shoots & Podcast Recording',
-    desc: 'Quiet, well-lit interiors suited for founder interviews, educational videos, social reels, and podcasts.',
+    desc: 'Quiet, well-lit interiors suited for founder interviews, educational videos, social reels, and podcasts',
   },
 ];
 
@@ -155,7 +155,7 @@ export default function TrainingCenterPage() {
         {/* Types of Events */}
         <div className="space-y-6">
           <h2 className="text-3xl font-display font-black text-slate-950 text-center">
-            Types of Events You Can Host
+            Types of Events Hosted Here
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {eventCards.map((ev) => (

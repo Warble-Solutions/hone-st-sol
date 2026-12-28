@@ -46,7 +46,7 @@ export default function OtherServicesSection({
     {
       key: 'digital-solutions',
       title: 'Digital Solutions',
-      image: '/images/digital-work/social-creative-team.jpg',
+      image: '/images/digital-work/ai-automation-studio.jpg',
       href: getDigitalSiteUrl('/'),
       external: true,
     },

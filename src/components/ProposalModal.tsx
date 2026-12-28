@@ -31,7 +31,7 @@ export default function ProposalModal({
   onClose,
 }: ProposalModalProps) {
   const [selectedServices, setSelectedServices] = useState<string[]>([
-    'Website & App Development',
+    DIGITAL_SERVICES[0].shortTitle,
   ]);
   const [timeline, setTimeline] = useState(timelines[0]);
   const [name, setName] = useState('');
@@ -96,7 +96,7 @@ export default function ProposalModal({
           organization: company,
           subject: `Proposal Request: ${selectedServices.join(', ')}`,
           message: `Services Requested: ${selectedServices.join(', ')}\nTarget Timeline: ${timeline}\n\nProject Brief:\n${notes || 'Please share a tailored proposal and schedule a quick discovery call.'}`,
-          sourceSite: 'digital.honestsol.netlify.app',
+          sourceSite: 'digital.honestsol.com',
         }),
       });
       const data = await res.json();
@@ -111,7 +111,7 @@ export default function ProposalModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#070B14]/80 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#070B14]/80 backdrop-blur-md overflow-y-auto overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="proposal-modal-title"
@@ -119,7 +119,7 @@ export default function ProposalModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div className="studio-panel-swap relative w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Dark Obsidian Header */}
         <div className="px-6 sm:px-8 py-5 bg-[#070B14] text-white flex items-start justify-between gap-4 shrink-0 border-b border-white/10">
           <div className="space-y-1">
@@ -160,7 +160,7 @@ export default function ProposalModal({
                   We&rsquo;ll Be in Touch Shortly
                 </h3>
                 <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                  Our digital team has received your request for{' '}
+                  Our digital team has received the request for{' '}
                   <strong>{selectedServices.join(', ')}</strong> and will reach out with a tailored plan.
                 </p>
               </div>
@@ -186,17 +186,18 @@ export default function ProposalModal({
               {/* Multi-select Services */}
               <div className="space-y-2.5">
                 <label className="text-xs font-extrabold uppercase tracking-wider text-slate-500 block">
-                  1. Select Services You Need *
+                  1. Select Required Services *
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {DIGITAL_SERVICES.map((svc) => {
                     const active = selectedServices.includes(svc.shortTitle);
                     return (
-                      <button
+                        <button
                         key={svc.slug}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => toggleService(svc.shortTitle)}
-                        className={`px-3.5 py-2.5 rounded-xl border text-left flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        className={`btn-press px-3.5 py-2.5 rounded-xl border text-left flex items-center gap-2.5 text-xs sm:text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
                           active
                             ? 'bg-[#070B14] border-[#070B14] text-white shadow-xs'
                             : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
@@ -216,13 +217,15 @@ export default function ProposalModal({
 
               {/* Timeline */}
               <div>
-                <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+                <label htmlFor="proposal-timeline" className="text-xs font-bold text-slate-700 mb-1.5 block">
                   2. Target Timeline
                 </label>
                 <select
+                  id="proposal-timeline"
+                  name="timeline"
                   value={timeline}
                   onChange={(e) => setTimeline(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                 >
                   {timelines.map((t) => (
                     <option key={t} value={t}>
@@ -235,76 +238,91 @@ export default function ProposalModal({
               {/* Contact Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 mb-1.5 block">
-                    Your Name *
+                  <label htmlFor="proposal-name" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                    Full Name *
                   </label>
                   <input
+                    id="proposal-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full Name"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+                  <label htmlFor="proposal-company" className="text-xs font-bold text-slate-700 mb-1.5 block">
                     Company / Brand
                   </label>
                   <input
+                    id="proposal-company"
+                    name="organization"
                     type="text"
+                    autoComplete="organization"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Organization Name"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+                  <label htmlFor="proposal-phone" className="text-xs font-bold text-slate-700 mb-1.5 block">
                     Phone Number *
                   </label>
                   <input
+                    id="proposal-phone"
+                    name="tel"
                     type="tel"
+                    autoComplete="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98240 04696"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+                  <label htmlFor="proposal-email" className="text-xs font-bold text-slate-700 mb-1.5 block">
                     Work Email *
                   </label>
                   <input
+                    id="proposal-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+                    placeholder="name@company.com"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 mb-1.5 block">
+                <label htmlFor="proposal-notes" className="text-xs font-bold text-slate-700 mb-1.5 block">
                   Goals or Current Website URL (Optional)
                 </label>
                 <textarea
+                  id="proposal-notes"
+                  name="notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Share your goals, website URL, or key outcomes you want to achieve..."
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+                  placeholder="Share project goals, website URL, or target outcomes…"
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7]"
                 />
               </div>
 
               {errorMsg && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
+                <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
                   {errorMsg}
                 </div>
               )}
@@ -312,16 +330,16 @@ export default function ProposalModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] disabled:opacity-60 text-white font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md shadow-[#e16922]/20"
+                className="btn-press w-full py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] disabled:opacity-60 text-white font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-[#e16922]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922] focus-visible:ring-offset-2"
               >
                 {submitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Sending Request...</span>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>Sending Request…</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4" aria-hidden="true" />
                     <span>Request Tailored Proposal</span>
                   </>
                 )}

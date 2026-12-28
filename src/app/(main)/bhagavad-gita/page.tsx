@@ -14,6 +14,8 @@ import {
   BookOpen,
   Sparkles,
   PlayCircle,
+  Play,
+  ExternalLink,
   MapPin,
   ShieldCheck,
 } from 'lucide-react';
@@ -22,12 +24,14 @@ import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
+import { YouTubeIcon } from '@/components/SocialIcons';
+import { getLatestHarGharGitaVideos } from '@/lib/youtube';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Bhagavad Gita Programs, Books & Free Chanting',
+  title: 'Bhagavad Gita YouTube Channel (@har_ghar_gita), Free Chanting & Books',
   description:
-    'हर घर गीता: Making Shrimad Bhagavad Gita simple to read and chant. Explore Discover the Arjuna in You, Bhagavad Gita – A Story, FREE Gita Chanting classes for Children & Adults, and Chanting Tutorials.',
+    'हर घर गीता: Learn daily Shrimad Bhagavad Gita shloka chanting and plain meaning on our @har_ghar_gita YouTube channel, alongside free Ahmedabad classes, corporate workshops, and authored books.',
 };
 
 const researchStats = [
@@ -38,9 +42,9 @@ const researchStats = [
 
 const missionTracks = [
   {
-    icon: Briefcase,
-    title: 'Corporate Trainings',
-    desc: 'Practical "Discover the Arjuna in You" and ownership workshops that help managers handle workplace challenges calmly',
+    icon: PlayCircle,
+    title: 'YouTube Chanting Tutorials (@har_ghar_gita)',
+    desc: 'Daily verse-by-verse shloka breakdowns and complete chapter recitations so anyone can learn free from home',
   },
   {
     icon: Sparkles,
@@ -48,14 +52,14 @@ const missionTracks = [
     desc: 'Friendly Sunday chanting classes that build memory, focus, clear speech, and good everyday values early on',
   },
   {
+    icon: Briefcase,
+    title: 'Corporate Trainings',
+    desc: 'Practical "Discover the Arjuna in You" and ownership workshops that help managers handle workplace challenges calmly',
+  },
+  {
     icon: Users,
     title: 'Youth & Young Adults',
     desc: 'Clear, relatable sessions on dealing with self-doubt, exam or career stress, and making thoughtful choices',
-  },
-  {
-    icon: PlayCircle,
-    title: 'Chanting Tutorials',
-    desc: 'Free in-person batches in Ahmedabad and verse-by-verse YouTube lessons on @har_ghar_gita for learning from home',
   },
   {
     icon: School,
@@ -82,7 +86,7 @@ const chantingCoverage = [
   {
     step: '01',
     title: 'Rules of Pronunciation',
-    desc: 'Learn clean Sanskrit pronunciation, matras, and visarga rules from scratch, even if you have never studied Sanskrit',
+    desc: 'Learn clean Sanskrit pronunciation, matras, and visarga rules from scratch, even with zero prior Sanskrit background',
   },
   {
     step: '02',
@@ -124,99 +128,239 @@ const galleryPhotos = [
 
 const gitaFaqs = [
   {
-    q: 'Do I need to know Sanskrit before joining Gita Chanting Is Enchanting?',
-    a: 'No. Most people who join us start with zero Sanskrit background. We begin with basic pronunciation rules and show you how to split long words step by step.',
+    q: 'How can I start learning Bhagavad Gita chanting online on @har_ghar_gita?',
+    a: 'Visit our YouTube channel at youtube.com/@har_ghar_gita and subscribe. New shloka-by-shloka tutorials and full chapter recitations are uploaded regularly so learners can listen, repeat, and practice at a comfortable pace from anywhere in the world for free.',
   },
   {
-    q: 'Are the Gita Chanting classes for Children and Adults genuinely free?',
-    a: 'Yes, completely free. Inspired by our teacher at Chinmaya Mission who taught us without charging a rupee, we run free weekday classes for adults (Mon to Fri, 3 PM to 4 PM) and Sunday classes for children (11 AM to 12 PM) at our Ahmedabad Centre.',
+    q: 'Do I need to know Sanskrit before watching the videos or joining a class?',
+    a: 'No. Most learners start with zero Sanskrit background. Every video and classroom session breaks down long compound words and pronunciation rules step by step.',
+  },
+  {
+    q: 'Are the in-person Gita Chanting classes in Ahmedabad genuinely free?',
+    a: 'Yes, completely free. Inspired by our teacher at Chinmaya Mission who taught us without charging a rupee, we run free weekday classes for adults (Mon to Fri, 3 PM to 4 PM) and Sunday classes for children (11 AM to 12 PM) at our Makarba Centre.',
   },
   {
     q: 'How is "Discover the Arjuna in You" suited for corporate teams?',
     a: 'It is a practical management and leadership workshop, not a religious lecture. We focus on real workplace issues like ownership, clear thinking, communication, execution speed, and handling pressure.',
   },
-  {
-    q: 'Where do the proceeds from your Bhagavad Gita books go?',
-    a: '50% of all proceeds from "Bhagavad Gita – A Story" (English and Hindi) and "The Corporate Bhagavad Gita" go directly toward supporting education for girls and underprivileged children.',
-  },
 ];
 
-export default function BhagavadGitaPage() {
+export default async function BhagavadGitaPage() {
+  const latestVideos = await getLatestHarGharGitaVideos(1);
+  const featuredVideo = latestVideos[0];
+
   return (
     <div className="bg-[#f8fafc] min-h-screen">
-      {/* 1. Book Spotlight + Shloka 18.66 Hero */}
+      {/* 1. YOUTUBE-FIRST HERO (@har_ghar_gita Primary Funnel) */}
       <section className="bg-white border-b border-slate-200/80 py-14 sm:py-20">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="eyebrow-orange">Bhagavad Gita &bull; हर घर गीता</span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-xs font-display font-extrabold uppercase tracking-wider text-red-700">
+                <YouTubeIcon className="w-4 h-4 text-red-600" />
+                <span>हर घर गीता &bull; @har_ghar_gita on YouTube</span>
+              </span>
+
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-display font-black text-slate-950 tracking-tight leading-[1.08]">
-                Practical Gita Wisdom for <span className="text-[#e16922]">Work, Family &amp; Daily Life</span>
+                Learn Bhagavad Gita Chanting Daily on{' '}
+                <span className="text-[#e16922]">@har_ghar_gita</span>
               </h1>
+
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Shrimad Bhagavad Gita is a 5,000-year-old conversation between seeker and teacher on how to live well and do good work in your chosen field. Through our story books, corporate workshops, and free chanting classes in Ahmedabad, we make it simple for anyone to read, chant, and practice.
+                Want to read and chant all 700 shlokas of Shrimad Bhagavad Gita cleanly from home? Our{' '}
+                <strong>@har_ghar_gita</strong> YouTube channel breaks down every verse word by word with simple pronunciation rules and everyday meaning, completely free for learners of all ages.
               </p>
 
-              <div className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 border border-red-200/80 text-xs sm:text-sm font-bold text-red-700">
-                <Heart className="w-4 h-4 fill-red-500 text-red-500 shrink-0" />
-                <span>50% of all book proceeds fund education for girls &amp; underprivileged children</span>
+              <div className="flex flex-wrap gap-2.5 text-xs font-bold text-slate-800">
+                {[
+                  'Daily Shloka Tutorials',
+                  'Full Chapter Recitations',
+                  'Zero Prior Sanskrit Needed',
+                ].map((pill) => (
+                  <span
+                    key={pill}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200/80"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                    <span>{pill}</span>
+                  </span>
+                ))}
               </div>
 
               <div className="pt-2 flex flex-wrap gap-3.5">
                 <a
-                  href="#free-chanting"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm shadow-sm transition-colors"
+                  href={SITE_CONFIG.socials.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-display font-bold text-sm shadow-md shadow-red-600/20 transition-colors"
                 >
-                  <span>Join FREE Gita Chanting</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <YouTubeIcon className="w-4 h-4" />
+                  <span>Watch &amp; Subscribe on YouTube</span>
+                  <ExternalLink className="w-4 h-4" />
                 </a>
-                <Link
-                  href="/our-books"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-900 font-display font-bold text-sm border border-slate-300 transition-colors"
+                <a
+                  href="#youtube-channel"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-900 font-display font-bold text-sm border border-slate-300 transition-colors"
                 >
-                  <BookOpen className="w-4 h-4 text-[#0284c7]" />
-                  <span>Explore Our Books</span>
-                </Link>
+                  <PlayCircle className="w-4 h-4 text-[#e16922]" />
+                  <span>Browse Latest Videos</span>
+                </a>
               </div>
             </div>
 
+            {/* Right Column: Featured Live YouTube Channel Spotlight Card */}
             <div className="lg:col-span-6">
-              <div className="bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200/90 space-y-6">
-                <div className="flex items-center justify-center gap-6 sm:gap-8">
-                  <div className="relative w-36 sm:w-44 aspect-[2/3] book-frame overflow-hidden bg-white">
-                    <Image
-                      src="/images/books/bhagavad-gita-story-en.png"
-                      alt="Bhagavad Gita – A Story (English Edition)"
-                      fill
-                      priority
-                      sizes="180px"
-                      className="object-cover"
-                    />
+              <div className="rounded-3xl bg-slate-950 text-white border border-slate-800 overflow-hidden shadow-2xl">
+                <a
+                  href={featuredVideo ? featuredVideo.url : SITE_CONFIG.socials.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="relative aspect-video w-full bg-slate-900 block group overflow-hidden"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={
+                      featuredVideo
+                        ? featuredVideo.thumbnail
+                        : '/images/curated/gita-scripture-rehal.jpg'
+                    }
+                    alt={featuredVideo ? featuredVideo.title : '@har_ghar_gita YouTube Channel'}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex items-center justify-center">
+                    <div className="w-18 h-18 rounded-full bg-red-600 group-hover:bg-red-500 text-white shadow-xl flex items-center justify-center group-hover:scale-110 transition-all">
+                      <Play className="w-8 h-8 fill-current ml-1" />
+                    </div>
                   </div>
-                  <div className="relative w-36 sm:w-44 aspect-[2/3] book-frame overflow-hidden bg-white">
-                    <Image
-                      src="/images/books/bhagavad-gita-story-hi.png"
-                      alt="भगवद् गीता – एक कहानी स्वरूप (Hindi Edition)"
-                      fill
-                      priority
-                      sizes="180px"
-                      className="object-cover"
-                    />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                    Latest Upload on @har_ghar_gita
+                  </span>
+                </a>
+
+                <div className="p-6 sm:p-7 space-y-4">
+                  <div className="space-y-1.5">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#28c2ff] block">
+                      youtube.com/@har_ghar_gita
+                    </span>
+                    <h2 className="text-lg sm:text-xl font-display font-black text-white leading-snug">
+                      {featuredVideo
+                        ? featuredVideo.title
+                        : 'Daily Bhagavad Gita Shloka Chanting Tutorials'}
+                    </h2>
                   </div>
-                </div>
-                <div className="text-center space-y-1">
-                  <h2 className="text-lg font-display font-black text-slate-950">
-                    Bhagavad Gita – A Story &amp; एक कहानी स्वरूप
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600">
-                    Faithful word-for-word story edition in English and Hindi, printed alongside the original Sanskrit shlokas
-                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                    <span className="text-xs text-slate-300 font-medium">
+                      Taught by Mr Prasun Kundu &amp; Mrs Sandhya Kundu
+                    </span>
+                    <a
+                      href={SITE_CONFIG.socials.youtube}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#ff8c42] hover:text-white transition-colors"
+                    >
+                      <span>Open Channel</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="max-w-4xl mx-auto">
+      {/* 2. LIVE YOUTUBE CHANNEL VIDEO GRID (Primary Focus Right Below Hero) */}
+      <VideoWisdom
+        id="youtube-channel"
+        limit={6}
+        heading="Latest Bhagavad Gita Chanting Videos"
+        eyebrow="@har_ghar_gita • Watch & Subscribe on YouTube"
+        showChannelTracks
+      />
+
+      {/* 3. Vision (हर घर गीता), Research & 6 Mission Tracks */}
+      <section className="py-20 bg-white border-t border-slate-200/80">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+              <div className="relative aspect-[16/11] w-full rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-slate-900">
+                <Image
+                  src="/images/gallery/live-session-06.jpg"
+                  alt="हर घर गीता classroom session at Hone ST Solutions"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                  <span className="text-xs font-extrabold uppercase tracking-widest text-[#ff8c42]">
+                    Our Vision
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-display font-black">हर घर गीता</h2>
+                  <p className="text-xs sm:text-sm text-slate-200">
+                    Making reading and chanting approachable for every household
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                {researchStats.map((st) => (
+                  <div
+                    key={st.label}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 text-center shadow-2xs"
+                  >
+                    <div
+                      className="text-2xl sm:text-3xl font-display font-black leading-none"
+                      style={{ color: st.color }}
+                    >
+                      {st.value}
+                    </div>
+                    <div className="text-[11px] font-semibold text-slate-600 mt-1.5 leading-snug">
+                      {st.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5">
+              <span className="eyebrow-cyan">Our Mission &amp; Findings</span>
+              <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-tight">
+                Help Bhagavad Gita Touch the Life of Every Individual
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                While speaking with more than 1,000 people across India, founder Prasun Kundu found that 87% of homes keep a copy of Shrimad Bhagavad Gita, yet fewer than 25% have read it and less than 2% practice it. Most people stop because Sanskrit feels unfamiliar or heavy commentaries get in the way. Through our YouTube channel, free classes, and story books, we make every shloka simple to read and apply.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {missionTracks.map((t, idx) => {
+                  const Icon = t.icon;
+                  const isOrange = idx % 2 === 0;
+                  return (
+                    <div
+                      key={t.title}
+                      className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200/90 space-y-2 shadow-2xs"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 ${
+                            isOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <h3 className="text-base font-display font-bold text-slate-950">{t.title}</h3>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{t.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="max-w-4xl mx-auto pt-2">
             <Image
               src="/images/brand/shloka-banner.png"
               alt="Bhagavad Gita Shloka 18.66"
@@ -229,156 +373,7 @@ export default function BhagavadGitaPage() {
         </div>
       </section>
 
-      {/* 2. Vision (हर घर गीता), Research & 6 Mission Tracks */}
-      <section className="py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-5">
-            <div className="relative aspect-[16/11] w-full rounded-3xl overflow-hidden border border-slate-200/90 shadow-md bg-slate-900">
-              <Image
-                src="/images/gallery/live-session-06.jpg"
-                alt="हर घर गीता classroom session at Hone ST Solutions"
-                fill
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                <span className="text-xs font-extrabold uppercase tracking-widest text-[#ff8c42]">
-                  Our Vision
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-display font-black">हर घर गीता</h2>
-                <p className="text-xs sm:text-sm text-slate-200">
-                  Making reading and chanting approachable for every household
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              {researchStats.map((st) => (
-                <div
-                  key={st.label}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/90 text-center shadow-2xs"
-                >
-                  <div
-                    className="text-2xl sm:text-3xl font-display font-black leading-none"
-                    style={{ color: st.color }}
-                  >
-                    {st.value}
-                  </div>
-                  <div className="text-[11px] font-semibold text-slate-600 mt-1.5 leading-snug">
-                    {st.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 space-y-5">
-            <span className="eyebrow-cyan">Our Mission &amp; Findings</span>
-            <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-tight">
-              Help Bhagavad Gita Touch the Life of Every Individual
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              While speaking with more than 1,000 people across India, founder Prasun Kundu found that 87% of homes keep a copy of Shrimad Bhagavad Gita, yet fewer than 25% have read it and less than 2% practice it. Most people stop because Sanskrit feels unfamiliar or heavy commentaries get in the way. Unlike books that ask you to give up worldly life, the Gita shows how to do your duties well and grow in your own field.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              {missionTracks.map((t, idx) => {
-                const Icon = t.icon;
-                const isOrange = idx % 2 === 0;
-                return (
-                  <div
-                    key={t.title}
-                    className="p-5 rounded-2xl bg-white border border-slate-200/90 space-y-2 shadow-2xs"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 ${
-                          isOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <h3 className="text-base font-display font-bold text-slate-950">{t.title}</h3>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{t.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Flagship Corporate Gita Workshop: Discover the Arjuna in You */}
-      <section className="py-20 bg-white border-y border-slate-200/80">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="rounded-3xl bg-slate-900 text-white overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full bg-slate-800">
-              <Image
-                src="/images/gallery/arjuna-gunas-whiteboard.jpg"
-                alt="Discover the Arjuna in You Corporate Workshop"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 space-y-2">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#e16922] text-white text-[11px] font-bold uppercase tracking-wider">
-                  Conducted at 75+ Organizations
-                </span>
-                <p className="text-xs text-slate-200 leading-relaxed">
-                  Apple Inc, Adani Solar &amp; Power, Reliance Retail, OLX, Volansys, OmniMD, AMA Ahmedabad, MICA &amp; Amity University
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#28c2ff]">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Signature Corporate &amp; Leadership Workshop</span>
-              </span>
-
-              <h2 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight">
-                Discover the <span className="text-[#ff8c42]">Arjuna</span> in You
-              </h2>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Built on practical lessons from Chapter 18 of Shrimad Bhagavad Gita, this workshop helps managers, leaders, and teams work by <strong>DESIGN and not DEFAULT</strong>. Participants leave with clear habits for taking ownership, making timely decisions, and staying steady when work gets demanding.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {arjunaOutcomes.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-100"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#28c2ff] shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                <RegisterProgramButton
-                  programSlug="discover-the-arjuna-in-you"
-                  label="Register for Next Cohort"
-                  variant="orange"
-                />
-                <Link
-                  href="/contact?program=Discover%20the%20Arjuna%20in%20You%20(Corporate)"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-display font-bold text-sm transition-colors"
-                >
-                  <span>Book for Your Company</span>
-                  <ArrowRight className="w-4 h-4 text-[#28c2ff]" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FREE Gita Chanting Programs + 4 Modules + 9 Benefits */}
+      {/* 4. FREE In-Person Gita Chanting Programs + 4 Modules + 9 Benefits */}
       <section id="free-chanting" className="py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-14 scroll-mt-20">
         <div className="text-center space-y-3 max-w-3xl mx-auto">
           <span className="eyebrow-orange justify-center">Free Classes at Our Ahmedabad Centre</span>
@@ -386,7 +381,7 @@ export default function BhagavadGitaPage() {
             Gita Chanting Is Enchanting
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Taught personally by Mrs Sandhya Prasun Kundu and Mr Prasun Kundu (trained at Chinmaya Mission, Ahmedabad). All sessions are completely free of charge.
+            Alongside our @har_ghar_gita YouTube lessons, join us in person in Ahmedabad. Taught by Mrs Sandhya Prasun Kundu and Mr Prasun Kundu (trained at Chinmaya Mission, Ahmedabad), completely free of charge.
           </p>
         </div>
 
@@ -491,9 +486,9 @@ export default function BhagavadGitaPage() {
         {/* 4 Modules Taught */}
         <div className="space-y-6">
           <div className="text-center space-y-2">
-            <span className="eyebrow-cyan justify-center">Inside Every Batch</span>
+            <span className="eyebrow-cyan justify-center">Inside Every Lesson</span>
             <h3 className="text-2xl sm:text-3xl font-display font-black text-slate-950">
-              What We Cover in Class
+              What We Cover in Class &amp; Videos
             </h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -531,10 +526,127 @@ export default function BhagavadGitaPage() {
         </div>
       </section>
 
-      {/* 5. Live YouTube Chanting Tutorials */}
-      <VideoWisdom heading="Bhagavad Gita Chanting Tutorials" eyebrow="@har_ghar_gita • Free Video Lessons" />
+      {/* 5. Books Companion Section (50% Girls' Education CSR) */}
+      <section className="py-20 bg-white border-y border-slate-200/80">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="eyebrow-orange">Companion Books</span>
+              <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-tight">
+                Bhagavad Gita – A Story &amp; एक कहानी स्वरूप
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Read alongside our @har_ghar_gita YouTube videos with a faithful word-for-word story edition in English and Hindi, printed next to the original Sanskrit shlokas.
+              </p>
+              <div className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 border border-red-200/80 text-xs sm:text-sm font-bold text-red-700">
+                <Heart className="w-4 h-4 fill-red-500 text-red-500 shrink-0" />
+                <span>50% of all book proceeds fund education for girls &amp; underprivileged children</span>
+              </div>
+              <div className="pt-1">
+                <Link
+                  href="/our-books"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-sm transition-colors"
+                >
+                  <BookOpen className="w-4 h-4 text-[#28c2ff]" />
+                  <span>Explore Our Books</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
 
-      {/* 6. Session Gallery */}
+            <div className="lg:col-span-6">
+              <div className="bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200/90 flex items-center justify-center gap-6 sm:gap-8">
+                <div className="relative w-32 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-white">
+                  <Image
+                    src="/images/books/bhagavad-gita-story-en.png"
+                    alt="Bhagavad Gita – A Story (English Edition)"
+                    fill
+                    sizes="160px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative w-32 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-white">
+                  <Image
+                    src="/images/books/bhagavad-gita-story-hi.png"
+                    alt="भगवद् गीता – एक कहानी स्वरूप (Hindi Edition)"
+                    fill
+                    sizes="160px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Flagship Corporate Gita Workshop: Discover the Arjuna in You */}
+      <section className="py-20 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="rounded-3xl bg-slate-900 text-white overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full bg-slate-800">
+            <Image
+              src="/images/gallery/arjuna-gunas-whiteboard.jpg"
+              alt="Discover the Arjuna in You Corporate Workshop"
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6 space-y-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#e16922] text-white text-[11px] font-bold uppercase tracking-wider">
+                Conducted at 75+ Organizations
+              </span>
+              <p className="text-xs text-slate-200 leading-relaxed">
+                Apple Inc, Adani Solar &amp; Power, Reliance Retail, OLX, Volansys, OmniMD, AMA Ahmedabad, MICA &amp; Amity University
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 p-8 sm:p-12 space-y-6">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#28c2ff]">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Signature Corporate &amp; Leadership Workshop</span>
+            </span>
+
+            <h2 className="text-3xl sm:text-4xl font-display font-black text-white tracking-tight">
+              Discover the <span className="text-[#ff8c42]">Arjuna</span> in You
+            </h2>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Built on practical lessons from Chapter 18 of Shrimad Bhagavad Gita, this workshop helps managers, leaders, and teams work by <strong>DESIGN and not DEFAULT</strong>. Participants leave with clear habits for taking ownership, making timely decisions, and staying steady when work gets demanding.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {arjunaOutcomes.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-100"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#28c2ff] shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <RegisterProgramButton
+                programSlug="discover-the-arjuna-in-you"
+                label="Register for Next Cohort"
+                variant="orange"
+              />
+              <Link
+                href="/contact?program=Discover%20the%20Arjuna%20in%20You%20(Corporate)"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-display font-bold text-sm transition-colors"
+              >
+                <span>Book Corporate Workshop</span>
+                <ArrowRight className="w-4 h-4 text-[#28c2ff]" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Session Gallery */}
       <section className="py-20 bg-white border-t border-slate-200/80">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
           <div className="text-center space-y-2">
@@ -566,12 +678,12 @@ export default function BhagavadGitaPage() {
         </div>
       </section>
 
-      {/* 7. Clients + FAQs + Other Services */}
+      {/* 8. Clients + FAQs + Other Services */}
       <ClientTicker heading="Organizations & Campuses Served" />
       <FAQAccordion
         faqs={gitaFaqs}
-        title="Bhagavad Gita Programs FAQs"
-        subtitle="Common questions about our free chanting classes, corporate workshops, and books"
+        title="Bhagavad Gita Programs & YouTube FAQs"
+        subtitle="Common questions about our @har_ghar_gita channel, free classes, workshops, and books"
       />
       <OtherServicesSection exclude="bhagavad-gita" />
     </div>

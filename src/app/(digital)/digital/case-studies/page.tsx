@@ -1,38 +1,58 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Image from 'next/image';
-import { CheckCircle2, ArrowRight, FileDown } from 'lucide-react';
-import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
-import { DIGITAL_CASE_STUDIES } from '@/data/digital-services';
+import { FileDown } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/site-config';
 import OpenProposalButton from '@/components/OpenProposalButton';
+import DigitalCaseStudiesGrid from '@/components/DigitalCaseStudiesGrid';
 
 export const metadata: Metadata = {
   title: 'Case Studies',
   description:
-    'Explore real business outcomes delivered by Hone ST Digital Solutions across SEO Optimization, Website Development, and Email Marketing.',
+    'Explore client work by Hone ST Digital Solutions across AI Automation, SEO/AEO/GEO, Web & Software Platforms, and Interactive LMS Course Digitization.',
 };
 
 export default function DigitalCaseStudiesPage() {
   return (
     <div className="bg-white min-h-screen">
-      {/* Dark Studio Header */}
-      <section className="relative bg-[#070B14] bg-studio-grid text-white border-b border-white/10 overflow-hidden py-16 sm:py-22">
-        <div className="pointer-events-none absolute -top-24 right-1/4 w-[420px] h-[420px] rounded-full bg-[#28c2ff]/12 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/4 w-[360px] h-[360px] rounded-full bg-[#e16922]/12 blur-[110px]" />
+      {/* Architectural Dark Stage Header with Atmospheric Studio Photography */}
+      <section className="bg-[#070B14] text-white border-b border-white/10 py-16 sm:py-22 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <Image
+            src="/images/digital-work/case-b2b-boardroom.jpg"
+            alt="Hone ST Digital client strategy and engineering showcase"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/84 to-[#070B14]/62" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-transparent to-[#070B14]/55" />
+        </div>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
-          <div className="space-y-4 max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#28c2ff]">
-              <span className="w-2 h-2 rounded-full bg-[#28c2ff]" />
-              Proven Client Work
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-white tracking-tight leading-[1.06]">
-              Client Work Across <span className="text-[#28c2ff]">Search, Web &amp; Email</span>
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-10">
+          <div className="space-y-5 max-w-3xl">
+            <h1 className="studio-enter text-4xl sm:text-5xl lg:text-[56px] font-display font-black text-white tracking-[-0.03em] leading-[1.05]" style={{ '--enter-delay': '0ms' } as React.CSSProperties}>
+              Client Work Across <span className="text-[#28c2ff]">AI, Search, Web &amp; LMS</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              See how Hone ST Digital Solutions has helped companies improve search rankings, launch responsive websites, and stay connected with B2B buyers over email.
+            <p className="studio-enter text-base sm:text-lg text-slate-200 leading-relaxed max-w-[60ch]" style={{ '--enter-delay': '70ms' } as React.CSSProperties}>
+              See how Hone ST Digital Solutions helps organizations grow search visibility, launch fast websites and portals, automate booking flows, and turn company manuals into interactive workforce training.
             </p>
+
+            <div className="studio-enter pt-5 border-t border-white/15 grid grid-cols-3 gap-4 max-w-xl" style={{ '--enter-delay': '130ms' } as React.CSSProperties}>
+              <div>
+                <div className="text-lg sm:text-xl font-display font-black text-white tabular-nums">4</div>
+                <div className="text-xs text-slate-300 mt-0.5">Featured Engagements</div>
+              </div>
+              <div className="border-l border-white/15 pl-4">
+                <div className="text-lg sm:text-xl font-display font-black text-[#28c2ff]">Multi-Sector</div>
+                <div className="text-xs text-slate-300 mt-0.5">Solar, Retail &amp; B2B</div>
+              </div>
+              <div className="border-l border-white/15 pl-4">
+                <div className="text-lg sm:text-xl font-display font-black text-[#ff8c42] tabular-nums">100%</div>
+                <div className="text-xs text-slate-300 mt-0.5">Client Asset Ownership</div>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -45,94 +65,17 @@ export default function DigitalCaseStudiesPage() {
               href={SITE_CONFIG.brochures.digital}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/15 font-display font-bold text-xs uppercase tracking-wider transition-colors"
+              className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14]/70 hover:bg-white/[0.14] backdrop-blur-md text-white border border-white/20 font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
             >
-              <FileDown className="w-4 h-4 text-[#28c2ff]" />
+              <FileDown className="w-4 h-4 text-[#28c2ff]" aria-hidden="true" />
               <span>Digital Brochure</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Crisp White Case Studies Grid */}
-      <section className="py-18 sm:py-24 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {DIGITAL_CASE_STUDIES.map((cs) => (
-            <div
-              key={cs.slug}
-              className="rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-slate-300 transition-all flex flex-col justify-between group"
-            >
-              <div>
-                <div className="relative h-60 w-full bg-[#070B14] overflow-hidden">
-                  <Image
-                    src={cs.coverImage}
-                    alt={cs.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/85 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070B14]/85 border border-white/15 text-[11px] font-mono font-bold text-white">
-                    CASE {cs.num}
-                  </span>
-                  <span className="absolute bottom-4 left-4 text-xs font-extrabold uppercase tracking-wider text-[#ff8c42]">
-                    {cs.category} &bull; {cs.sector}
-                  </span>
-                </div>
-
-                <div className="p-7 sm:p-9 space-y-5">
-                  <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-950 leading-snug tracking-tight">
-                    {cs.title}
-                  </h2>
-
-                  <p className="text-sm text-slate-600 leading-relaxed">{cs.objective}</p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {cs.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="p-3.5 rounded-2xl bg-[#0D1424] text-white border border-slate-800"
-                      >
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                          {m.label}
-                        </span>
-                        <strong className="text-xs sm:text-sm font-display font-extrabold text-[#28c2ff] mt-1 block">
-                          {m.value}
-                        </strong>
-                      </div>
-                    ))}
-                  </div>
-
-                  <ul className="space-y-2.5 pt-3 border-t border-slate-100">
-                    {cs.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="px-7 sm:px-9 pb-8 pt-2 flex flex-wrap items-center gap-3">
-                <Link
-                  href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14] hover:bg-[#e16922] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
-                >
-                  <span>Read Full Case Study</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <OpenProposalButton
-                  serviceSlug={cs.relatedServiceSlug}
-                  label="Request Similar Results"
-                  variant="white"
-                  className="text-xs uppercase tracking-wider px-5 py-3.5 bg-slate-100 hover:bg-slate-200 border border-slate-200"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Filterable Editorial Case Studies Showcase */}
+      <DigitalCaseStudiesGrid />
     </div>
   );
 }

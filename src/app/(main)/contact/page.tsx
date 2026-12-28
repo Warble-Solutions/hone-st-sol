@@ -20,7 +20,7 @@ export default function ContactPage() {
             Let&rsquo;s Get in Touch
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl">
-            Reach out to us directly or use the form below. We would be glad to support you or your organization.
+            Reach out directly or use the form below. Our team is glad to assist individuals and organizations across India.
           </p>
         </div>
       </section>

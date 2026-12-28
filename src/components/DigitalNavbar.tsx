@@ -37,7 +37,7 @@ export default function DigitalNavbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-colors duration-200 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80'
           : 'bg-white border-b border-slate-200/70'
@@ -73,7 +73,7 @@ export default function DigitalNavbar() {
               Home
             </Link>
 
-            {/* 8 Dedicated Service Landing Pages Dropdown */}
+            {/* 4 Core Service Landing Pages Dropdown */}
             <div className="relative group">
               <button
                 type="button"
@@ -85,20 +85,23 @@ export default function DigitalNavbar() {
                 <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
               </button>
 
-              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
-                <div className="w-[520px] rounded-2xl bg-white border border-slate-200/90 shadow-2xl p-3 grid grid-cols-2 gap-1.5">
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150">
+                <div className="w-[540px] rounded-2xl bg-white border border-slate-200/90 shadow-2xl p-3 grid grid-cols-2 gap-2">
                   {DIGITAL_SERVICES.map((svc) => (
                     <Link
                       key={svc.slug}
                       href={getDigitalSiteUrl(`/${svc.slug}`)}
-                      className={`p-3 rounded-xl transition-colors ${
+                      className={`p-3.5 rounded-xl transition-colors ${
                         cleanPathname === `/${svc.slug}`
                           ? 'bg-[#eefaff] text-[#0284c7]'
                           : 'hover:bg-slate-50 text-slate-800 hover:text-[#0284c7]'
                       }`}
                     >
+                      <span className="text-[10px] font-mono font-bold text-[#e16922] block mb-0.5">
+                        {svc.num}
+                      </span>
                       <span className="text-sm font-display font-bold block">{svc.shortTitle}</span>
-                      <span className="text-[11px] text-slate-500 line-clamp-1">{svc.tagline}</span>
+                      <span className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">{svc.tagline}</span>
                     </Link>
                   ))}
                 </div>
@@ -139,10 +142,10 @@ export default function DigitalNavbar() {
             <button
               type="button"
               onClick={() => openProposalModal()}
-              className="hidden sm:inline-flex items-center gap-2 px-6 py-3 text-sm lg:text-[15px] font-display font-bold text-white bg-[#e16922] hover:bg-[#c95919] rounded-full transition-colors shadow-sm cursor-pointer"
+              className="btn-press hidden sm:inline-flex items-center gap-2 px-6 py-3 text-sm lg:text-[15px] font-display font-bold text-white bg-[#e16922] hover:bg-[#c95919] rounded-full shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922] focus-visible:ring-offset-2"
             >
               <span>Get a Proposal</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
             <button

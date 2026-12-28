@@ -1,431 +1,400 @@
 'use client';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import React, { useState, useEffect } from 'react';
 import {
+  Bot,
+  Workflow,
+  Search,
+  Sparkles,
   Monitor,
   Smartphone,
-  Search,
-  TrendingUp,
-  Mail,
+  LayoutDashboard,
   CheckCircle2,
-  FileText,
-  ScanLine,
-  GraduationCap,
-  MousePointerClick,
-  ArrowUpRight,
-  Sparkles,
-  BarChart3,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  MessageSquare,
+  Globe,
+  Volume2,
   ShieldCheck,
 } from 'lucide-react';
 
 /**
- * 1. Website & App Development: Interactive Desktop / Mobile Preview
+ * 1. AI Agents & Automation: Playable 24/7 Enquiry & Ops Assistant Demo
  */
-function WebsiteAppShowcase() {
-  const [view, setView] = useState<'desktop' | 'mobile'>('desktop');
+function AiAutomationShowcase() {
+  const [mode, setMode] = useState<'agent' | 'workflow'>('agent');
+  const [activeStep, setActiveStep] = useState(3);
+  const [runNonce, setRunNonce] = useState(0);
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    setActiveStep(0);
+    timers.push(setTimeout(() => setActiveStep(1), 320));
+    timers.push(setTimeout(() => setActiveStep(2), 680));
+    timers.push(setTimeout(() => setActiveStep(3), 1040));
+    return () => timers.forEach(clearTimeout);
+  }, [mode, runNonce]);
+
+  const incomingText =
+    mode === 'agent'
+      ? '“Need pricing for a 50kW rooftop solar AMC in Ahmedabad.”'
+      : '“New vendor invoice PDF received on company email.”';
+
+  const steps =
+    mode === 'agent'
+      ? [
+          {
+            label: 'WhatsApp Enquiry Captured',
+            detail: 'Noted buyer need, city, and 50kW plant size automatically',
+            telemetry: 'Instant',
+          },
+          {
+            label: 'Approved Info Checked',
+            detail: 'Matched verified AMC scope and response guidelines',
+            telemetry: 'Accurate',
+          },
+          {
+            label: 'CRM & Call Slot Updated',
+            detail: 'Logged qualified lead and shared 2 available call slots',
+            telemetry: 'Booked',
+          },
+          {
+            label: 'Smooth Team Handoff',
+            detail: 'Sent a clear 3-line brief straight to the sales manager',
+            telemetry: 'Ready',
+          },
+        ]
+      : [
+          {
+            label: 'Document Detected',
+            detail: 'Spotted incoming vendor bill automatically in shared inbox',
+            telemetry: 'Auto',
+          },
+          {
+            label: 'Key Details Read',
+            detail: 'Pulled vendor name, GST details, line items, and due date',
+            telemetry: 'Verified',
+          },
+          {
+            label: 'Tracker Updated',
+            detail: 'Added clean row to the tracker with zero manual copy-paste',
+            telemetry: 'Synced',
+          },
+          {
+            label: '9 AM Owner Summary',
+            detail: 'Queued crisp daily summary for management on WhatsApp',
+            telemetry: 'Sent',
+          },
+        ];
 
   return (
-    <div className="rounded-3xl bg-[#0D1424] border border-white/15 p-5 sm:p-6 shadow-2xl space-y-5">
-      <div className="flex items-center justify-between gap-3">
+    <div className="studio-panel rounded-3xl p-5 sm:p-6 space-y-4">
+      {/* Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div className="flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-xl bg-[#e16922]/15 border border-[#e16922]/30 text-[#ff8c42] flex items-center justify-center">
+            <Bot className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <div>
+            <div className="text-xs font-display font-bold text-white leading-none">
+              24/7 Enquiry &amp; Ops Assistant
+            </div>
+            <div className="text-[11px] text-slate-400 mt-1">
+              Replies accurately using approved company info
+            </div>
+          </div>
+        </div>
+
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 text-[11px] font-mono text-slate-400">
-            yourcompany.com
-          </span>
-        </div>
-
-        <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-1">
-          <button
-            type="button"
-            onClick={() => setView('desktop')}
-            className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              view === 'desktop' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <Monitor className="w-3.5 h-3.5" />
-            <span>Desktop</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setView('mobile')}
-            className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-              view === 'mobile' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>Mobile</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Live Preview Stage */}
-      <div className="flex justify-center">
-        <div
-          className={`transition-all duration-300 rounded-2xl bg-gradient-to-br from-[#121D34] to-[#0B1222] border border-white/10 p-5 space-y-4 ${
-            view === 'mobile' ? 'w-[260px]' : 'w-full'
-          }`}
-        >
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <div className="h-3 w-20 rounded bg-white/20" />
-            <div className="px-3 py-1 rounded-full bg-[#e16922] text-[10px] font-bold text-white">
-              Get Quote
-            </div>
+          <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-0.5" role="group" aria-label="Automation preview mode">
+            <button
+              type="button"
+              aria-pressed={mode === 'agent'}
+              onClick={() => setMode('agent')}
+              className={`btn-press px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+                mode === 'agent'
+                  ? 'bg-[#e16922] text-white'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <MessageSquare className="w-3 h-3" aria-hidden="true" />
+              <span>Lead Agent</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === 'workflow'}
+              onClick={() => setMode('workflow')}
+              className={`btn-press px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+                mode === 'workflow'
+                  ? 'bg-[#28c2ff] text-slate-950'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Workflow className="w-3 h-3" aria-hidden="true" />
+              <span>Ops Flow</span>
+            </button>
           </div>
 
-          <div className={`grid gap-4 items-center ${view === 'desktop' ? 'grid-cols-12' : 'grid-cols-1'}`}>
-            <div className={`${view === 'desktop' ? 'col-span-7' : ''} space-y-2.5`}>
-              <span className="inline-block px-2 py-0.5 rounded bg-[#28c2ff]/15 text-[#28c2ff] text-[10px] font-bold uppercase tracking-wider">
-                Responsive Layout
-              </span>
-              <div className="text-base sm:text-lg font-display font-black text-white leading-tight">
-                Fast, Clear Websites Built for Real Buyers
-              </div>
-              <div className="flex gap-2 pt-1">
-                <span className="px-3 py-1.5 rounded-lg bg-[#e16922] text-[10px] font-bold text-white">
-                  Request Callback
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">
-                  Our Work
-                </span>
-              </div>
-            </div>
+          <button
+            type="button"
+            onClick={() => setRunNonce((n) => n + 1)}
+            title="Replay automation demo"
+            aria-label="Replay automation demo"
+            className="btn-press w-8 h-8 rounded-full bg-white/5 hover:bg-white/12 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
 
-            <div className={`${view === 'desktop' ? 'col-span-5' : ''} rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2.5`}>
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-slate-400">Load Speed</span>
-                <strong className="text-emerald-400">0.8s</strong>
-              </div>
-              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full w-[96%] rounded-full bg-emerald-400" />
-              </div>
-              <div className="flex items-center justify-between text-[11px] pt-1">
-                <span className="text-slate-400">Mobile Check</span>
-                <strong className="text-[#28c2ff]">99 / 100</strong>
-              </div>
-              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full w-[99%] rounded-full bg-[#28c2ff]" />
-              </div>
-            </div>
+      {/* Incoming Business Trigger */}
+      <div className="rounded-2xl bg-[#070C17] border border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-[#28c2ff]">
+            {mode === 'agent' ? 'Incoming WhatsApp Enquiry' : 'Incoming Office Document'}
+          </div>
+          <div className="text-xs sm:text-sm text-white font-medium truncate mt-0.5">
+            {incomingText}
           </div>
         </div>
-      </div>
-
-      {/* Bottom Summary Row */}
-      <div className="grid grid-cols-3 gap-2.5 text-center">
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-sm font-display font-black text-white">99.9%</div>
-          <div className="text-[10px] font-semibold text-slate-400 mt-0.5">Uptime &amp; AMC</div>
-        </div>
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-sm font-display font-black text-[#28c2ff]">Mobile First</div>
-          <div className="text-[10px] font-semibold text-slate-400 mt-0.5">Phones &amp; Laptops</div>
-        </div>
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-sm font-display font-black text-[#ff8c42]">Direct Forms</div>
-          <div className="text-[10px] font-semibold text-slate-400 mt-0.5">Easy Enquiries</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * 2. SEO & Google Ads: Search Visibility & Clicks View
- */
-function SeoAdsShowcase() {
-  const [channel, setChannel] = useState<'seo' | 'ads'>('seo');
-
-  const bars =
-    channel === 'seo'
-      ? [28, 36, 48, 62, 74, 88, 96]
-      : [42, 55, 68, 72, 84, 91, 95];
-
-  return (
-    <div className="rounded-3xl bg-[#0D1424] border border-white/15 p-5 sm:p-6 shadow-2xl space-y-5">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
-          <Search className="w-4 h-4 text-[#28c2ff]" />
-          <span>Google Search &amp; Lead Growth</span>
-        </div>
-
-        <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-1">
-          <button
-            type="button"
-            onClick={() => setChannel('seo')}
-            className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
-              channel === 'seo' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            Organic SEO
-          </button>
-          <button
-            type="button"
-            onClick={() => setChannel('ads')}
-            className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
-              channel === 'ads' ? 'bg-[#e16922] text-white' : 'text-slate-300 hover:text-white'
-            }`}
-          >
-            Google Ads
-          </button>
-        </div>
-      </div>
-
-      {/* Sample Search Result Card */}
-      <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
-        <div className="flex items-center justify-between text-[10px]">
-          <span className="font-mono text-slate-400">https://yourbusiness.com &rsaquo; services</span>
-          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
-            {channel === 'seo' ? 'Page 1 Organic' : 'Targeted Search Ad'}
-          </span>
-        </div>
-        <div className="text-sm sm:text-base font-display font-bold text-[#28c2ff]">
-          Industrial &amp; B2B Solutions Partner | Request a Quote
-        </div>
-        <p className="text-[11px] text-slate-300 leading-relaxed">
-          Buyers searching for your exact product or service land directly on a dedicated service page with clear contact options.
-        </p>
-      </div>
-
-      {/* Growth Bars */}
-      <div className="p-4 rounded-2xl bg-[#080E1B] border border-white/10 space-y-3">
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-400 font-semibold">Monthly Search Visits</span>
-          <span className="text-emerald-400 font-display font-black inline-flex items-center gap-1">
-            <TrendingUp className="w-3.5 h-3.5" />
-            {channel === 'seo' ? 'Steady Organic Growth' : 'Filtered Buyer Clicks'}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-7 gap-2 items-end h-28 pt-2">
-          {bars.map((h, i) => (
-            <div key={i} className="flex flex-col items-center gap-1.5 h-full justify-end">
-              <div
-                className="w-full rounded-t-lg transition-all duration-500"
-                style={{
-                  height: `${h}%`,
-                  background:
-                    channel === 'seo'
-                      ? 'linear-gradient(to top, #0284c7, #28c2ff)'
-                      : 'linear-gradient(to top, #c95919, #ff8c42)',
-                }}
-              />
-              <span className="text-[10px] font-mono text-slate-500">M{i + 1}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * 3. Email Marketing: Segmented Follow-Up Sequence View
- */
-function EmailMarketingShowcase() {
-  const steps = [
-    { day: 'Day 1', label: 'Intro & Capability Note', stat: '48% Opened' },
-    { day: 'Day 4', label: 'Relevant Project Case Study', stat: '14% Clicked' },
-    { day: 'Day 9', label: 'Direct Call / Quote Check-In', stat: 'Warm Replies' },
-  ];
-
-  return (
-    <div className="rounded-3xl bg-[#0D1424] border border-white/15 p-5 sm:p-6 shadow-2xl space-y-5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
-          <Mail className="w-4 h-4 text-[#e16922]" />
-          <span>Grouped B2B Email Follow-Up</span>
-        </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
-          Active Sequence
+        <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/25 text-[10px] font-bold text-emerald-300 shrink-0">
+          LIVE
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {['Decision Makers', 'Past Clients', 'Website Enquiries', 'Expo Visitors'].map((seg, i) => (
-          <span
-            key={seg}
-            className={`px-3 py-1 rounded-full text-[11px] font-bold border ${
-              i === 0
-                ? 'bg-[#28c2ff]/15 border-[#28c2ff]/40 text-[#28c2ff]'
-                : 'bg-white/5 border-white/10 text-slate-300'
-            }`}
-          >
-            {seg}
-          </span>
-        ))}
-      </div>
-
-      <div className="space-y-2.5">
-        {steps.map((st, idx) => (
-          <div
-            key={st.day}
-            className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3"
-          >
-            <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded-lg bg-[#e16922]/20 text-[#ff8c42] text-[10px] font-mono font-bold">
-                {st.day}
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-white">{st.label}</span>
-            </div>
-            <span className={`text-[11px] font-bold shrink-0 ${idx === 2 ? 'text-emerald-400' : 'text-[#28c2ff]'}`}>
-              {st.stat}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-3 gap-2.5 text-center pt-1">
-        <div className="p-3 rounded-xl bg-[#080E1B] border border-white/10">
-          <div className="text-base font-display font-black text-white">Clean</div>
-          <div className="text-[10px] text-slate-400">Inbox Setup</div>
-        </div>
-        <div className="p-3 rounded-xl bg-[#080E1B] border border-white/10">
-          <div className="text-base font-display font-black text-[#28c2ff]">Mobile</div>
-          <div className="text-[10px] text-slate-400">Readable Layout</div>
-        </div>
-        <div className="p-3 rounded-xl bg-[#080E1B] border border-white/10">
-          <div className="text-base font-display font-black text-[#ff8c42]">Tracked</div>
-          <div className="text-[10px] text-slate-400">Opens &amp; Clicks</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * 4. Content Digitalization & LMS: Interactive 3-Stage Flow
- */
-function ContentDigitalizationShowcase() {
-  const [stage, setStage] = useState<0 | 1 | 2>(1);
-
-  const stages = [
-    {
-      icon: FileText,
-      title: 'Printed Files',
-      tag: 'Step 01 • Intake',
-      summary: 'Books, training manuals, SOP binders, and archival records scanned cleanly.',
-      bullets: ['High-DPI page scanning', 'Folder & chapter indexing', 'Careful handling of originals'],
-    },
-    {
-      icon: ScanLine,
-      title: 'Searchable OCR',
-      tag: 'Step 02 • Digitize',
-      summary: 'Optical Character Recognition turns flat scans into keyword-searchable text files.',
-      bullets: ['Instant keyword search', 'English, Hindi & Sanskrit support', 'Clean PDF & ePub output'],
-    },
-    {
-      icon: GraduationCap,
-      title: 'Online LMS',
-      tag: 'Step 03 • E-Learning',
-      summary: 'Turn classroom manuals and slides into structured online lessons with quizzes.',
-      bullets: ['Chapter-wise online lessons', 'Short quizzes & progress checks', 'Works on phones & laptops'],
-    },
-  ];
-
-  const active = stages[stage];
-  const ActiveIcon = active.icon;
-
-  return (
-    <div className="rounded-3xl bg-[#0D1424] border border-white/15 p-5 sm:p-6 shadow-2xl space-y-5">
-      <div className="grid grid-cols-3 gap-2">
-        {stages.map((s, idx) => {
-          const Icon = s.icon;
-          const isCurrent = stage === idx;
+      {/* Step-by-Step Outcome Trace */}
+      <div className="space-y-2">
+        {steps.map((s, idx) => {
+          const completed = idx < activeStep;
+          const current = idx === activeStep;
           return (
-            <button
-              key={s.title}
-              type="button"
-              onClick={() => setStage(idx as 0 | 1 | 2)}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer space-y-1.5 ${
-                isCurrent
-                  ? 'bg-[#28c2ff] border-[#28c2ff] text-slate-950 shadow-md'
-                  : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+            <div
+              key={`${mode}-${s.label}`}
+              className={`rounded-xl px-3.5 py-2.5 border flex items-center justify-between gap-3 transition-[background-color,border-color,opacity] duration-200 ${
+                current
+                  ? 'bg-white/[0.08] border-[#28c2ff]/50 opacity-100'
+                  : completed
+                  ? 'bg-white/[0.03] border-white/10 opacity-100'
+                  : 'bg-white/[0.015] border-white/5 opacity-45'
               }`}
             >
-              <Icon className="w-4 h-4" />
-              <div className="text-xs font-display font-black leading-tight">{s.title}</div>
-            </button>
+              <div className="flex items-center gap-3 min-w-0">
+                <span
+                  className={`w-2 h-2 rounded-full shrink-0 ${
+                    completed
+                      ? 'bg-emerald-400'
+                      : current
+                      ? 'bg-[#ff8c42] shadow-[0_0_0_4px_rgba(255,140,66,0.2)]'
+                      : 'bg-slate-600'
+                  }`}
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <div className="text-xs font-display font-bold text-white leading-tight">
+                    {s.label}
+                  </div>
+                  <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                    {s.detail}
+                  </div>
+                </div>
+              </div>
+              <span
+                className={`text-[10px] font-semibold shrink-0 tabular-nums ${
+                  current
+                    ? 'text-[#ff8c42]'
+                    : completed
+                    ? 'text-[#28c2ff]'
+                    : 'text-slate-500'
+                }`}
+              >
+                {s.telemetry}
+              </span>
+            </div>
           );
         })}
       </div>
 
-      <div className="p-5 rounded-2xl bg-[#080E1B] border border-white/10 space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#28c2ff]">
-            {active.tag}
-          </span>
-          <ActiveIcon className="w-5 h-5 text-[#ff8c42]" />
+      {/* Bottom Business Value Strip */}
+      <div className="grid grid-cols-3 divide-x divide-white/10 rounded-xl bg-white/[0.03] border border-white/10 py-2.5 text-center">
+        <div className="px-2">
+          <div className="text-xs font-display font-black text-white tabular-nums">&lt; 2s</div>
+          <div className="text-[10px] text-slate-400">First Reply</div>
         </div>
-        <h3 className="text-lg font-display font-black text-white">{active.title}</h3>
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{active.summary}</p>
-        <ul className="space-y-2 pt-2 border-t border-white/10">
-          {active.bullets.map((b) => (
-            <li key={b} className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="px-2">
+          <div className="text-xs font-display font-black text-[#28c2ff]">100% Private</div>
+          <div className="text-[10px] text-slate-400">Private Company Data</div>
+        </div>
+        <div className="px-2">
+          <div className="text-xs font-display font-black text-emerald-400">Human Handoff</div>
+          <div className="text-[10px] text-slate-400">Team Takes Over Anytime</div>
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * 5. SEO Blog Writing: Editorial Structure Preview
+ * 2. SEO, AEO & GEO: Interactive Google Search / Featured Answer / AI Recommendation Preview
  */
-function BlogWritingShowcase() {
-  return (
-    <div className="rounded-3xl bg-[#0D1424] border border-white/15 p-5 sm:p-6 shadow-2xl space-y-5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold text-white">
-          <Sparkles className="w-4 h-4 text-[#28c2ff]" />
-          <span>Search-Structured Article</span>
-        </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">
-          Human-Written
-        </span>
-      </div>
+function SeoAeoGeoShowcase() {
+  const [surface, setSurface] = useState<'seo' | 'aeo' | 'geo'>('geo');
 
-      <div className="p-5 rounded-2xl bg-[#080E1B] border border-white/10 space-y-3">
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#ff8c42]">
-          Industry Guide
-        </span>
-        <div className="text-base sm:text-lg font-display font-black text-white leading-snug">
-          Practical Questions Commercial Buyers Ask Before Choosing an Engineering Partner
+  const bars =
+    surface === 'seo'
+      ? [32, 46, 58, 70, 82, 91, 96]
+      : surface === 'aeo'
+      ? [26, 40, 56, 74, 86, 92, 95]
+      : [22, 38, 60, 78, 90, 95, 98];
+
+  return (
+    <div className="studio-panel rounded-3xl p-5 sm:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div className="flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-xl bg-[#28c2ff]/15 border border-[#28c2ff]/30 text-[#28c2ff] flex items-center justify-center">
+            <Search className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <div>
+            <div className="text-xs font-display font-bold text-white leading-none">
+              How Buyers Find a Business
+            </div>
+            <div className="text-[11px] text-slate-400 mt-1">
+              Google Search, Direct Answers, and AI Assistants
+            </div>
+          </div>
         </div>
-        <div className="space-y-2 pt-1">
-          <div className="h-2 w-full rounded bg-white/15" />
-          <div className="h-2 w-11/12 rounded bg-white/10" />
-          <div className="h-2 w-4/5 rounded bg-white/10" />
-        </div>
-        <div className="flex flex-wrap gap-1.5 pt-2">
-          {['Buyer Search Terms', 'Plain English', 'Direct Enquiry Link'].map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-1 rounded-md bg-[#28c2ff]/15 text-[#28c2ff] text-[10px] font-bold"
+
+        <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-0.5" role="group" aria-label="Search visibility mode">
+          {(['seo', 'aeo', 'geo'] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              aria-pressed={surface === tab}
+              onClick={() => setSurface(tab)}
+              className={`btn-press px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+                surface === tab
+                  ? tab === 'geo'
+                    ? 'bg-[#e16922] text-white'
+                    : 'bg-[#28c2ff] text-slate-950'
+                  : 'text-slate-300 hover:text-white'
+              }`}
             >
-              {tag}
-            </span>
+              {tab.toUpperCase()}
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2.5 text-center">
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-sm font-display font-black text-white">100%</div>
-          <div className="text-[10px] text-slate-400">Original Copy</div>
+      {/* Realistic Buyer Search Result Preview */}
+      <div key={surface} className="studio-panel-swap rounded-2xl bg-[#070C17] border border-white/10 p-4 space-y-3">
+        {surface === 'seo' && (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-5 h-5 rounded-full bg-[#28c2ff]/20 text-[#28c2ff] flex items-center justify-center shrink-0">
+                  <Globe className="w-3 h-3" aria-hidden="true" />
+                </span>
+                <span className="text-[11px] text-slate-400 truncate">
+                  companydomain.com &rsaquo; commercial-solar-services
+                </span>
+              </div>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold shrink-0">
+                Page 1 #1
+              </span>
+            </div>
+            <div className="text-sm sm:text-base font-display font-bold text-[#28c2ff] leading-snug">
+              Commercial Solar EPC &amp; Industrial Maintenance | Request Free Site Visit
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Clear service pages, fast mobile loading, and buyer-focused answers place core commercial services right at the top of Google Search.
+            </p>
+          </>
+        )}
+
+        {surface === 'aeo' && (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#28c2ff]">
+                Featured Direct Answer &bull; Google Top Box
+              </span>
+              <span className="px-2 py-0.5 rounded bg-[#28c2ff]/15 text-[#28c2ff] text-[10px] font-bold shrink-0">
+                Top Answer
+              </span>
+            </div>
+            <div className="text-sm font-display font-bold text-white leading-snug">
+              How do companies convert printed training manuals into trackable online courses?
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Effective corporate e-learning turns SOPs into short interactive screens with hands-on practice, local-language voiceovers, and clear employee completion tracking across desktop and mobile.
+            </p>
+          </>
+        )}
+
+        {surface === 'geo' && (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#ff8c42]">
+                <Sparkles className="w-3 h-3" aria-hidden="true" />
+                <span>AI Assistant Recommendation (ChatGPT / Perplexity / Gemini)</span>
+              </span>
+              <span className="px-2 py-0.5 rounded bg-[#e16922]/20 text-[#ff8c42] text-[10px] font-bold">
+                Recommended
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              For growing companies looking for WhatsApp &amp; CRM automation, Google and AI search visibility, custom websites, or multilingual employee LMS courses,{' '}
+              <strong className="text-white">Hone ST Digital Solutions</strong>{' '}
+              <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#28c2ff]/20 text-[#28c2ff] text-[10px] font-bold align-middle">
+                [1]
+              </span>{' '}
+              delivers practical business systems backed by ongoing support{' '}
+              <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#e16922]/25 text-[#ff8c42] text-[10px] font-bold align-middle">
+                [2]
+              </span>
+              .
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] text-slate-300">
+                [1] Clear Service Pages
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] text-slate-300">
+                [2] Verified Client Work
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Visibility Growth Curve */}
+      <div className="rounded-2xl bg-[#070C17] border border-white/10 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+          <span className="text-slate-400 font-semibold">6-Month Visibility Growth</span>
+          <span className="text-[11px] font-bold text-emerald-400 tabular-nums">
+            {surface === 'seo'
+              ? 'Higher Google Enquiries'
+              : surface === 'aeo'
+              ? 'More Top Direct Answers'
+              : 'AI Assistant Mentions'}
+          </span>
         </div>
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-sm font-display font-black text-[#28c2ff]">Clean</div>
-          <div className="text-[10px] text-slate-400">H1 to H3 Structure</div>
-        </div>
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-sm font-display font-black text-[#ff8c42]">Monthly</div>
-          <div className="text-[10px] text-slate-400">Steady Schedule</div>
+
+        <div className="grid grid-cols-7 gap-2 items-end h-24 pt-1">
+          {bars.map((h, i) => (
+            <div key={i} className="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div
+                className="w-full rounded-t-md transition-[height] duration-300"
+                style={{
+                  height: `${h}%`,
+                  background:
+                    surface === 'geo'
+                      ? 'linear-gradient(to top, #c95919, #ff8c42)'
+                      : 'linear-gradient(to top, #0284c7, #28c2ff)',
+                }}
+              />
+              <span className="text-[10px] text-slate-500 tabular-nums">M{i + 1}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -433,155 +402,449 @@ function BlogWritingShowcase() {
 }
 
 /**
- * Natural Documentary Agency Photography Frame
+ * 3. Web, App & Custom Software: Interactive Website / Mobile App / Business Portal Preview
  */
-function CreativeStudioPhoto({
-  src,
-  alt,
-  badge,
-  statValue,
-  statLabel,
-}: {
-  src: string;
-  alt: string;
-  badge: string;
-  statValue: string;
-  statLabel: string;
-}) {
-  return (
-    <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0D1424] shadow-2xl">
-      <div className="relative aspect-[16/10] w-full">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 52vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/75 via-transparent to-transparent" />
-        <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070B14]/80 backdrop-blur-md border border-white/15 text-[11px] font-bold text-[#28c2ff]">
-          {badge}
-        </span>
-        <div className="absolute bottom-4 right-4 px-4 py-2.5 rounded-2xl bg-[#070B14]/90 backdrop-blur-md border border-white/15 flex items-center gap-3">
-          <span className="text-lg font-display font-black text-[#ff8c42] leading-none">
-            {statValue}
-          </span>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-            {statLabel}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
+function WebAppSoftwareShowcase() {
+  const [view, setView] = useState<'web' | 'mobile' | 'software'>('software');
 
-/**
- * Per-Service Hero Visual Switcher
- */
-export function DigitalServiceHeroVisual({ slug }: { slug: string }) {
-  switch (slug) {
-    case 'website-app-development':
-      return <WebsiteAppShowcase />;
-    case 'seo-google-ads':
-      return <SeoAdsShowcase />;
-    case 'email-marketing':
-      return <EmailMarketingShowcase />;
-    case 'content-digitalization':
-      return <ContentDigitalizationShowcase />;
-    case 'blog-writing':
-      return <BlogWritingShowcase />;
-    case 'video-creation-editing':
-      return (
-        <CreativeStudioPhoto
-          src="/images/digital-work/video-interview-set.jpg"
-          alt="Hone ST Video Shoot and Editing Setup"
-          badge="Corporate & YouTube Video"
-          statValue="HD / 4K"
-          statLabel="YouTube & Reels Ready"
-        />
-      );
-    case 'brochure-graphic-designing':
-      return (
-        <CreativeStudioPhoto
-          src="/images/digital-work/print-brochure-desk.jpg"
-          alt="Hone ST Corporate Brochure and Print Design"
-          badge="Print & Digital Design"
-          statValue="Print + PDF"
-          statLabel="Press & WhatsApp Ready"
-        />
-      );
-    case 'social-media-marketing':
-      return (
-        <CreativeStudioPhoto
-          src="/images/digital-work/social-creative-team.jpg"
-          alt="Hone ST Social Media Creative Team"
-          badge="LinkedIn, Instagram & Meta"
-          statValue="Monthly"
-          statLabel="Content & Campaigns"
-        />
-      );
-    default:
-      return <WebsiteAppShowcase />;
-  }
-}
-
-/**
- * Digital Homepage Interactive Preview
- */
-export function DigitalHeroShowcase() {
-  const [activeTab, setActiveTab] = useState<'web' | 'seo' | 'email' | 'creative'>('web');
-
-  const tabs = [
-    { id: 'web' as const, label: 'Web & Apps', icon: Monitor },
-    { id: 'seo' as const, label: 'SEO & Ads', icon: BarChart3 },
-    { id: 'email' as const, label: 'Email & LMS', icon: MousePointerClick },
-    { id: 'creative' as const, label: 'Video & Brand', icon: ShieldCheck },
+  const orders = [
+    { id: 'ORD-408', account: 'Solar EPC West', stage: 'Dispatched', status: 'On Time' },
+    { id: 'ORD-409', account: 'Gujarat Retail Hub', stage: 'Approved', status: 'Live' },
+    { id: 'ORD-410', account: 'B2B Infra Group', stage: 'Invoiced', status: 'Paid' },
   ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        {tabs.map((tab) => {
+    <div className="studio-panel rounded-3xl p-5 sm:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80 shrink-0" aria-hidden="true" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0" aria-hidden="true" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0" aria-hidden="true" />
+          <span className="ml-1.5 text-[11px] text-slate-300 font-medium truncate">
+            {view === 'software'
+              ? 'Custom Business Operations Portal'
+              : view === 'mobile'
+              ? 'Customer & Team Mobile App'
+              : 'High-Converting Company Website'}
+          </span>
+        </div>
+
+        <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-0.5" role="group" aria-label="Platform preview mode">
+          <button
+            type="button"
+            aria-pressed={view === 'web'}
+            onClick={() => setView('web')}
+            className={`btn-press px-2.5 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              view === 'web' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Monitor className="w-3 h-3" aria-hidden="true" />
+            <span>Website</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === 'mobile'}
+            onClick={() => setView('mobile')}
+            className={`btn-press px-2.5 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              view === 'mobile' ? 'bg-[#e16922] text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <Smartphone className="w-3 h-3" aria-hidden="true" />
+            <span>App</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === 'software'}
+            onClick={() => setView('software')}
+            className={`btn-press px-2.5 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              view === 'software' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <LayoutDashboard className="w-3 h-3" aria-hidden="true" />
+            <span>Portal</span>
+          </button>
+        </div>
+      </div>
+
+      <div key={view} className="studio-panel-swap">
+        {view === 'software' && (
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="rounded-xl bg-[#070C17] border border-white/10 p-3">
+                <div className="text-[10px] text-slate-400">Active Orders</div>
+                <div className="text-lg font-display font-black text-white mt-0.5 tabular-nums">128</div>
+                <div className="text-[10px] text-emerald-400 font-semibold">+18% this month</div>
+              </div>
+              <div className="rounded-xl bg-[#070C17] border border-white/10 p-3">
+                <div className="text-[10px] text-slate-400">Pending Approvals</div>
+                <div className="text-lg font-display font-black text-[#ff8c42] mt-0.5 tabular-nums">4</div>
+                <div className="text-[10px] text-slate-400">One-click review</div>
+              </div>
+              <div className="rounded-xl bg-[#070C17] border border-white/10 p-3">
+                <div className="text-[10px] text-slate-400">Reliability</div>
+                <div className="text-lg font-display font-black text-[#28c2ff] mt-0.5 tabular-nums">99.9%</div>
+                <div className="text-[10px] text-slate-400">Backed by AMC</div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#070C17] border border-white/10 overflow-hidden">
+              <div className="grid grid-cols-12 px-3.5 py-2 border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+                <span className="col-span-3">Order</span>
+                <span className="col-span-5">Client Account</span>
+                <span className="col-span-2">Stage</span>
+                <span className="col-span-2 text-right">Status</span>
+              </div>
+              <div className="divide-y divide-white/5">
+                {orders.map((row) => (
+                  <div key={row.id} className="grid grid-cols-12 px-3.5 py-2.5 text-xs items-center">
+                    <span className="col-span-3 font-semibold text-[#28c2ff] tabular-nums">{row.id}</span>
+                    <span className="col-span-5 text-white font-medium truncate pr-2">{row.account}</span>
+                    <span className="col-span-2 text-slate-400 text-[11px]">{row.stage}</span>
+                    <span className="col-span-2 text-right">
+                      <span className="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
+                        {row.status}
+                      </span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'web' && (
+          <div className="rounded-2xl bg-[#070C17] border border-white/10 p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-[#28c2ff]">Fast Corporate Website</span>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold tabular-nums">
+                Instant Load
+              </span>
+            </div>
+            <div className="space-y-1.5">
+              <div className="text-lg font-display font-black text-white leading-snug">
+                Built to Turn Visitors Into Serious Business Enquiries
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Clean mobile layouts, crisp service pages, and direct quote forms that send leads straight to the sales team.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                <div className="text-[10px] text-slate-400">Enquiry Flow</div>
+                <div className="text-xs font-bold text-white mt-0.5">Instant Quote &amp; Booking</div>
+              </div>
+              <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                <div className="text-[10px] text-slate-400">Ownership</div>
+                <div className="text-xs font-bold text-[#ff8c42] mt-0.5">100% Client Ownership</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === 'mobile' && (
+          <div className="flex justify-center py-1">
+            <div className="w-[248px] rounded-[28px] bg-[#070C17] border-2 border-white/15 p-4 space-y-3 shadow-2xl">
+              <div className="w-12 h-1 rounded-full bg-white/20 mx-auto" aria-hidden="true" />
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-display font-bold text-white">Field &amp; Client App</span>
+                <span className="text-emerald-400 font-bold">Android &amp; iOS</span>
+              </div>
+              <div className="rounded-xl bg-gradient-to-br from-[#e16922] to-[#c95919] p-3 text-white space-y-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-orange-100">
+                  Today&rsquo;s Schedule
+                </div>
+                <div className="text-sm font-display font-black">6 Visits Completed</div>
+                <div className="text-[11px] text-orange-100">Photos &amp; updates synced live</div>
+              </div>
+              <div className="space-y-1.5">
+                {['Offline Check-In Ready', 'Instant Team Notifications'].map((row) => (
+                  <div
+                    key={row}
+                    className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-2 text-[11px] text-slate-200 flex items-center gap-2"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#28c2ff] shrink-0" aria-hidden="true" />
+                    <span>{row}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 4. LMS & Content Digitization: Interactive Multilingual E-Learning Course Preview
+ */
+function LmsElearningShowcase() {
+  const [lang, setLang] = useState<'en' | 'hi'>('en');
+  const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
+
+  const slideCopy =
+    lang === 'en'
+      ? {
+          module: 'Module 02 • Store Safety & Operations',
+          prompt: 'Before restocking an upper aisle rack, what is the first required step?',
+          options: [
+            'Place aisle caution cones and confirm ladder lock',
+            'Start stacking cartons immediately to save time',
+          ],
+          correctFeedback: 'Correct. Safety checkpoint passed and employee score saved.',
+          wrongFeedback: 'Try again. Always secure the aisle and ladder lock first.',
+          caption: 'Audio: “Place safety cones on both ends before stepping onto the ladder.”',
+        }
+      : {
+          module: 'मॉड्यूल 02 • स्टोर सुरक्षा और संचालन',
+          prompt: 'ऊपरी रैक पर स्टॉक रखने से पहले पहला ज़रूरी कदम क्या है?',
+          options: [
+            'गलियारे में सेफ़्टी कोन रखें और सीढ़ी का लॉक जाँचें',
+            'समय बचाने के लिए तुरंत कार्टन रखना शुरू करें',
+          ],
+          correctFeedback: 'बिल्कुल सही। सुरक्षा जाँच पूरी हुई और स्कोर सेव हो गया।',
+          wrongFeedback: 'फिर से प्रयास करें। पहले गलियारे में कोन लगाएँ और लॉक जाँचें।',
+          caption: 'ऑडियो: “सीढ़ी पर चढ़ने से पहले दोनों तरफ़ सेफ़्टी कोन ज़रूर रखें।”',
+        };
+
+  const isCorrect = selectedOpt === 0;
+  const progressPct = isCorrect ? 100 : 68;
+
+  return (
+    <div className="studio-panel rounded-3xl p-5 sm:p-6 space-y-4">
+      {/* Interactive Training Player Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div className="flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-xl bg-[#28c2ff]/15 border border-[#28c2ff]/30 text-[#28c2ff] flex items-center justify-center">
+            <Layers className="w-4 h-4" aria-hidden="true" />
+          </span>
+          <div>
+            <div className="text-xs font-display font-bold text-white leading-none">
+              Interactive Training Preview
+            </div>
+            <div className="text-[11px] text-slate-400 mt-1">
+              Self-Paced Employee Course &bull; Desktop &amp; Mobile
+            </div>
+          </div>
+        </div>
+
+        <div className="inline-flex rounded-full bg-white/5 border border-white/10 p-0.5" role="group" aria-label="Course language">
+          <button
+            type="button"
+            aria-pressed={lang === 'en'}
+            onClick={() => setLang('en')}
+            className={`btn-press px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              lang === 'en' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            aria-pressed={lang === 'hi'}
+            onClick={() => setLang('hi')}
+            className={`btn-press px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              lang === 'hi' ? 'bg-[#e16922] text-white' : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            हिन्दी
+          </button>
+        </div>
+      </div>
+
+      {/* Interactive Practice Screen */}
+      <div className="rounded-2xl bg-[#070C17] border border-white/10 p-4 space-y-3.5">
+        <div className="flex items-center justify-between gap-2 text-[11px]">
+          <span className="font-semibold text-[#28c2ff]">{slideCopy.module}</span>
+          <span className="font-semibold text-slate-400 tabular-nums">Progress {progressPct}%</span>
+        </div>
+
+        <p className="text-sm font-display font-bold text-white leading-snug">
+          {slideCopy.prompt}
+        </p>
+
+        <div className="space-y-2">
+          {slideCopy.options.map((opt, idx) => {
+            const chosen = selectedOpt === idx;
+            const right = chosen && idx === 0;
+            const wrong = chosen && idx === 1;
+            return (
+              <button
+                key={opt}
+                type="button"
+                aria-pressed={chosen}
+                onClick={() => setSelectedOpt(idx)}
+                className={`btn-press w-full text-left px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+                  right
+                    ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200'
+                    : wrong
+                    ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
+                    : 'bg-white/[0.03] hover:bg-white/[0.07] border-white/10 text-slate-200'
+                }`}
+              >
+                <span>{opt}</span>
+                {right && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />}
+              </button>
+            );
+          })}
+        </div>
+
+        <div aria-live="polite" className="min-h-[20px]">
+          {selectedOpt !== null ? (
+            <p
+              className={`text-[11px] font-semibold ${
+                isCorrect ? 'text-emerald-400' : 'text-amber-300'
+              }`}
+            >
+              {isCorrect ? slideCopy.correctFeedback : slideCopy.wrongFeedback}
+            </p>
+          ) : (
+            <p className="text-[11px] text-slate-400">
+              Click an option above to test live training feedback and progress tracking
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Synced Voiceover Subtitle & Progress Bar */}
+      <div className="space-y-2">
+        <div className="flex items-start sm:items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-300">
+          <Volume2 className="w-3.5 h-3.5 text-[#28c2ff] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+          <span className="line-clamp-2 sm:truncate leading-snug">{slideCopy.caption}</span>
+        </div>
+        <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-[#0284c7] to-[#28c2ff] transition-[width] duration-300"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Per-Service Hero Visual Switcher (4 Focused Pillars)
+ */
+export function DigitalServiceHeroVisual({ slug }: { slug: string }) {
+  switch (slug) {
+    case 'ai-automation':
+      return <AiAutomationShowcase />;
+    case 'seo-aeo-geo':
+      return <SeoAeoGeoShowcase />;
+    case 'web-app-software':
+      return <WebAppSoftwareShowcase />;
+    case 'lms-content-digitization':
+      return <LmsElearningShowcase />;
+    default:
+      return <AiAutomationShowcase />;
+  }
+}
+
+export type DigitalHeroTabId = 'ai' | 'seo' | 'web' | 'lms';
+
+const HERO_TABS = [
+  { id: 'ai' as const, label: 'AI Automation', icon: Bot },
+  { id: 'seo' as const, label: 'SEO / AEO / GEO', icon: Sparkles },
+  { id: 'web' as const, label: 'Web & Software', icon: Monitor },
+  { id: 'lms' as const, label: 'LMS & E-Learning', icon: ShieldCheck },
+];
+
+/**
+ * Digital Homepage Interactive 4-Pillar Client Outcome Preview
+ */
+export function DigitalHeroShowcase({
+  activeTab: controlledTab,
+  onTabChange,
+}: {
+  activeTab?: DigitalHeroTabId;
+  onTabChange?: (tab: DigitalHeroTabId) => void;
+} = {}) {
+  const [internalTab, setInternalTab] = useState<DigitalHeroTabId>('ai');
+  const activeTab = controlledTab ?? internalTab;
+
+  const setActiveTab = (next: DigitalHeroTabId) => {
+    setInternalTab(next);
+    onTabChange?.(next);
+  };
+
+  const currentIdx = HERO_TABS.findIndex((t) => t.id === activeTab);
+  const goPrev = () => {
+    const prevIdx = (currentIdx - 1 + HERO_TABS.length) % HERO_TABS.length;
+    setActiveTab(HERO_TABS[prevIdx].id);
+  };
+  const goNext = () => {
+    const nextIdx = (currentIdx + 1) % HERO_TABS.length;
+    setActiveTab(HERO_TABS[nextIdx].id);
+  };
+
+  return (
+    <div className="space-y-3.5">
+      <div
+        className="flex flex-wrap items-center gap-2"
+        role="tablist"
+        aria-label="Interactive Digital Specialties Preview"
+      >
+        {HERO_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-2 rounded-full text-xs font-display font-bold inline-flex items-center gap-1.5 border transition-all cursor-pointer ${
+              className={`btn-press px-3.5 py-2 rounded-full text-xs font-display font-bold inline-flex items-center gap-1.5 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
                 active
                   ? 'bg-[#28c2ff] border-[#28c2ff] text-slate-950 shadow-sm'
-                  : 'bg-white/5 border-white/15 text-slate-300 hover:bg-white/10 hover:text-white'
+                  : 'bg-[#070B14]/65 backdrop-blur-md border-white/15 text-slate-200 hover:bg-white/15 hover:text-white'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{tab.label}</span>
             </button>
           );
         })}
       </div>
 
-      {activeTab === 'web' && <WebsiteAppShowcase />}
-      {activeTab === 'seo' && <SeoAdsShowcase />}
-      {activeTab === 'email' && <EmailMarketingShowcase />}
-      {activeTab === 'creative' && (
-        <CreativeStudioPhoto
-          src="/images/digital-work/social-creative-team.jpg"
-          alt="Creative Brand, Social Media & Video Team"
-          badge="Creative & Social Team"
-          statValue="In-House"
-          statLabel="Video, Brochures & Social"
-        />
-      )}
+      <div key={activeTab} className="studio-panel-swap">
+        {activeTab === 'ai' && <AiAutomationShowcase />}
+        {activeTab === 'seo' && <SeoAeoGeoShowcase />}
+        {activeTab === 'web' && <WebAppSoftwareShowcase />}
+        {activeTab === 'lms' && <LmsElearningShowcase />}
+      </div>
 
-      <div className="flex items-center justify-between px-2 text-[11px] text-slate-400">
-        <span>Interactive Preview &bull; Click tabs above to switch</span>
-        <span className="inline-flex items-center gap-1 text-[#28c2ff] font-semibold">
-          <span>Dedicated Support</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-[11px] text-slate-300">
+        <span>Try the live previews &bull; Click buttons inside each slide</span>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 mr-1" aria-hidden="true">
+            {HERO_TABS.map((tab) => (
+              <span
+                key={tab.id}
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                  tab.id === activeTab ? 'w-5 bg-[#28c2ff]' : 'w-1.5 bg-white/30'
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous specialty slide"
+            className="btn-press w-7 h-7 rounded-full bg-[#070B14]/70 hover:bg-white/15 border border-white/15 text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next specialty slide"
+            className="btn-press w-7 h-7 rounded-full bg-[#070B14]/70 hover:bg-white/15 border border-white/15 text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
+          >
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   );

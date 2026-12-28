@@ -37,7 +37,7 @@ const consultingPillars = [
   {
     icon: Compass,
     title: 'Strategic Planning',
-    desc: 'Clear annual and multi-year plans built on real sales numbers, margins, and market demand rather than guesswork.',
+    desc: 'Clear annual and multi-year plans built on real sales numbers, margins, and market demand rather than guesswork',
     deliverables: [
       'Annual and 3-year revenue and profitability plans',
       'Product, pricing, and competitor review',
@@ -47,7 +47,7 @@ const consultingPillars = [
   {
     icon: TrendingUp,
     title: 'Marketing, Sales & RTM / GTM',
-    desc: 'Connecting brand plans with disciplined ground-level Route-to-Market (RTM) and Go-to-Market (GTM) execution.',
+    desc: 'Connecting brand plans with disciplined ground-level Route-to-Market (RTM) and Go-to-Market (GTM) execution',
     deliverables: [
       'Distributor, dealer, and key-account coverage structure',
       'Sales team beat plans, targets, and incentive design',
@@ -57,7 +57,7 @@ const consultingPillars = [
   {
     icon: Settings,
     title: 'Operations & SOPs',
-    desc: 'Putting clear, written Standard Operating Procedures (SOPs) in place across departments so daily work runs smoothly.',
+    desc: 'Putting clear, written Standard Operating Procedures (SOPs) in place across departments so daily work runs smoothly',
     deliverables: [
       'Step-by-step review of current workflows and delays',
       'Written department SOPs and clear handoff timelines',
@@ -67,7 +67,7 @@ const consultingPillars = [
   {
     icon: Network,
     title: 'Organizational Structure',
-    desc: 'Clarifying who owns what across departments so teams work together toward shared business goals instead of in silos.',
+    desc: 'Clarifying who owns what across departments so teams work together toward shared business goals instead of in silos',
     deliverables: [
       'Clear role descriptions (KRAs and KPIs) for managers',
       'Fair, process-focused monthly review formats',
@@ -77,7 +77,7 @@ const consultingPillars = [
   {
     icon: Users,
     title: 'People & Second-Line Leadership',
-    desc: 'Helping promoters build a dependable second line of managers who can take responsibility and run day-to-day operations.',
+    desc: 'Helping promoters build a dependable second line of managers who can take responsibility and run day-to-day operations',
     deliverables: [
       'One-on-one mentoring for functional heads and managers',
       'Focused skill workshops for sales and operations teams',
@@ -103,12 +103,12 @@ const engagementSteps = [
   {
     step: '02',
     title: 'Practical Action Plan',
-    detail: 'Together we agree on clear priorities, RTM/GTM structure, and simple department scorecards your team can actually use',
+    detail: 'Together we agree on clear priorities, RTM/GTM structure, and simple department scorecards teams can actually use',
   },
   {
     step: '03',
     title: 'Hands-On Field & Office Support',
-    detail: 'We work directly alongside your managers in review rooms and in the market rather than handing over a slide deck and leaving',
+    detail: 'We work directly alongside managers in review rooms and in the market rather than handing over a slide deck and leaving',
   },
   {
     step: '04',
@@ -135,12 +135,12 @@ const consultingFaqs = [
     a: 'Most of our consulting clients are growing startups, family-run SMEs, and mid-sized companies with INR 50 Cr to INR 500 Cr in sales that want stronger systems, better market coverage, and a capable second line of leaders.',
   },
   {
-    q: 'What do you mean by "reviewing processes, not people"?',
+    q: 'What does "reviewing processes, not people" mean in practice?',
     a: 'When targets are missed, the real cause is usually an unclear process, missing follow-up, or weak handoff between teams. Fixing the process solves the problem permanently and keeps managers honest and motivated.',
   },
   {
-    q: 'Do you stay involved during implementation on the ground?',
-    a: 'Yes. With over 27 years of hands-on corporate leadership at Nestlé India, Reliance Retail, Idea Cellular, and McCormick, we spend time directly with your sales, operations, and functional teams to make sure plans work on the ground.',
+    q: 'Does the consulting team stay involved during implementation on the ground?',
+    a: 'Yes. With over 27 years of hands-on corporate leadership at Nestlé India, Reliance Retail, Idea Cellular, and McCormick, our founders spend time directly with sales, operations, and functional teams to make sure plans work on the ground.',
   },
   {
     q: 'Can we combine Business Consulting with training workshops for our managers?',
@@ -338,7 +338,7 @@ export default function BusinessConsultingPage() {
               How We Work With Growing Businesses
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Our consulting work covers five connected areas so your plans in the boardroom translate into real progress on the ground.
+              Our consulting work covers five connected areas so boardroom plans translate into real progress on the ground.
             </p>
           </div>
 
@@ -394,14 +394,14 @@ export default function BusinessConsultingPage() {
                   Led by People Who Have Run Sales &amp; Operations
                 </h3>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Our founders bring hands-on leadership experience across Nestlé India, Reliance Retail, Idea Cellular, McCormick, and Applied Biosystems, working directly with your teams on the ground.
+                  Our founders bring hands-on leadership experience across Nestlé India, Reliance Retail, Idea Cellular, McCormick, and Applied Biosystems, working directly alongside leadership and field teams on the ground.
                 </p>
               </div>
               <a
                 href="#get-in-touch"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#28c2ff] hover:bg-[#0ea5e9] text-slate-950 font-display font-black text-sm transition-colors"
               >
-                <span>Discuss Your Business Goals</span>
+                <span>Discuss Business Goals</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -500,10 +500,10 @@ export default function BusinessConsultingPage() {
             <div className="space-y-2">
               <span className="eyebrow-orange">Consulting Enquiry</span>
               <h2 className="text-3xl font-display font-black text-slate-950">
-                Let&rsquo;s Talk About Your Business
+                Start a Consulting Conversation
               </h2>
               <p className="text-xs sm:text-sm text-slate-600">
-                Tell us a bit about your industry and current goals, and our team will reach out directly.
+                Share a bit about the industry and current growth goals, and our team will reach out directly.
               </p>
             </div>
             <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form...</div>}>
