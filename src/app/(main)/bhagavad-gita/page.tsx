@@ -18,7 +18,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
-import CorporateGitaPart2Cover from '@/components/CorporateGitaPart2Cover';
 import VideoWisdom from '@/components/VideoWisdom';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
@@ -425,10 +424,10 @@ export default function BhagavadGitaPage() {
             <div className="lg:col-span-5 space-y-5">
               <span className="eyebrow-orange">4 Published Books</span>
               <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-tight">
-                Bhagavad Gita – A Story &amp; The Corporate Bhagavad Gita (Parts 1 &amp; 2)
+                Bhagavad Gita – A Story &amp; The Corporate Bhagavad Gita (1st &amp; 2nd Editions)
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Pair daily @har_ghar_gita chanting with our English and Hindi story editions plus The Corporate Bhagavad Gita Part 1 and the newly released Part 2.
+                Pair daily @har_ghar_gita chanting with our English and Hindi story editions plus both the First Edition and newly released Second Edition of The Corporate Bhagavad Gita.
               </p>
               <div className="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-red-50 border border-red-200/80 text-xs sm:text-sm font-bold text-red-700">
                 <Heart className="w-4 h-4 fill-red-500 text-red-500 shrink-0" />
@@ -482,23 +481,29 @@ export default function BhagavadGitaPage() {
                   <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
                     <Image
                       src="/images/books/corporate-bhagavad-gita.png"
-                      alt="The Corporate Bhagavad Gita Part 1"
+                      alt="The Corporate Bhagavad Gita First Edition"
                       fill
                       sizes="(max-width: 640px) 45vw, 170px"
                       className="object-cover"
                     />
                   </div>
                   <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
-                    Corporate Gita · Part 1
+                    Corporate Gita · 1st Ed.
                   </p>
                 </div>
 
                 <div className="space-y-2 text-center">
-                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-[#0F172A]">
-                    <CorporateGitaPart2Cover compact />
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                    <Image
+                      src="/images/books/corporate-bhagavad-gita-2nd-edition.jpg"
+                      alt="The Corporate Bhagavad Gita Second Edition"
+                      fill
+                      sizes="(max-width: 640px) 45vw, 170px"
+                      className="object-cover"
+                    />
                   </div>
                   <p className="text-[11px] font-display font-bold text-[#e16922] leading-snug">
-                    Corporate Gita · Part 2
+                    Corporate Gita · 2nd Ed.
                   </p>
                 </div>
               </div>

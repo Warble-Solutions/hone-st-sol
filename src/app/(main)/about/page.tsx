@@ -16,7 +16,6 @@ import {
   InstagramIcon,
 } from '@/components/SocialIcons';
 import CinematicBanner from '@/components/CinematicBanner';
-import CorporateGitaPart2Cover from '@/components/CorporateGitaPart2Cover';
 import { VisionMissionSection, OurValuesSection } from '@/components/HonestBlueprintSection';
 import ClientTicker from '@/components/ClientTicker';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
@@ -178,7 +177,7 @@ export default function AboutUsPage() {
                 Our 4 Books
               </h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                <em>Bhagavad Gita – A Story</em> (English and Hindi) plus <em>The Corporate Bhagavad Gita</em> Part 1 and the newly released Part 2 make the Gita approachable for readers of every age.
+                <em>Bhagavad Gita – A Story</em> (English and Hindi) plus the First Edition and newly released Second Edition of <em>The Corporate Bhagavad Gita</em> make the Gita approachable for readers of every age.
               </p>
               <Link
                 href="/our-books"
@@ -197,10 +196,10 @@ export default function AboutUsPage() {
                 <Image src="/images/books/bhagavad-gita-story-hi.png" alt="भगवद् गीता – एक कहानी स्वरूप" fill sizes="130px" className="object-cover" />
               </div>
               <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
-                <Image src="/images/books/corporate-bhagavad-gita.png" alt="The Corporate Bhagavad Gita Part 1" fill sizes="130px" className="object-cover" />
+                <Image src="/images/books/corporate-bhagavad-gita.png" alt="The Corporate Bhagavad Gita First Edition" fill sizes="130px" className="object-cover" />
               </div>
-              <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-[#0F172A]">
-                <CorporateGitaPart2Cover compact />
+              <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                <Image src="/images/books/corporate-bhagavad-gita-2nd-edition.jpg" alt="The Corporate Bhagavad Gita Second Edition" fill sizes="130px" className="object-cover" />
               </div>
             </div>
           </div>

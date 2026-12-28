@@ -6,17 +6,17 @@ import {
   Heart,
   Star,
   ArrowRight,
+  ExternalLink,
   Quote,
 } from 'lucide-react';
 import { YouTubeIcon } from '@/components/SocialIcons';
 import CinematicBanner from '@/components/CinematicBanner';
-import CorporateGitaPart2Cover from '@/components/CorporateGitaPart2Cover';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Our Books | Bhagavad Gita – A Story & The Corporate Bhagavad Gita',
   description:
-    'Explore books by Mr Prasun Kundu: "Bhagavad Gita – A Story" (English & Hindi) and "The Corporate Bhagavad Gita – Discover the Arjuna in You". 50% of proceeds support education for girls and underprivileged children.',
+    'Explore books by Mr Prasun Kundu: "Bhagavad Gita – A Story" (English & Hindi) and "The Corporate Bhagavad Gita – Discover the Arjuna in You" (1st & 2nd Editions). 50% of proceeds support education for girls and underprivileged children.',
 };
 
 const readerReviews = [
@@ -199,60 +199,75 @@ export default function OurBooksPage() {
         </div>
       </section>
 
-      {/* 3. The Corporate Bhagavad Gita (Part 1 & Part 2) + Reader Reviews */}
+      {/* 3. The Corporate Bhagavad Gita (First & Second Editions) + Reader Reviews */}
       <section className="py-18 bg-white border-t border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Corporate Gita Part 1 */}
+            {/* Corporate Gita First Edition */}
             <div className="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-7 sm:p-8 flex flex-col sm:flex-row items-center gap-7">
               <div className="relative w-36 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-white shrink-0">
                 <Image
                   src="/images/books/corporate-bhagavad-gita.png"
-                  alt="The Corporate Bhagavad Gita Part 1"
+                  alt="The Corporate Bhagavad Gita First Edition"
                   fill
                   sizes="160px"
                   className="object-cover"
                 />
               </div>
               <div className="space-y-3.5 text-center sm:text-left">
-                <span className="eyebrow-cyan justify-center sm:justify-start">Part 1 &bull; Chapter 18 Study</span>
+                <span className="eyebrow-cyan justify-center sm:justify-start">First Edition &bull; Chapter 18 Study</span>
                 <h2 className="text-2xl font-display font-black text-slate-950 tracking-tight leading-snug">
-                  The Corporate Bhagavad Gita – Part 1
+                  The Corporate Bhagavad Gita – First Edition
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   <em>Discover the Arjuna in You</em>. Unveiled at the World Book Fair in New Delhi, exploring Chapter 18 to help professionals live by <strong>DESIGN, not DEFAULT</strong>.
                 </p>
                 <div className="pt-1">
                   <Link
-                    href="/contact?program=Order%20Book%3A%20The%20Corporate%20Bhagavad%20Gita%20Part%201"
+                    href="/contact?program=Order%20Book%3A%20The%20Corporate%20Bhagavad%20Gita%20First%20Edition"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
                   >
-                    <span>Order Part 1</span>
+                    <span>Order First Edition</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
             </div>
 
-            {/* Corporate Gita Part 2 (New Release) */}
+            {/* Corporate Gita Second Edition (New Release) */}
             <div className="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-7 sm:p-8 flex flex-col sm:flex-row items-center gap-7">
-              <div className="relative w-36 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-[#0F172A] shrink-0">
-                <CorporateGitaPart2Cover />
+              <div className="relative w-36 sm:w-40 aspect-[2/3] book-frame overflow-hidden bg-white shrink-0">
+                <Image
+                  src="/images/books/corporate-bhagavad-gita-2nd-edition.jpg"
+                  alt="The Corporate Bhagavad Gita Second Edition by Prasun Kundu"
+                  fill
+                  sizes="160px"
+                  className="object-cover"
+                />
               </div>
               <div className="space-y-3.5 text-center sm:text-left">
-                <span className="eyebrow-orange justify-center sm:justify-start">New Release &bull; Part 2</span>
+                <span className="eyebrow-orange justify-center sm:justify-start">New Release &bull; Second Edition</span>
                 <h2 className="text-2xl font-display font-black text-slate-950 tracking-tight leading-snug">
-                  The Corporate Bhagavad Gita – Part 2
+                  The Corporate Bhagavad Gita – Second Edition
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  The newly released second volume by Prasun Kundu continuing practical Shrimad Bhagavad Gita leadership, ownership, and workplace clarity insights.
+                  <em>Discover the Arjuna in You</em> (288 pages, Savitri Publications). The newly released Second Edition connecting Gita lessons with modern leadership, ethics, collaboration, and workplace performance.
                 </p>
-                <div className="pt-1">
-                  <Link
-                    href="/contact?program=Order%20Book%3A%20The%20Corporate%20Bhagavad%20Gita%20Part%202"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                <div className="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
+                  <a
+                    href="https://www.amazon.in/Corporate-Bhagavad-Prasun-Kundu-Second/dp/8168596676"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
                   >
-                    <span>Order Part 2</span>
+                    <span>Buy on Amazon</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <Link
+                    href="/contact?program=Order%20Book%3A%20The%20Corporate%20Bhagavad%20Gita%20Second%20Edition"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                  >
+                    <span>Order Direct</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

@@ -89,29 +89,38 @@ export default function SignatureProgram() {
             {/* Right Card: Framed Books Showcase */}
             <div className="lg:col-span-5">
               <div className="bg-slate-50/80 rounded-2xl border border-slate-200/90 p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-center gap-4 bg-white p-6 rounded-xl border border-slate-200/70">
-                  <div className="relative w-24 sm:w-28 aspect-[2/3] book-frame overflow-hidden bg-white">
-                    <Image
-                      src="/images/books/corporate-bhagavad-gita.png"
-                      alt="The Corporate Bhagavad Gita: Discover the Arjuna in You"
-                      fill
-                      sizes="112px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative w-24 sm:w-28 aspect-[2/3] book-frame overflow-hidden bg-white">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200/70">
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
                     <Image
                       src="/images/books/bhagavad-gita-story-en.png"
-                      alt="Bhagavad Gita: A Story"
+                      alt="Bhagavad Gita: A Story (English)"
                       fill
                       sizes="112px"
                       className="object-cover"
                     />
                   </div>
-                  <div className="relative w-24 sm:w-28 aspect-[2/3] book-frame overflow-hidden bg-white">
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
                     <Image
                       src="/images/books/bhagavad-gita-story-hi.png"
-                      alt="भगवद् गीता: एक कहानी स्वरूप"
+                      alt="भगवद् गीता: एक कहानी स्वरूप (Hindi)"
+                      fill
+                      sizes="112px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                    <Image
+                      src="/images/books/corporate-bhagavad-gita.png"
+                      alt="The Corporate Bhagavad Gita First Edition"
+                      fill
+                      sizes="112px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="relative w-full aspect-[2/3] book-frame overflow-hidden bg-white">
+                    <Image
+                      src="/images/books/corporate-bhagavad-gita-2nd-edition.jpg"
+                      alt="The Corporate Bhagavad Gita Second Edition"
                       fill
                       sizes="112px"
                       className="object-cover"
@@ -124,7 +133,7 @@ export default function SignatureProgram() {
                     Books Written by {SITE_CONFIG.founders.prasun.name}
                   </h3>
                   <p>
-                    <em>&lsquo;The Corporate Bhagavad Gita&rsquo;</em> and <em>&lsquo;Bhagavad Gita – A Story&rsquo;</em> (in English and Hindi) make the original verses approachable so readers of any age can understand and apply them.
+                    <em>&lsquo;Bhagavad Gita – A Story&rsquo;</em> (English &amp; Hindi) and <em>&lsquo;The Corporate Bhagavad Gita&rsquo;</em> (First &amp; Second Editions) make the original verses approachable for readers of every age.
                   </p>
 
                   <div className="p-3.5 rounded-xl bg-[#eefaff] border border-[#28c2ff]/30 flex items-center gap-3">
