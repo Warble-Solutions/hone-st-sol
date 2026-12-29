@@ -3,13 +3,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
   DIGITAL_CASE_STUDIES,
   getDigitalCaseStudyBySlug,
   getDigitalServiceBySlug,
 } from '@/data/digital-services';
 import CinematicBanner from '@/components/CinematicBanner';
+import {
+  CaseStudyNarrativeCards,
+  CaseStudyDeliverablesAndOutcomes,
+} from '@/components/CaseStudyExpandableBreakdown';
 import ContactForm from '@/components/ContactForm';
 import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
 
@@ -51,14 +54,14 @@ export default async function DigitalCaseStudyDetailPage({
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Clean Full-Bleed Cinematic Case Banner */}
+      {/* Clean Dark Architectural Studio Case Banner */}
       <CinematicBanner
-        image={cs.coverImage}
-        imageAlt={cs.title}
+        variant="studio"
         label={`${cs.category} · ${cs.sector}`}
         labelColor={cs.accent === '#e16922' ? 'orange' : 'cyan'}
         titlePrefix={cs.title}
-        subtitle={cs.objective}
+        highlightColor={cs.accent === '#e16922' ? 'orange' : 'cyan'}
+        subtitle={cs.shortSummary}
         ctaType="proposal"
         ctaLabel="Plan a Similar Project"
         proposalServiceSlug={cs.relatedServiceSlug}
@@ -79,84 +82,105 @@ export default async function DigitalCaseStudyDetailPage({
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-y border-slate-200 py-8">
-          <div className="pb-6 md:pb-0 md:pr-8 space-y-2.5">
-            <span className="text-xs font-display font-extrabold uppercase tracking-wider text-[#e16922]">
-              Client Objective
-            </span>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{cs.objective}</p>
-          </div>
-          <div className="py-6 md:py-0 md:px-8 space-y-2.5">
-            <span className="text-xs font-display font-extrabold uppercase tracking-wider text-[#0284c7]">
-              Key Challenge
-            </span>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{cs.challenge}</p>
-          </div>
-          <div className="pt-6 md:pt-0 md:pl-8 space-y-2.5">
-            <span className="text-xs font-display font-extrabold uppercase tracking-wider text-emerald-600">
-              Our Execution
-            </span>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {cs.solutionSummary}
-            </p>
-          </div>
-        </div>
+        <CaseStudyNarrativeCards
+          objectiveHeadline={cs.objectiveHeadline}
+          objective={cs.objective}
+          challengeHeadline={cs.challengeHeadline}
+          challenge={cs.challenge}
+          solutionHeadline={cs.solutionHeadline}
+          solutionSummary={cs.solutionSummary}
+        />
 
+        {/* Visual Delivery Pair */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-8 space-y-4 shadow-xs">
-            <h2 className="text-xl font-display font-black text-slate-950">What We Delivered</h2>
-            <ul className="space-y-3">
-              {cs.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-slate-200/90 bg-[#070B14] shadow-xs group">
+            <Image
+              src={cs.coverImage}
+              alt={cs.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
+                {cs.sector}
+              </span>
+              <p className="text-sm font-display font-bold text-white leading-snug mt-0.5">
+                {cs.title}
+              </p>
+            </div>
           </div>
 
-          <div className="studio-panel text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <h2 className="text-xl font-display font-black text-white">Key Outcomes</h2>
-              <ul className="space-y-3">
-                {cs.outcomes.map((o) => (
-                  <li key={o} className="flex items-start gap-2.5 text-sm text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#28c2ff] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-slate-200/90 bg-[#070B14] shadow-xs group">
+            <Image
+              src={cs.secondaryImage}
+              alt={cs.secondaryCaption}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+                Execution Visual
+              </span>
+              <p className="text-sm font-display font-bold text-white leading-snug mt-0.5">
+                {cs.secondaryCaption}
+              </p>
             </div>
-            {relatedService && (
-              <div className="pt-4 border-t border-white/10">
-                <Link
-                  href={getDigitalSiteUrl(`/${relatedService.slug}`)}
-                  className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-[#28c2ff] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] rounded"
-                >
-                  <span>Explore {relatedService.shortTitle}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Project Enquiry */}
-        <div className="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-8 sm:p-10 space-y-6">
-          <div className="space-y-1.5">
-            <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-950">
-              Discuss a Similar {cs.category} Project
-            </h2>
-            <p className="text-sm text-slate-600">
-              Share current project goals and our team will prepare a focused scope.
-            </p>
-          </div>
-          <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form…</div>}>
-            <ContactForm
-              defaultSubject={`Case Study Enquiry: ${cs.category}`}
-              sourceSite="digital.honestsol.com"
+        <CaseStudyDeliverablesAndOutcomes
+          deliverables={cs.deliverables}
+          outcomes={cs.outcomes}
+          relatedServiceHref={
+            relatedService ? getDigitalSiteUrl(`/${relatedService.slug}`) : undefined
+          }
+          relatedServiceTitle={relatedService?.shortTitle}
+        />
+
+        {/* Project Enquiry (5/7 Visual Split) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full rounded-3xl overflow-hidden border border-slate-200/90 bg-[#070B14] shadow-sm">
+            <Image
+              src={cs.secondaryImage}
+              alt={cs.secondaryCaption}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
             />
-          </Suspense>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/92 via-[#070B14]/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-white space-y-2">
+              <span className="text-[11px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+                {cs.category}
+              </span>
+              <h3 className="text-xl font-display font-black leading-snug">
+                Plan a Similar Engagement
+              </h3>
+              <p className="text-xs text-slate-200 leading-relaxed">
+                Our Ahmedabad engineering team reviews every scope brief within one business day
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 rounded-3xl bg-slate-50/70 border border-slate-200/90 p-8 sm:p-10 space-y-6">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-950">
+                Discuss a Similar {cs.category} Project
+              </h2>
+              <p className="text-sm text-slate-600">
+                Share current project goals and our team will prepare a focused scope
+              </p>
+            </div>
+            <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form…</div>}>
+              <ContactForm
+                defaultSubject={`Case Study Enquiry: ${cs.category}`}
+                sourceSite="digital.honestsol.com"
+              />
+            </Suspense>
+          </div>
         </div>
 
         {/* Other Case Studies */}

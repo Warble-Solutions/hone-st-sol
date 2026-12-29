@@ -22,6 +22,7 @@ const FILTER_OPTIONS = [
 type FilterId = (typeof FILTER_OPTIONS)[number]['id'];
 
 function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
+  const [tab, setTab] = useState<'overview' | 'deliverables'>('overview');
   const isOrange = cs.accent === '#e16922';
 
   return (
@@ -58,54 +59,104 @@ function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
         </div>
       </div>
 
-      {/* Right 6 Cols: Editorial Brief + Divided Metric Ledger */}
+      {/* Right 6 Cols: Crisp Brief + Fixed-Height In-Place Tab Swap (0px Shift) */}
       <div className="lg:col-span-6 p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-6">
         <div className="space-y-5">
           <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-display font-black text-slate-950 tracking-tight leading-[1.12]">
             {cs.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            {cs.solutionSummary}
-          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-y border-slate-200 py-4">
-            {cs.metrics.map((m, idx) => (
-              <div
-                key={m.label}
-                className={
-                  idx === 0
-                    ? 'pb-3 sm:pb-0 sm:pr-4'
-                    : idx === 1
-                    ? 'py-3 sm:py-0 sm:px-4'
-                    : 'pt-3 sm:pt-0 sm:pl-4'
-                }
-              >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                  {m.label}
-                </span>
-                <strong className="text-xs sm:text-sm font-display font-extrabold text-slate-950 mt-0.5 block">
-                  {m.value}
-                </strong>
-              </div>
-            ))}
+          {/* Segmented Tab Switcher */}
+          <div
+            role="tablist"
+            aria-label="Case study view"
+            className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200/80"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'overview'}
+              onClick={() => setTab('overview')}
+              className={`px-4 py-1.5 rounded-full text-xs font-display font-bold cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
+                tab === 'overview'
+                  ? 'bg-white text-slate-950 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Overview
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'deliverables'}
+              onClick={() => setTab('deliverables')}
+              className={`px-4 py-1.5 rounded-full text-xs font-display font-bold cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
+                tab === 'deliverables'
+                  ? 'bg-white text-slate-950 shadow-2xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Deliverables ({cs.deliverables.length})
+            </button>
           </div>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
-            {cs.deliverables.map((item) => (
-              <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 font-medium">
-                <CheckCircle2
-                  className={`w-4 h-4 shrink-0 mt-0.5 ${
-                    isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
-                  }`}
-                  aria-hidden="true"
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          {/* Fixed-Height Swappable Content Box (0px Shift) */}
+          <div className="min-h-[168px] flex flex-col justify-center">
+            {tab === 'overview' ? (
+              <div key="overview" className="swap-fade space-y-5">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {cs.shortSummary}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-y border-slate-200 py-4">
+                  {cs.metrics.map((m, idx) => (
+                    <div
+                      key={m.label}
+                      className={
+                        idx === 0
+                          ? 'pb-3 sm:pb-0 sm:pr-4'
+                          : idx === 1
+                          ? 'py-3 sm:py-0 sm:px-4'
+                          : 'pt-3 sm:pt-0 sm:pl-4'
+                      }
+                    >
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                        {m.label}
+                      </span>
+                      <strong className="text-xs sm:text-sm font-display font-extrabold text-slate-950 mt-0.5 block">
+                        {m.value}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div key="deliverables" className="swap-fade space-y-4">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {cs.solutionSummary}
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 pt-1">
+                  {cs.deliverables.map((item) => (
+                    <li
+                      key={item.title}
+                      className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 font-semibold"
+                    >
+                      <CheckCircle2
+                        className={`w-4 h-4 shrink-0 ${
+                          isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{item.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
             href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
             className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14] hover:bg-[#e16922] text-white font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922]"
@@ -126,6 +177,7 @@ function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
 }
 
 function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
+  const [tab, setTab] = useState<'overview' | 'deliverables'>('overview');
   const isOrange = cs.accent === '#e16922';
 
   return (
@@ -148,7 +200,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
         </span>
       </Link>
 
-      {/* Middle 5 Cols: Narrative & Deliverables */}
+      {/* Middle 5 Cols: Crisp Title + Fixed-Height In-Place Tab Swap (0px Shift) */}
       <div className="lg:col-span-5 space-y-3.5">
         <span
           className={`text-xs font-display font-extrabold uppercase tracking-wider block ${
@@ -165,20 +217,65 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
             {cs.title}
           </Link>
         </h3>
-        <p className="text-sm text-slate-600 leading-relaxed">{cs.objective}</p>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 pt-1">
-          {cs.deliverables.slice(0, 4).map((item) => (
-            <li key={item} className="flex items-start gap-2 text-xs text-slate-700 font-medium">
-              <CheckCircle2
-                className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                  isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
-                }`}
-                aria-hidden="true"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+
+        <div
+          role="tablist"
+          aria-label={`${cs.title} details`}
+          className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200/80"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'overview'}
+            onClick={() => setTab('overview')}
+            className={`px-3.5 py-1 rounded-full text-xs font-display font-bold cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
+              tab === 'overview'
+                ? 'bg-white text-slate-950 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Summary
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'deliverables'}
+            onClick={() => setTab('deliverables')}
+            className={`px-3.5 py-1 rounded-full text-xs font-display font-bold cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
+              tab === 'deliverables'
+                ? 'bg-white text-slate-950 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Deliverables ({cs.deliverables.length})
+          </button>
+        </div>
+
+        {/* Fixed-Height Content Box (0px Shift) */}
+        <div className="min-h-[76px] flex flex-col justify-center">
+          {tab === 'overview' ? (
+            <p key="summary" className="swap-fade text-sm text-slate-600 leading-relaxed">
+              {cs.shortSummary}
+            </p>
+          ) : (
+            <ul key="deliverables" className="swap-fade grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2">
+              {cs.deliverables.map((item) => (
+                <li
+                  key={item.title}
+                  className="flex items-center gap-2 text-xs text-slate-700 font-semibold"
+                >
+                  <CheckCircle2
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span>{item.title}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
       {/* Right 3 Cols: Metrics Ledger + Direct Actions */}
@@ -230,7 +327,11 @@ export default function DigitalCaseStudiesGrid() {
     <section className="py-16 sm:py-22 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
       {/* Interactive Specialty Filter Rail */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter case studies by practice">
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="tablist"
+          aria-label="Filter case studies by practice"
+        >
           {FILTER_OPTIONS.map((opt) => {
             const active = filter === opt.id;
             return (
@@ -258,7 +359,7 @@ export default function DigitalCaseStudiesGrid() {
       </div>
 
       {/* Editorial Showcase: Featured Spotlight + Clean Hairline Rows */}
-      <div key={filter} className="studio-panel-swap space-y-12">
+      <div key={filter} className="swap-fade space-y-12">
         {leadCase && <FeaturedSpotlight cs={leadCase} />}
 
         {restCases.length > 0 && (

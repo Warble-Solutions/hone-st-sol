@@ -191,7 +191,7 @@ export default function BusinessConsultingPage() {
                   Informal Habits
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-[11px] text-slate-300 font-medium">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-300 font-medium">
                 <div className="px-2.5 py-2 rounded-lg bg-white/5 border border-white/5 text-center">
                   Daily Firefighting
                 </div>
@@ -247,7 +247,7 @@ export default function BusinessConsultingPage() {
                   INR 50 Cr – 500 Cr
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2 text-[11px] text-white font-semibold">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-white font-semibold">
                 <div className="px-2.5 py-2 rounded-lg bg-slate-950/60 border border-white/10 text-center">
                   Clean Data Reviews
                 </div>
@@ -450,20 +450,44 @@ export default function BusinessConsultingPage() {
       />
 
       <section id="get-in-touch" className="py-20 bg-slate-50/70 border-t border-slate-200/80 scroll-mt-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-6">
-            <div className="space-y-2">
-              <span className="eyebrow-orange">Consulting Enquiry</span>
-              <h2 className="text-3xl font-display font-black text-slate-950">
-                Start a Consulting Conversation
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Share a bit about the industry and current growth goals, and our team will reach out directly.
-              </p>
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-sm">
+              <Image
+                src="/images/gallery/live-session-12.jpg"
+                alt="Hone ST Solutions hands-on leadership and consulting session"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white space-y-3">
+                <span className="text-xs font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+                  Start Up to Scale Up
+                </span>
+                <h3 className="text-2xl font-display font-black leading-snug">
+                  Hands-On Execution With Senior Industry Leaders
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Directly led by founders with 27+ years of corporate leadership across Nestlé India, Reliance Retail, Idea Cellular, and McCormick
+                </p>
+              </div>
             </div>
-            <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form...</div>}>
-              <ContactForm defaultSubject="Business Consulting Enquiry" />
-            </Suspense>
+
+            <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-6">
+              <div className="space-y-2">
+                <span className="eyebrow-orange">Consulting Enquiry</span>
+                <h2 className="text-3xl font-display font-black text-slate-950">
+                  Start a Consulting Conversation
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Share a bit about the industry and current growth goals, and our team will reach out directly
+                </p>
+              </div>
+              <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form...</div>}>
+                <ContactForm defaultSubject="Business Consulting Enquiry" />
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>

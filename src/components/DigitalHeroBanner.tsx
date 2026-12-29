@@ -12,8 +12,8 @@ const DIGITAL_SLIDES = [
     titlePrefix: 'AI Agents &',
     titleHighlight: 'Automation',
     subtitle: '24/7 WhatsApp enquiry replies, CRM follow-ups, and automated daily reporting',
-    image: '/images/digital-work/ai-automation-studio.jpg',
-    alt: 'AI workflow automation team in studio',
+    image: '/images/digital-work/digital-hero-automation.jpg',
+    alt: 'Modern glass corporate headquarters architecture at twilight',
     highlightColor: 'text-[#ff8c42]',
   },
   {
@@ -22,8 +22,8 @@ const DIGITAL_SLIDES = [
     titlePrefix: 'Google & AI',
     titleHighlight: 'Search Growth',
     subtitle: 'Show up on Google Search, featured answers, ChatGPT, and Gemini',
-    image: '/images/digital-work/seo-planning-table.jpg',
-    alt: 'Search visibility planning desk',
+    image: '/images/digital-work/digital-hero-skyline.jpg',
+    alt: 'Metropolitan business district skyline at blue hour',
     highlightColor: 'text-[#28c2ff]',
   },
   {
@@ -32,8 +32,8 @@ const DIGITAL_SLIDES = [
     titlePrefix: 'Web, App &',
     titleHighlight: 'Software',
     subtitle: 'Fast company websites, mobile apps, and custom portals built to last',
-    image: '/images/digital-work/web-app-office.jpg',
-    alt: 'Web and custom software engineering team',
+    image: '/images/digital-work/digital-hero-studio.jpg',
+    alt: 'Minimalist concrete and warm oak architectural studio interior',
     highlightColor: 'text-[#ff8c42]',
   },
   {
@@ -42,8 +42,8 @@ const DIGITAL_SLIDES = [
     titlePrefix: 'Interactive LMS &',
     titleHighlight: 'E-Learning',
     subtitle: 'Multilingual employee training courses with hands-on practice and completion tracking',
-    image: '/images/digital-work/lms-elearning-studio.jpg',
-    alt: 'Interactive LMS course production workstation',
+    image: '/images/digital-work/digital-hero-auditorium.jpg',
+    alt: 'Modern executive learning auditorium with acoustic oak walls',
     highlightColor: 'text-[#28c2ff]',
   },
 ] as const;
@@ -70,7 +70,7 @@ export default function DigitalHeroBanner() {
 
   return (
     <section
-      className="relative w-full bg-[#070B14] text-white overflow-hidden min-h-[70vh] sm:min-h-[78vh] max-h-[820px] flex items-center justify-center py-24 sm:py-32"
+      className="relative w-full bg-[#070B14] text-white overflow-hidden h-[84svh] sm:h-[90svh] min-h-[620px] max-h-[960px] flex items-center justify-center py-28 sm:py-36"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -89,7 +89,7 @@ export default function DigitalHeroBanner() {
               fill
               priority={idx === 0}
               sizes="100vw"
-              className="object-cover object-center brightness-[0.55]"
+              className="object-cover object-center brightness-[0.76]"
             />
           </div>
         ))}
@@ -97,26 +97,26 @@ export default function DigitalHeroBanner() {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at center, rgba(7,11,20,0.30) 0%, rgba(7,11,20,0.72) 55%, rgba(7,11,20,0.92) 100%)',
+              'radial-gradient(circle at center, rgba(7,11,20,0.22) 0%, rgba(7,11,20,0.62) 55%, rgba(7,11,20,0.88) 100%)',
           }}
         />
       </div>
 
-      {/* Centered Minimal Content */}
+      {/* Centered Minimal Content (+25% Wider Stage) */}
       <div
         key={slide.slug}
-        className="studio-panel-swap relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-5"
+        className="studio-panel-swap relative z-10 w-full max-w-5xl xl:max-w-6xl mx-auto px-6 sm:px-10 text-center space-y-6"
       >
         <p className="text-xs font-display font-extrabold uppercase tracking-[0.24em] text-[#28c2ff]">
           {slide.label}
         </p>
 
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-display font-black tracking-[-0.03em] leading-[1.04] text-white">
+        <h1 className="text-4xl sm:text-6xl lg:text-[78px] font-display font-black tracking-[-0.03em] leading-[1.03] text-white">
           {slide.titlePrefix}{' '}
           <span className={slide.highlightColor}>{slide.titleHighlight}</span>
         </h1>
 
-        <p className="text-base sm:text-xl text-slate-200 max-w-xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-xl text-slate-200 max-w-3xl mx-auto leading-relaxed">
           {slide.subtitle}
         </p>
 

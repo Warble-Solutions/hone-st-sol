@@ -69,7 +69,7 @@ export default function AboutUsPage() {
     {
       title: 'Digital Solutions',
       summary: 'AI Automation, SEO/AEO/GEO, Web & Software, and Interactive LMS Courses',
-      image: '/images/digital-work/ai-automation-studio.jpg',
+      image: '/images/digital-work/digital-hero-studio.jpg',
       href: digitalUrl,
       external: false,
     },

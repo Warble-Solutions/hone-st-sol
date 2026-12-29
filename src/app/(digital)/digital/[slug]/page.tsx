@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  AlertCircle,
 } from 'lucide-react';
 import {
   DIGITAL_SERVICES,
@@ -18,7 +17,12 @@ import {
 } from '@/data/digital-services';
 import CinematicBanner from '@/components/CinematicBanner';
 import { DigitalServiceHeroVisual } from '@/components/DigitalVisualShowcase';
-import OpenProposalButton from '@/components/OpenProposalButton';
+import {
+  ExpandableOverviewAndProblems,
+  ExpandableCapabilityCards,
+  ExpandableProcessSteps,
+  ExpandableDeliverablesCard,
+} from '@/components/DigitalServiceInteractiveSections';
 import FAQAccordion from '@/components/FAQAccordion';
 import ContactForm from '@/components/ContactForm';
 import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
@@ -65,13 +69,14 @@ export default async function DigitalServiceLandingPage({
 
   return (
     <div className="bg-white min-h-screen">
-      {/* 1. CLEAN FULL-BLEED CINEMATIC HERO BANNER */}
+      {/* 1. CLEAN DARK ARCHITECTURAL STUDIO HERO BANNER */}
       <CinematicBanner
-        image={service.studioImage}
-        imageAlt={service.title}
+        variant="studio"
+        studioTheme={service.studioTheme}
         label="Hone ST Digital Solutions"
         labelColor={service.accent === '#e16922' ? 'orange' : 'cyan'}
         titlePrefix={service.shortTitle}
+        highlightColor={service.accent === '#e16922' ? 'orange' : 'cyan'}
         subtitle={service.tagline}
         ctaType="proposal"
         ctaLabel="Get a Proposal"
@@ -79,192 +84,120 @@ export default async function DigitalServiceLandingPage({
         backLink={{ label: 'All Digital Solutions', href: getDigitalSiteUrl('/') }}
       />
 
-      {/* 2. INTERACTIVE PREVIEW + CONCISE OVERVIEW */}
+      {/* 2. INTERACTIVE PREVIEW + CRISP CLICK-TO-EXPAND OVERVIEW & PROBLEMS */}
       <section className="py-18 lg:py-24 bg-white border-b border-slate-200/80">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Concise Overview Copy + Bottlenecks */}
-            <div className="lg:col-span-5 space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-[-0.025em] leading-[1.1]">
-                {service.overviewTitle}
-              </h2>
-
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {service.overviewParagraphs[0]}
-              </p>
-
-              <div className="pt-4 border-t border-slate-200/90 space-y-3.5">
-                <h3 className="text-xs font-display font-extrabold uppercase tracking-wider text-[#0284c7]">
-                  Problems Solved
-                </h3>
-                <div className="space-y-2.5">
-                  {service.painPointsSolved.map((pain) => (
-                    <div key={pain} className="flex items-start gap-2.5">
-                      <AlertCircle className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span className="text-sm font-semibold text-slate-800 leading-snug">
-                        {pain}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Crisp Overview Copy + Click-to-Expand Problems */}
+            <div className="lg:col-span-5">
+              <ExpandableOverviewAndProblems
+                overviewTitle={service.overviewTitle}
+                overviewShort={service.overviewShort}
+                overviewParagraphs={service.overviewParagraphs}
+                painPointsSolved={service.painPointsSolved}
+                accent={service.accent}
+              />
             </div>
 
             {/* Interactive Live Product Preview */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 lg:sticky lg:top-28">
               <DigitalServiceHeroVisual slug={service.slug} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. SWISS 3x2 HAIRLINE ARCHITECTURAL CAPABILITY MATRIX */}
-      <section className="py-20 lg:py-26 bg-white border-b border-slate-200/80">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
-          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-            <div className="space-y-2.5 max-w-3xl">
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-display font-black text-slate-950 tracking-[-0.03em] leading-[1.08]">
-                What We Deliver Under {service.shortTitle}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-[62ch]">
-                Engage us for a single focused capability or combine any of the six modules below into a unified scope.
-              </p>
+      {/* 3. CLICK-TO-EXPAND 6-MODULE CAPABILITY GRID */}
+      <section className="py-20 lg:py-24 bg-slate-50/50 border-b border-slate-200/80">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+          <ExpandableCapabilityCards
+            serviceSlug={service.slug}
+            shortTitle={service.shortTitle}
+            capabilities={service.capabilities}
+          />
+
+          {/* 3-Visual Service Showcase Strip */}
+          <div className="pt-10 border-t border-slate-200/80 space-y-6">
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-xl sm:text-2xl font-display font-black text-slate-950 tracking-tight">
+                {service.shortTitle} in Action
+              </h3>
+              <span className="text-xs font-semibold text-slate-500">
+                Visual Delivery Snapshots
+              </span>
             </div>
-            <OpenProposalButton
-              serviceSlug={service.slug}
-              label={`Customize ${service.shortTitle}`}
-              variant="dark"
-            />
-          </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-slate-200 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden shadow-xs">
-            {service.capabilities.map((cap, idx) => (
-              <div
-                key={cap.title}
-                className="bg-white p-7 sm:p-8 flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-2.5">
-                  <h3 className="text-xl font-display font-black text-slate-950 leading-snug">
-                    {cap.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{cap.summary}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {service.galleryImages.map((img) => (
+                <div
+                  key={img.src}
+                  className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200/90 bg-[#070B14] shadow-xs group"
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.label}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/85 via-[#070B14]/15 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <p className="text-xs sm:text-sm font-display font-bold text-white leading-snug">
+                      {img.label}
+                    </p>
+                  </div>
                 </div>
-
-                <ul className="space-y-2.5 pt-4 border-t border-slate-100">
-                  {cap.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-slate-700"
-                    >
-                      <CheckCircle2
-                        className="w-4 h-4 shrink-0 mt-0.5"
-                        style={{ color: idx % 2 === 0 ? '#e16922' : '#0284c7' }}
-                        aria-hidden="true"
-                      />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. CONNECTED EXECUTION TIMELINE + DELIVERABLES LEDGER */}
-      <section className="py-20 lg:py-26 bg-studio-stage text-white border-b border-white/10">
+      {/* 4. CONNECTED EXECUTION TIMELINE + CLICK-TO-EXPAND DELIVERABLES */}
+      <section className="py-20 lg:py-24 bg-studio-stage text-white border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left 7 Cols: Connected 4-Step Vertical Rail + Ideal For */}
-            <div className="lg:col-span-7 space-y-10">
-              <div className="space-y-2.5">
+            {/* Left 7 Cols: Connected 4-Step Interactive Rail + Crisp Ideal-For Tags */}
+            <div className="lg:col-span-7 space-y-8">
+              <div className="space-y-2">
                 <h2 className="text-3xl sm:text-4xl font-display font-black text-white tracking-[-0.03em]">
-                  From First Call to Production Handover
+                  From First Call to Handover
                 </h2>
-                <p className="text-sm sm:text-base text-slate-300 max-w-[58ch]">
-                  Clear milestones, live staging checks, and documented ownership at every step.
+                <p className="text-sm sm:text-base text-slate-300 max-w-[54ch]">
+                  Select any milestone to see how each phase runs
                 </p>
               </div>
 
-              <div className="relative pl-8 space-y-6">
-                <div className="absolute left-[11px] top-2 bottom-2 w-px bg-white/15" aria-hidden="true" />
-                {service.processSteps.map((st, idx) => (
-                  <div key={st.step} className="relative space-y-1.5">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[32px] top-1 w-6 h-6 rounded-full border border-white/20 bg-[#0D1424] text-[10px] font-mono font-bold flex items-center justify-center tabular-nums"
-                      style={{ color: idx % 2 === 0 ? '#ff8c42' : '#28c2ff' }}
-                    >
-                      {st.step}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-display font-black text-white">
-                      {st.title}
-                    </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed max-w-[58ch]">
-                      {st.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <ExpandableProcessSteps steps={service.processSteps} />
 
-              {/* Ideal For Inline Section */}
-              <div className="pt-8 border-t border-white/10 space-y-4">
+              {/* Crisp Ideal-For Tag Chips */}
+              <div className="pt-6 border-t border-white/10 space-y-3.5">
                 <div className="flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-wider text-[#28c2ff]">
                   <Building2 className="w-4 h-4" aria-hidden="true" />
-                  <span>Who Uses This Service Most</span>
+                  <span>Built For</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {service.idealFor.map((profile) => (
-                    <div
+                    <span
                       key={profile}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-slate-200"
+                      className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs sm:text-sm font-semibold text-slate-100"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
                       <span>{profile}</span>
-                    </div>
+                    </span>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Right 5 Cols: Crisp White Deliverables Ledger */}
-            <div className="lg:col-span-5 rounded-3xl bg-white text-slate-950 p-8 sm:p-10 shadow-2xl space-y-6">
-              <div className="space-y-1.5 pb-4 border-b border-slate-100">
-                <h3 className="text-2xl sm:text-3xl font-display font-black text-slate-950">
-                  Deliverables Checklist
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500">
-                  Everything included when a project ships
-                </p>
-              </div>
-
-              <ul className="space-y-3.5">
-                {service.deliverables.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-sm sm:text-[15px] font-medium text-slate-800"
-                  >
-                    <CheckCircle2
-                      className="w-5 h-5 shrink-0 mt-0.5"
-                      style={{ color: service.accent }}
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-2 space-y-3">
-                <OpenProposalButton
-                  serviceSlug={service.slug}
-                  label={`Request ${service.shortTitle} Proposal`}
-                  variant="orange"
-                  fullWidth
-                />
-                <p className="text-center text-xs text-slate-500">
-                  Response within 1 business day from our Ahmedabad engineering team
-                </p>
-              </div>
+            {/* Right 5 Cols: Crisp Click-to-Expand Deliverables Card */}
+            <div className="lg:col-span-5">
+              <ExpandableDeliverablesCard
+                deliverables={service.deliverables}
+                accent={service.accent}
+                serviceSlug={service.slug}
+                shortTitle={service.shortTitle}
+              />
             </div>
           </div>
         </div>
@@ -293,7 +226,7 @@ export default async function DigitalServiceLandingPage({
                 {relatedCase.title}
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[60ch]">
-                {relatedCase.solutionSummary}
+                {relatedCase.shortSummary}
               </p>
               <div className="grid grid-cols-3 divide-x divide-white/10 pt-2 border-t border-white/10">
                 {relatedCase.metrics.map((m, idx) => (
@@ -328,25 +261,52 @@ export default async function DigitalServiceLandingPage({
         subtitle="Straightforward answers on timelines, ownership, deliverables, and ongoing support"
       />
 
-      {/* 7. DIRECT ENQUIRY + OTHER 3 DIGITAL SPECIALTIES */}
+      {/* 7. DIRECT ENQUIRY (5/7 VISUAL SPLIT) + OTHER 3 DIGITAL SPECIALTIES */}
       <section id="service-enquiry" className="py-20 bg-paper-dots border-t border-slate-200/80 scroll-mt-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-6">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-display font-black text-slate-950">
-                Discuss {service.shortTitle} Scope
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Share a few lines about project goals or paste a website link, and our team will respond within one business day.
-              </p>
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full rounded-3xl overflow-hidden border border-slate-200/90 bg-[#070B14] shadow-md">
+              <Image
+                src={service.enquiryImage.src}
+                alt={service.enquiryImage.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/95 via-[#070B14]/45 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white space-y-3">
+                <span
+                  className="text-xs font-display font-extrabold uppercase tracking-wider block"
+                  style={{ color: service.accent === '#e16922' ? '#ff8c42' : '#28c2ff' }}
+                >
+                  Ahmedabad Digital Engineering Team
+                </span>
+                <h3 className="text-2xl font-display font-black leading-snug">
+                  Scoped &amp; Delivered With 100% Ownership
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Direct review by project leads within one business day, backed by clear milestones and ongoing post-launch care
+                </p>
+              </div>
             </div>
 
-            <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form…</div>}>
-              <ContactForm
-                defaultSubject={`Digital Enquiry: ${service.title}`}
-                sourceSite="digital.honestsol.com"
-              />
-            </Suspense>
+            <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200/90 p-8 sm:p-10 shadow-xs space-y-6">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-display font-black text-slate-950">
+                  Discuss {service.shortTitle} Scope
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Share a few lines about project goals or paste a website link, and our team will respond within one business day
+                </p>
+              </div>
+
+              <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form…</div>}>
+                <ContactForm
+                  defaultSubject={`Digital Enquiry: ${service.title}`}
+                  sourceSite="digital.honestsol.com"
+                />
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>

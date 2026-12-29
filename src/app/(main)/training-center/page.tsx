@@ -136,24 +136,48 @@ export default function TrainingCenterPage() {
         </div>
       </section>
 
-      {/* Contact Form for Venue Bookings */}
+      {/* Contact Form for Venue Bookings (5/7 Visual Split) */}
       <section id="book-centre" className="py-18 bg-white border-t border-slate-200/80 scroll-mt-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-slate-50 border border-slate-200/90 p-8 sm:p-10 space-y-6">
-            <div className="space-y-2">
-              <span className="eyebrow-orange">Hourly to Full-Day Rental</span>
-              <h2 className="text-3xl font-display font-black text-slate-950">
-                Contact for Training Centre Bookings
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#e16922] shrink-0" />
-                <span>{SITE_CONFIG.contact.fullAddress}</span>
-              </p>
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-sm">
+              <Image
+                src="/images/centre/centre-4.png"
+                alt="Hone ST Solutions Ahmedabad Training Centre Interior"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white space-y-3">
+                <span className="text-xs font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
+                  Hourly, Half-Day &amp; Full-Day Slots
+                </span>
+                <h3 className="text-2xl font-display font-black leading-snug">
+                  Ready-to-Run Corporate &amp; Creator Hall in Makarba
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#28c2ff] shrink-0 mt-0.5" />
+                  <span>{SITE_CONFIG.contact.fullAddress}</span>
+                </p>
+              </div>
             </div>
 
-            <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form...</div>}>
-              <ContactForm defaultSubject="Training Centre Booking" />
-            </Suspense>
+            <div className="lg:col-span-7 rounded-3xl bg-slate-50 border border-slate-200/90 p-8 sm:p-10 space-y-6">
+              <div className="space-y-2">
+                <span className="eyebrow-orange">Venue Booking</span>
+                <h2 className="text-3xl font-display font-black text-slate-950">
+                  Contact for Training Centre Bookings
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Share preferred dates, group size, and session format for quick availability confirmation
+                </p>
+              </div>
+
+              <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading form...</div>}>
+                <ContactForm defaultSubject="Training Centre Booking" />
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>

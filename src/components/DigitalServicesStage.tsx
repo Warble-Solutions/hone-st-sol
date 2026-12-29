@@ -11,7 +11,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  ChevronDown,
 } from 'lucide-react';
 import OpenProposalButton from './OpenProposalButton';
 import { useProposalModal } from './ProposalModalProvider';
@@ -42,9 +41,16 @@ function ServiceIcon({
 
 export default function DigitalServicesStage() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activeCapIdx, setActiveCapIdx] = useState(0);
   const { openProposalModal } = useProposalModal();
   const active = DIGITAL_SERVICES[activeIdx];
+  const activeCap = active.capabilities[activeCapIdx] ?? active.capabilities[0];
   const isOrange = active.accent === '#e16922';
+
+  const selectService = (idx: number) => {
+    setActiveIdx(idx);
+    setActiveCapIdx(0);
+  };
 
   return (
     <section id="services-breakdown" className="py-18 lg:py-24 bg-white scroll-mt-20">
@@ -56,20 +62,20 @@ export default function DigitalServicesStage() {
               Four Core Digital Practices
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              Select a specialty to inspect key deliverables or open its dedicated page.
+              Select a specialty or click any deliverable to preview details
             </p>
           </div>
           <OpenProposalButton label="Scope a Project" variant="dark" />
         </div>
 
-        {/* DESKTOP: 5 / 7 Editorial Split Stage */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left 5 Cols: Clean Hairline Directory */}
-          <div className="lg:col-span-5">
+        {/* DESKTOP: 5 / 7 Matched-Height Editorial Split Stage (0px Layout Shift) */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-8 xl:gap-10 items-stretch">
+          {/* Left 5 Cols: Full-Height Matched Directory Panel */}
+          <div className="lg:col-span-5 flex">
             <div
               role="tablist"
               aria-label="Core Digital Practices"
-              className="border-y border-slate-200 divide-y divide-slate-200"
+              className="w-full h-full rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(7,11,20,0.08)] flex flex-col divide-y divide-slate-200/90"
             >
               {DIGITAL_SERVICES.map((svc, idx) => {
                 const selected = idx === activeIdx;
@@ -78,7 +84,7 @@ export default function DigitalServicesStage() {
                 return (
                   <div
                     key={svc.slug}
-                    className={`transition-colors duration-150 ${
+                    className={`flex-1 flex transition-colors duration-150 ${
                       selected ? 'bg-[#f8fafc]' : 'bg-white hover:bg-slate-50/70'
                     }`}
                   >
@@ -88,11 +94,11 @@ export default function DigitalServicesStage() {
                       id={`practice-tab-${svc.slug}`}
                       aria-selected={selected}
                       aria-controls={`practice-panel-${svc.slug}`}
-                      onClick={() => setActiveIdx(idx)}
-                      className="w-full text-left px-5 py-5 flex items-center gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284c7]"
+                      onClick={() => selectService(idx)}
+                      className="w-full h-full text-left px-6 py-5 flex items-center gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284c7]"
                     >
                       <span
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                        className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                           selected
                             ? svcOrange
                               ? 'bg-[#e16922] text-white shadow-sm'
@@ -103,7 +109,7 @@ export default function DigitalServicesStage() {
                         <ServiceIcon name={svc.iconName} className="w-5 h-5" />
                       </span>
 
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex items-center justify-between gap-3">
                           <h3
                             className={`text-lg xl:text-xl font-display font-black tracking-tight leading-snug transition-colors duration-150 ${
@@ -123,52 +129,34 @@ export default function DigitalServicesStage() {
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="text-xs text-slate-500 truncate mt-0.5">
+                        <p className="text-xs sm:text-[13px] text-slate-500 leading-snug line-clamp-2">
                           {svc.tagline}
                         </p>
                       </div>
                     </button>
-
-                    <div
-                      className={`px-5 pb-4 pl-[76px] ${
-                        selected ? 'block' : 'sr-only'
-                      }`}
-                    >
-                      <Link
-                        href={getDigitalSiteUrl(`/${svc.slug}`)}
-                        className={`inline-flex items-center gap-1.5 text-xs font-display font-extrabold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded ${
-                          svcOrange
-                            ? 'text-[#e16922] hover:text-[#b85016]'
-                            : 'text-[#0284c7] hover:text-[#0369a1]'
-                        }`}
-                      >
-                        <span>Open full page</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Right 7 Cols: Single Commanding Architectural Preview Stage */}
+          {/* Right 7 Cols: Fixed-Height Architectural Preview Stage */}
           <div
-            key={active.slug}
             id={`practice-panel-${active.slug}`}
             role="tabpanel"
             aria-labelledby={`practice-tab-${active.slug}`}
-            className="lg:col-span-7 studio-panel-swap rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(7,11,20,0.14)]"
+            className="lg:col-span-7 rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-[0_24px_60px_-24px_rgba(7,11,20,0.14)]"
           >
             {/* Full-Bleed Studio Photograph */}
             <div className="relative h-[225px] xl:h-[245px] w-full bg-[#070B14] overflow-hidden">
               <Image
+                key={active.studioImage}
                 src={active.studioImage}
                 alt={active.title}
                 fill
                 sizes="58vw"
                 priority={activeIdx === 0}
-                className="object-cover"
+                className="object-cover swap-fade"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/35 to-transparent" />
 
@@ -179,22 +167,53 @@ export default function DigitalServicesStage() {
               </div>
             </div>
 
-            {/* 6 Single-Line Deliverables Matrix (Zero Wrapping) */}
-            <div className="p-6 xl:p-7">
-              <div className="grid grid-cols-2 gap-x-6 gap-y-3.5">
-                {active.capabilities.map((cap) => (
-                  <div key={cap.title} className="flex items-center gap-2.5 min-w-0">
-                    <CheckCircle2
-                      className={`w-4 h-4 shrink-0 ${
-                        isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+            {/* 6 Single-Line Selectable Deliverables + Fixed-Height Preview Strip */}
+            <div className="p-6 xl:p-7 space-y-5">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                {active.capabilities.map((cap, capIdx) => {
+                  const selected = capIdx === activeCapIdx;
+                  return (
+                    <button
+                      key={cap.title}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setActiveCapIdx(capIdx)}
+                      className={`w-full px-3 py-2 rounded-xl border text-left flex items-center gap-2.5 min-w-0 cursor-pointer transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
+                        selected
+                          ? isOrange
+                            ? 'bg-[#fef4ee] border-[#e16922]/35 text-slate-950'
+                            : 'bg-[#eefaff] border-[#0284c7]/35 text-slate-950'
+                          : 'bg-transparent border-transparent hover:bg-slate-50 text-slate-800'
                       }`}
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm font-display font-bold text-slate-900 whitespace-nowrap truncate">
-                      {cap.title}
-                    </span>
-                  </div>
-                ))}
+                    >
+                      <CheckCircle2
+                        className={`w-4 h-4 shrink-0 ${
+                          isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-display font-bold whitespace-nowrap truncate">
+                        {cap.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Fixed-Height Detail Preview Strip (Zero Vertical Shift) */}
+              <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3 h-[76px] flex flex-col justify-center overflow-hidden">
+                <div key={`${active.slug}-${activeCap.title}`} className="swap-fade space-y-0.5">
+                  <span
+                    className={`text-[11px] font-display font-extrabold uppercase tracking-wider block ${
+                      isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                    }`}
+                  >
+                    {activeCap.title}
+                  </span>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                    {activeCap.summary}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -224,103 +243,124 @@ export default function DigitalServicesStage() {
           </div>
         </div>
 
-        {/* MOBILE & TABLET (< lg): Inline Hairline Accordion */}
-        <div className="lg:hidden border-y border-slate-200 divide-y divide-slate-200">
-          {DIGITAL_SERVICES.map((svc, idx) => {
-            const expanded = idx === activeIdx;
-            const svcOrange = svc.accent === '#e16922';
-
-            return (
-              <div key={svc.slug} className="bg-white">
+        {/* MOBILE & TABLET (< lg): Zero-Shift Pill Selector + Single Preview Card */}
+        <div className="lg:hidden space-y-5">
+          <div
+            role="tablist"
+            aria-label="Core Digital Practices"
+            className="grid grid-cols-2 gap-2"
+          >
+            {DIGITAL_SERVICES.map((svc, idx) => {
+              const selected = idx === activeIdx;
+              const svcOrange = svc.accent === '#e16922';
+              return (
                 <button
+                  key={svc.slug}
                   type="button"
-                  aria-expanded={expanded}
-                  aria-controls={`mobile-practice-${svc.slug}`}
-                  onClick={() => setActiveIdx(idx)}
-                  className="w-full py-5 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284c7]"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => selectService(idx)}
+                  className={`btn-press px-3.5 py-3 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
+                    selected
+                      ? svcOrange
+                        ? 'bg-[#e16922] border-[#e16922] text-white'
+                        : 'bg-[#0284c7] border-[#0284c7] text-white'
+                      : 'bg-white border-slate-200 text-slate-800'
+                  }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
-                        expanded
-                          ? svcOrange
-                            ? 'bg-[#e16922] text-white'
-                            : 'bg-[#0284c7] text-white'
-                          : 'bg-slate-100 text-slate-500'
+                  <ServiceIcon name={svc.iconName} className="w-4 h-4 shrink-0" />
+                  <span className="text-xs font-display font-bold leading-tight">
+                    {svc.shortTitle}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-xs">
+            <div className="relative h-48 sm:h-56 w-full bg-[#070B14]">
+              <Image
+                key={active.studioImage}
+                src={active.studioImage}
+                alt={active.title}
+                fill
+                sizes="100vw"
+                className="object-cover swap-fade"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <h3 className="text-xl font-display font-black text-white leading-tight">
+                  {active.title}
+                </h3>
+              </div>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {active.capabilities.map((cap, capIdx) => {
+                  const selected = capIdx === activeCapIdx;
+                  return (
+                    <button
+                      key={cap.title}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setActiveCapIdx(capIdx)}
+                      className={`w-full px-3 py-2 rounded-lg border text-left flex items-center gap-2 text-xs font-display font-bold cursor-pointer ${
+                        selected
+                          ? isOrange
+                            ? 'bg-[#fef4ee] border-[#e16922]/35 text-slate-950'
+                            : 'bg-[#eefaff] border-[#0284c7]/35 text-slate-950'
+                          : 'bg-transparent border-transparent text-slate-800'
                       }`}
                     >
-                      <ServiceIcon name={svc.iconName} className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-display font-black text-slate-950 leading-snug">
-                        {svc.shortTitle}
-                      </h3>
-                      <p className="text-xs text-slate-500 truncate mt-0.5">
-                        {svc.tagline}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronDown
-                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      expanded ? 'rotate-180 text-slate-900' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {expanded && (
-                  <div
-                    id={`mobile-practice-${svc.slug}`}
-                    className="studio-panel-swap pb-6 space-y-5"
-                  >
-                    <div className="relative h-48 sm:h-56 w-full rounded-2xl overflow-hidden bg-[#070B14]">
-                      <Image
-                        src={svc.studioImage}
-                        alt={svc.title}
-                        fill
-                        sizes="100vw"
-                        className="object-cover"
-                      />
-                    </div>
-
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {svc.capabilities.map((cap) => (
-                        <li key={cap.title} className="flex items-center gap-2.5 text-sm text-slate-800 font-semibold">
-                          <CheckCircle2
-                            className={`w-4 h-4 shrink-0 ${
-                              svcOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <span>{cap.title}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                      <Link
-                        href={getDigitalSiteUrl(`/${svc.slug}`)}
-                        className={`btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-white font-display font-bold text-sm ${
-                          svcOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
+                      <CheckCircle2
+                        className={`w-4 h-4 shrink-0 ${
+                          isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
                         }`}
-                      >
-                        <span>Explore {svc.shortTitle}</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => openProposalModal(svc.slug)}
-                        className="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-slate-100 text-slate-900 font-display font-bold text-xs uppercase tracking-wider cursor-pointer"
-                      >
-                        <span>Request Scope</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                )}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{cap.title}</span>
+                    </button>
+                  );
+                })}
               </div>
-            );
-          })}
+
+              <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-3 min-h-[82px] flex flex-col justify-center">
+                <div key={`${active.slug}-m-${activeCap.title}`} className="swap-fade space-y-0.5">
+                  <span
+                    className={`text-[10px] font-display font-extrabold uppercase tracking-wider block ${
+                      isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                    }`}
+                  >
+                    {activeCap.title}
+                  </span>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {activeCap.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <Link
+                  href={getDigitalSiteUrl(`/${active.slug}`)}
+                  className={`btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-white font-display font-bold text-sm ${
+                    isOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
+                  }`}
+                >
+                  <span>Explore {active.shortTitle}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => openProposalModal(active.slug)}
+                  className="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-slate-100 text-slate-900 font-display font-bold text-xs uppercase tracking-wider cursor-pointer"
+                >
+                  <span>Request Scope</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -38,7 +38,7 @@ const brochures = [
     title: 'Digital Transformation Brochure',
     subtitle:
       'Capabilities overview from Hone ST Digital Solutions covering AI Agents & Automation, SEO / AEO / GEO Search Visibility, Web, App & Custom Software, and Interactive LMS & Content Digitization.',
-    coverImage: '/images/digital-work/ai-automation-studio.jpg',
+    coverImage: '/images/digital-work/digital-hero-automation.jpg',
     coverAlt: 'Hone ST Digital Transformation Brochure cover preview',
     accent: '#0284c7' as const,
     highlights: [

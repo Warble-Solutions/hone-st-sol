@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
@@ -35,8 +36,7 @@ export default function DigitalContactPage() {
   return (
     <div className="bg-white min-h-screen">
       <CinematicBanner
-        image="/images/digital-work/web-app-office.jpg"
-        imageAlt="Hone ST Digital Solutions team in Ahmedabad"
+        variant="studio"
         label="Contact Digital Team"
         labelColor="cyan"
         titlePrefix="Start a"
@@ -117,6 +117,26 @@ export default function DigitalContactPage() {
                     {SITE_CONFIG.contact.addressLine2}
                   </p>
                 </div>
+              </div>
+            </div>
+
+            {/* Studio Delivery Snapshot */}
+            <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-[#070B14] shadow-xs">
+              <Image
+                src="/images/digital-work/digital-hero-studio.jpg"
+                alt="Hone ST Digital Solutions engineering studio interior"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/85 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+                  Ahmedabad Engineering Studio
+                </span>
+                <p className="text-sm font-display font-bold mt-0.5">
+                  AI Automation, Search Visibility, Software &amp; LMS
+                </p>
               </div>
             </div>
 

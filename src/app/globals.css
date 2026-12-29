@@ -43,6 +43,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   font-family: var(--font-sans);
   background-color: var(--bg-page);
   color: var(--slate-900);
@@ -287,7 +288,52 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .studio-panel-swap {
-  animation: studioReveal 220ms var(--ease-out) both;
+  animation: studioReveal 200ms var(--ease-out) both;
+}
+
+/* Zero-Shift Compositor-Only Crossfade for Fixed-Height Detail Panels */
+.swap-fade {
+  animation: studioFade 180ms var(--ease-out) both;
+}
+
+/* Smooth Progressive-Disclosure Expand Panel (Emil Motion Tokens) */
+.expand-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 200ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    visibility 0s linear 200ms;
+}
+
+.expand-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 220ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.expand-panel > div {
+  overflow: hidden;
+}
+
+.expand-card {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .expand-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 26px -18px rgba(15, 23, 42, 0.14);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -296,6 +342,10 @@ h1, h2, h3, h4, h5, h6 {
     animation-name: studioFade;
     animation-duration: 180ms;
     animation-delay: 0ms;
+  }
+  .expand-panel,
+  .expand-panel[data-open="true"] {
+    transition: opacity 140ms ease, visibility 0s linear 0s;
   }
   .btn-press:active {
     transform: none;

@@ -154,63 +154,70 @@ export default function DigitalNavbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Overlay Drawer (Out of Document Flow -> 0px Layout Shift) */}
       {isOpen && (
-        <div className="lg:hidden border-t border-slate-100 bg-white px-5 pb-6 pt-4 space-y-2 max-h-[80vh] overflow-y-auto">
-          <Link href={getDigitalSiteUrl('/')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
-            Home
-          </Link>
-
-          <div className="space-y-1">
-            <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
-              Digital Services
-            </p>
-            {DIGITAL_SERVICES.map((svc) => (
-              <Link
-                key={svc.slug}
-                href={getDigitalSiteUrl(`/${svc.slug}`)}
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                {svc.shortTitle}
-              </Link>
-            ))}
-          </div>
-
-          <Link href={getDigitalSiteUrl('/case-studies')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
-            Case Studies
-          </Link>
-
-          <a
-            href={getMainSiteUrl('/brochure')}
+        <>
+          <div
+            className="lg:hidden fixed inset-0 top-20 sm:top-22 bg-slate-950/25 backdrop-blur-[1px] z-40"
+            aria-hidden="true"
             onClick={() => setIsOpen(false)}
-            className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            Brochures
-          </a>
+          />
+          <div className="lg:hidden absolute inset-x-0 top-full z-50 border-t border-slate-100 bg-white shadow-2xl px-5 pb-6 pt-4 space-y-2 max-h-[80svh] overflow-y-auto overscroll-contain">
+            <Link href={getDigitalSiteUrl('/')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
+              Home
+            </Link>
 
-          <a
-            href={mainUrl}
-            className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-[#e16922] bg-[#fef4ee] border border-[#e16922]/30"
-          >
-            <span>Visit Hone ST Main Site</span>
-            <ArrowUpLeft className="w-4 h-4" />
-          </a>
+            <div className="space-y-1">
+              <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
+                Digital Services
+              </p>
+              {DIGITAL_SERVICES.map((svc) => (
+                <Link
+                  key={svc.slug}
+                  href={getDigitalSiteUrl(`/${svc.slug}`)}
+                  onClick={() => setIsOpen(false)}
+                  className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  {svc.shortTitle}
+                </Link>
+              ))}
+            </div>
 
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                openProposalModal();
-              }}
-              className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-[#e16922] rounded-full cursor-pointer"
+            <Link href={getDigitalSiteUrl('/case-studies')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
+              Case Studies
+            </Link>
+
+            <a
+              href={getMainSiteUrl('/brochure')}
+              onClick={() => setIsOpen(false)}
+              className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >
-              <span>Get a Proposal</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              Brochures
+            </a>
+
+            <a
+              href={mainUrl}
+              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-[#e16922] bg-[#fef4ee] border border-[#e16922]/30"
+            >
+              <span>Visit Hone ST Main Site</span>
+              <ArrowUpLeft className="w-4 h-4" />
+            </a>
+
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  openProposalModal();
+                }}
+                className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-[#e16922] rounded-full cursor-pointer"
+              >
+                <span>Get a Proposal</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

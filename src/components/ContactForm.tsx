@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { Send, CheckCircle2, Loader2, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
 
@@ -12,24 +11,25 @@ export default function ContactForm({
   defaultSubject?: string;
   sourceSite?: string;
 }) {
-  const searchParams = useSearchParams();
-  const programParam = searchParams.get('program') || defaultSubject;
-
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [organization, setOrganization] = useState('');
-  const [subject, setSubject] = useState(programParam);
+  const [subject, setSubject] = useState(defaultSubject);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const programParam = params.get('program');
     if (programParam) {
       setSubject(programParam);
+    } else if (defaultSubject) {
+      setSubject(defaultSubject);
     }
-  }, [programParam]);
+  }, [defaultSubject]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

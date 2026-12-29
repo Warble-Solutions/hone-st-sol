@@ -1,5 +1,11 @@
+export interface DigitalExpandablePoint {
+  title: string;
+  detail: string;
+}
+
 export interface DigitalServiceCapability {
   title: string;
+  hook: string;
   summary: string;
   points: string[];
 }
@@ -13,9 +19,13 @@ export interface DigitalServiceItem {
   heroHeadline: string;
   heroSummary: string;
   studioImage: string;
+  studioTheme: 'automation' | 'search' | 'engineering' | 'learning';
+  galleryImages: { src: string; label: string }[];
+  enquiryImage: { src: string; alt: string };
   overviewTitle: string;
+  overviewShort: string;
   overviewParagraphs: string[];
-  painPointsSolved: string[];
+  painPointsSolved: DigitalExpandablePoint[];
   capabilities: DigitalServiceCapability[];
   idealFor: string[];
   platformsAndFormats: string[];
@@ -24,7 +34,7 @@ export interface DigitalServiceItem {
   keywords: string[];
   accent: '#e16922' | '#0284c7';
   iconName: 'bot' | 'search' | 'globe' | 'layers';
-  deliverables: string[];
+  deliverables: DigitalExpandablePoint[];
   processSteps: { step: string; title: string; detail: string }[];
   outcomes: { metric: string; label: string }[];
   faqs: { q: string; a: string }[];
@@ -40,22 +50,47 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     tagline: '24/7 Enquiry Replies, WhatsApp Follow-Ups & Daily Ops Automation',
     heroHeadline: 'Practical AI Agents & Automation Built Around Real Business Workflows',
     heroSummary:
-      'Growing teams often lose hours every week to slow lead follow-ups, after-hours WhatsApp enquiries, repetitive data entry, and searching through company folders. Hone ST Digital Solutions builds dependable AI assistants and automated workflows connected to existing business tools, with clear approval rules and smooth human handoff.',
-    studioImage: '/images/digital-work/ai-automation-studio.jpg',
-    overviewTitle: 'Cut Repetitive Manual Work Without Losing Human Control',
+      'Dependable AI assistants and automated workflows connected to existing business tools, with clear approval rules and smooth human handoff.',
+    studioImage: '/images/digital-work/digital-hero-automation.jpg',
+    studioTheme: 'automation',
+    galleryImages: [
+      { src: '/images/digital-work/digital-craft-strategy.jpg', label: 'Workflow Mapping & Process Discovery' },
+      { src: '/images/digital-work/svc-ai-architecture.jpg', label: 'Always-On Enterprise Infrastructure' },
+      { src: '/images/digital-work/svc-ai-desk.jpg', label: 'Approval Rules & Human Handoff' },
+    ],
+    enquiryImage: {
+      src: '/images/centre/centre-4.png',
+      alt: 'Hone ST Solutions Ahmedabad consulting and operations space',
+    },
+    overviewTitle: 'Cut Manual Work Without Losing Control',
+    overviewShort:
+      'Targeted AI assistants and workflows connected to existing WhatsApp, email, and CRM tools with clean human handoff.',
     overviewParagraphs: [
-      'Automation only pays for itself when it removes a real daily bottleneck. Instead of flashy demos that break in real use, every engagement starts by mapping how enquiries, orders, documents, and internal approvals currently move through an organization.',
+      'Automation only pays for itself when it removes a real daily bottleneck. Every engagement starts by mapping how enquiries, orders, documents, and internal approvals currently move through an organization.',
       'From there, our team sets up targeted AI assistants and automated workflows that answer routine customer questions using approved company information, keep sales trackers updated, and deliver clean daily reports. Whenever a customer needs a real person, the conversation hands off cleanly with full context.',
     ],
     painPointsSolved: [
-      'Slow replies to website and WhatsApp enquiries outside office hours',
-      'Sales and ops staff copying the same customer details across sheets, email, and CRM',
-      'Teams wasting time searching through price lists, PDFs, and SOP manuals',
-      'Manual daily or weekly reporting that delays management visibility',
+      {
+        title: 'Missed After-Hours Enquiries',
+        detail: 'Slow replies to website and WhatsApp enquiries outside office hours',
+      },
+      {
+        title: 'Manual CRM Copy-Pasting',
+        detail: 'Sales and ops staff copying the same customer details across sheets, email, and CRM',
+      },
+      {
+        title: 'Slow Internal File Search',
+        detail: 'Teams wasting time searching through price lists, PDFs, and SOP manuals',
+      },
+      {
+        title: 'Delayed Daily Reporting',
+        detail: 'Manual daily or weekly reporting that delays management visibility',
+      },
     ],
     capabilities: [
       {
         title: '24/7 AI Lead Assistants',
+        hook: 'Instant WhatsApp & web enquiry replies',
         summary: 'Smart assistants on websites and WhatsApp that answer routine buyer questions, collect requirements, and book calls automatically',
         points: [
           'Answers strictly from approved product catalogs, pricing rules, and FAQs',
@@ -64,6 +99,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'WhatsApp & CRM Automation',
+        hook: 'Zero manual copy-paste across tools',
         summary: 'Connect enquiry forms, WhatsApp Business, email inboxes, spreadsheets, and sales trackers so every lead moves forward automatically',
         points: [
           'Zero manual copy-pasting between lead sources and the sales pipeline',
@@ -72,6 +108,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Private Company Knowledge AI',
+        hook: 'Instant answers from internal SOPs',
         summary: 'Instant internal search assistants built over company SOPs, product manuals, policies, and past proposals',
         points: [
           'Answers based strictly on verified company files with clear page references',
@@ -80,6 +117,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Automated Invoice & MIS Reports',
+        hook: 'Scheduled summaries from messy PDFs',
         summary: 'Automatically read key details from invoices, enquiry forms, or PDFs and prepare clean daily or weekly summaries for leadership',
         points: [
           'Turns messy PDFs, forms, and emails into clean, ready-to-use records',
@@ -88,6 +126,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Client Onboarding Triggers',
+        hook: 'Automatic welcome flows & checklists',
         summary: 'Automate welcome messages, document collection checklists, booking confirmations, and project status updates',
         points: [
           'Consistent, polite customer onboarding across every new order or client',
@@ -96,6 +135,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Safety Rules & Ongoing Care',
+        hook: 'Approval gates & accuracy monitoring',
         summary: 'Thorough real-world testing, approval checkpoints, and ongoing care so automations stay accurate as operations expand',
         points: [
           'Clear fallback rules and human approval steps for sensitive decisions',
@@ -104,10 +144,10 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
     ],
     idealFor: [
-      'SMEs & Growing Enterprises Handling High Enquiry Volumes',
-      'Sales, Support & Operations Teams Burdened by Repetitive Tasks',
-      'Consulting, Training & Service Companies Automating Onboarding',
-      'Industrial & B2B Teams Managing Large Technical Document Libraries',
+      'High-Enquiry SMEs',
+      'Sales & Ops Teams',
+      'Service & Consulting Firms',
+      'Industrial & B2B Teams',
     ],
     platformsAndFormats: [
       '24/7 Instant Enquiry Replies',
@@ -130,12 +170,30 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     accent: '#e16922',
     iconName: 'bot',
     deliverables: [
-      'Practical workflow review identifying manual bottlenecks and fastest time-saving wins',
-      'Clear privacy rules, approved answer boundaries, and human escalation paths',
-      'Custom AI assistant or automated workflow connected to existing business tools',
-      'End-to-end testing on real customer questions and edge cases before go-live',
-      'Team walkthrough, plain-English user guide, and full admin control',
-      'Ongoing monitoring, accuracy tuning, and dependable support after launch',
+      {
+        title: 'Workflow Bottleneck Review',
+        detail: 'Practical workflow review identifying manual bottlenecks and fastest time-saving wins',
+      },
+      {
+        title: 'Privacy & Handoff Guardrails',
+        detail: 'Clear privacy rules, approved answer boundaries, and human escalation paths',
+      },
+      {
+        title: 'Connected AI & Ops Build',
+        detail: 'Custom AI assistant or automated workflow connected to existing business tools',
+      },
+      {
+        title: 'Real-Scenario QA Testing',
+        detail: 'End-to-end testing on real customer questions and edge cases before go-live',
+      },
+      {
+        title: 'Team Handover & Admin Control',
+        detail: 'Team walkthrough, plain-English user guide, and full admin control',
+      },
+      {
+        title: 'Post-Launch Accuracy Care',
+        detail: 'Ongoing monitoring, accuracy tuning, and dependable support after launch',
+      },
     ],
     processSteps: [
       {
@@ -192,22 +250,47 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     tagline: 'Rank on Google Search, Featured Answers & AI Assistants',
     heroHeadline: 'Show Up Where Buyers Search Today: Google, Direct Answers & AI Tools',
     heroSummary:
-      'Buyers no longer stop at traditional blue links on Google. Decision-makers read Google answer summaries, scan top direct answers, and ask ChatGPT, Perplexity, and Gemini who to shortlist. Hone ST Digital Solutions structures websites and service pages so businesses rank higher on Google (SEO), win direct answers (AEO), and get recommended inside AI assistants (GEO).',
-    studioImage: '/images/digital-work/seo-planning-table.jpg',
-    overviewTitle: 'Built to Win Buyers Across Google Search and Modern AI Assistants Together',
+      'Structure websites and service pages so businesses rank higher on Google (SEO), win direct answers (AEO), and get recommended inside AI assistants (GEO).',
+    studioImage: '/images/digital-work/digital-hero-skyline.jpg',
+    studioTheme: 'search',
+    galleryImages: [
+      { src: '/images/digital-work/svc-seo-library.jpg', label: 'Structured Authority & Content Craft' },
+      { src: '/images/digital-work/svc-seo-corridor.jpg', label: 'Regional & National Commercial Reach' },
+      { src: '/images/digital-work/svc-seo-roadmap.jpg', label: 'Buyer Intent & AI Discovery Roadmaps' },
+    ],
+    enquiryImage: {
+      src: '/images/curated/finance-review.jpg',
+      alt: 'Search visibility and performance review team in studio',
+    },
+    overviewTitle: 'Win Google Search & AI Recommendations',
+    overviewShort:
+      'One structured search system covering Google page-one rankings, featured direct answers, and ChatGPT or Gemini citations.',
     overviewParagraphs: [
       'Older search checklists focused on stuffing keywords into generic pages. Today, both Google and AI search tools reward fast, well-organized websites that state clearly what a company does, whom it serves, and why buyers can trust it.',
       'Our team combines solid Google Search optimization (SEO) with Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) so brands appear accurately whether prospects search on Google, check Maps, or ask an AI assistant for trusted vendors.',
     ],
     painPointsSolved: [
-      'Important service pages missing from page one of Google for commercial buyer searches',
-      'Competitors getting recommended in Google AI summaries, ChatGPT, and Perplexity instead',
-      'Slow mobile pages or broken site structure quietly holding back inbound enquiries',
-      'Monthly reports packed with confusing jargon instead of clear rankings and real leads',
+      {
+        title: 'Missing Page-1 Rankings',
+        detail: 'Important service pages missing from page one of Google for commercial buyer searches',
+      },
+      {
+        title: 'Invisible in AI Answers',
+        detail: 'Competitors getting recommended in Google AI summaries, ChatGPT, and Perplexity instead',
+      },
+      {
+        title: 'Slow Mobile Pages',
+        detail: 'Slow mobile pages or broken site structure quietly holding back inbound enquiries',
+      },
+      {
+        title: 'Jargon-Heavy Reports',
+        detail: 'Monthly reports packed with confusing jargon instead of clear rankings and real leads',
+      },
     ],
     capabilities: [
       {
         title: 'Google Search SEO Foundations',
+        hook: 'Clean speed, mobile & indexing health',
         summary: 'Fix hidden speed, mobile, and indexing issues so Google clearly understands and ranks every important service page',
         points: [
           'Faster mobile loading and clean navigation across all commercial pages',
@@ -216,6 +299,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Featured Direct Answers (AEO)',
+        hook: 'Win Google answer boxes & voice search',
         summary: 'Structure clear service explanations and buyer FAQs so Google featured answer boxes and voice searches show the brand answer first',
         points: [
           'Concise question-and-answer sections written around real buyer enquiries',
@@ -224,6 +308,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'ChatGPT & AI Citations (GEO)',
+        hook: 'Get shortlisted by modern AI tools',
         summary: 'Strengthen brand clarity, verifiable facts, and proof points so ChatGPT, Perplexity, and Gemini recommend the company accurately',
         points: [
           'Clear descriptions of services, industries served, locations, and real results',
@@ -232,6 +317,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'High-Intent Service Pages',
+        hook: 'Dedicated pages per commercial offer',
         summary: 'Build focused landing pages tailored to the exact products, regions, and problems ideal customers search for',
         points: [
           'Separate, clear pages for each core offer instead of one vague overview',
@@ -240,6 +326,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Local Maps & Google Profile',
+        hook: 'Stronger regional & city discovery',
         summary: 'Strengthen regional discovery for companies serving Ahmedabad, Gujarat, pan-India industrial corridors, or international buyers',
         points: [
           'Google Business Profile categories, service listings, and review strategy',
@@ -248,6 +335,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Monthly Lead & Rank Reports',
+        hook: 'Plain-English tracking tied to leads',
         summary: 'Straightforward monthly check-ins showing search visibility, keyword progress, AI recommendation checks, and real inbound enquiries',
         points: [
           'Clear tracking of website enquiries and calls coming from organic search',
@@ -256,10 +344,10 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
     ],
     idealFor: [
-      'B2B, Manufacturing, Solar & Engineering Companies Seeking Inbound Enquiries',
-      'Consulting, Training & Service Brands Competing in Google & AI Search',
-      'Growing Businesses Wanting Steady Organic Leads Beyond Paid Ads',
-      'Companies Launching a New Website That Needs Strong Search Visibility From Day One',
+      'B2B, Solar & Engineering Firms',
+      'Consulting & Service Brands',
+      'Organic Lead Growth Teams',
+      'New Website Launches',
     ],
     platformsAndFormats: [
       'Google Search Visibility',
@@ -282,12 +370,30 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     accent: '#0284c7',
     iconName: 'search',
     deliverables: [
-      'Complete website visibility review covering Google rankings, speed, and AI readiness',
-      'Buyer search and question plan mapped directly to core commercial services',
-      'Clean behind-the-scenes search markup across key website pages',
-      'Upgraded service pages, FAQs, and clear answer blocks written for real buyers',
-      'Enquiry and call tracking setup to measure real leads coming from search',
-      'Plain-English monthly progress reports tracking rankings, AI mentions, and leads',
+      {
+        title: 'Google & AI Visibility Audit',
+        detail: 'Complete website visibility review covering Google rankings, speed, and AI readiness',
+      },
+      {
+        title: 'Commercial Search & FAQ Plan',
+        detail: 'Buyer search and question plan mapped directly to core commercial services',
+      },
+      {
+        title: 'Structured Search Markup',
+        detail: 'Clean behind-the-scenes search markup across key website pages',
+      },
+      {
+        title: 'Upgraded Buyer Service Pages',
+        detail: 'Upgraded service pages, FAQs, and clear answer blocks written for real buyers',
+      },
+      {
+        title: 'Call & Enquiry Tracking',
+        detail: 'Enquiry and call tracking setup to measure real leads coming from search',
+      },
+      {
+        title: 'Plain-English Monthly Reports',
+        detail: 'Plain-English monthly progress reports tracking rankings, AI mentions, and leads',
+      },
     ],
     processSteps: [
       {
@@ -344,22 +450,47 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     tagline: 'Fast Websites, Mobile Apps & Custom Business Software',
     heroHeadline: 'Websites, Mobile Apps & Custom Software Built to Run Growing Businesses',
     heroSummary:
-      'From sharp company websites that bring serious enquiries to customer-friendly mobile apps and custom internal software that replace messy spreadsheets, Hone ST Digital Solutions designs, builds, and supports reliable platforms from start to finish. Clean screens, smooth mobile speed, and accountable post-launch care.',
-    studioImage: '/images/digital-work/web-app-office.jpg',
-    overviewTitle: 'Dependable Platforms Built Around How Customers Buy & How Teams Work',
+      'Company websites, customer-friendly mobile apps, and custom internal software built with clean screens, fast mobile speed, and accountable AMC support.',
+    studioImage: '/images/digital-work/digital-hero-studio.jpg',
+    studioTheme: 'engineering',
+    galleryImages: [
+      { src: '/images/digital-work/svc-web-architecture.jpg', label: 'Clean Architecture Built to Scale' },
+      { src: '/images/digital-work/svc-web-craft.jpg', label: 'Precision Craft & Design Systems' },
+      { src: '/images/curated/business-strategy.jpg', label: 'Direct Ahmedabad Product Delivery' },
+    ],
+    enquiryImage: {
+      src: '/images/centre/centre-7.png',
+      alt: 'Hone ST project scoping and client workshop session',
+    },
+    overviewTitle: 'Fast Platforms Built Around Real Ops',
+    overviewShort:
+      'Practical corporate websites, mobile apps, and custom internal portals backed by full ownership and reliable AMC care.',
     overviewParagraphs: [
       'A slow, dated website quietly costs enquiries, and clunky internal tools slow entire departments down. Our team builds practical websites, mobile apps, and custom business portals tailored to how organizations actually operate every day.',
       'Accountability continues after launch as well. Our Annual Maintenance and Support (AMC) team handles updates, security checks, backups, and new feature additions whenever operations expand.',
     ],
     painPointsSolved: [
-      'Dated or slow websites that look cramped on mobile phones and lose buyer trust',
-      'Off-the-shelf software that does not match real operational workflows',
-      'Disconnected spreadsheets, booking requests, and approval emails causing mistakes',
-      'Vendors who disappear after handover whenever fixes or new pages are needed',
+      {
+        title: 'Slow, Outdated Websites',
+        detail: 'Dated or slow websites that look cramped on mobile phones and lose buyer trust',
+      },
+      {
+        title: 'Rigid Off-the-Shelf Tools',
+        detail: 'Off-the-shelf software that does not match real operational workflows',
+      },
+      {
+        title: 'Scattered Sheets & Emails',
+        detail: 'Disconnected spreadsheets, booking requests, and approval emails causing mistakes',
+      },
+      {
+        title: 'Missing Post-Launch Support',
+        detail: 'Vendors who disappear after handover whenever fixes or new pages are needed',
+      },
     ],
     capabilities: [
       {
         title: 'Fast Corporate Websites',
+        hook: 'Mobile-first sites built for enquiries',
         summary: 'Fast, clear websites designed to build immediate buyer confidence and turn visitors into genuine business enquiries',
         points: [
           'Smooth mobile-first experience built for quick loading and strong search visibility',
@@ -368,6 +499,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Custom Operations Dashboards',
+        hook: 'Tailored order, booking & client portals',
         summary: 'Tailored browser-based software for order tracking, client portals, bookings, approvals, and management reporting',
         points: [
           'Clean staff logins, role permissions, and organized business records',
@@ -376,6 +508,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Android & iOS Mobile Apps',
+        hook: 'Clean apps for customers & field teams',
         summary: 'Practical mobile apps built for customers, dealers, field staff, or learners',
         points: [
           'Simple, responsive screens tested on real Android and iOS phones',
@@ -384,6 +517,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Payment & CRM Integrations',
+        hook: 'Automatic sync across business tools',
         summary: 'Connect websites or custom software smoothly with payment gateways, CRMs, accounting tools, email, and WhatsApp',
         points: [
           'Reliable automatic data sync so enquiries and orders never fall through the cracks',
@@ -392,6 +526,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Legacy Website Modernization',
+        hook: 'Refresh older sites without losing SEO',
         summary: 'Modernize older websites or aging internal software cleanly without losing search rankings or past business records',
         points: [
           'Safe data transfer and clean link forwarding so existing Google traffic stays protected',
@@ -400,6 +535,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Annual Maintenance (AMC)',
+        hook: 'Scheduled backups, security & updates',
         summary: 'Predictable post-launch care covering uptime monitoring, regular backups, security updates, and incremental improvements',
         points: [
           'Scheduled backups, security checks, and timely software updates',
@@ -408,10 +544,10 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
     ],
     idealFor: [
-      'Manufacturing, Renewable Energy & B2B Engineering Companies',
-      'Startups & SMEs Launching a Customer Portal, App, or Online Platform',
-      'Growing Businesses Replacing Manual Spreadsheets With Custom Software',
-      'Organizations Refreshing an Outdated Website With Reliable Ongoing Support',
+      'Manufacturing & Solar B2B',
+      'Startups & Customer Portals',
+      'Spreadsheet-Heavy Ops Teams',
+      'Website Modernization Projects',
     ],
     platformsAndFormats: [
       'Fast, Conversion-Ready Websites',
@@ -434,12 +570,30 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     accent: '#e16922',
     iconName: 'globe',
     deliverables: [
-      'Clear project scope, page plan, and clickable screen previews before build starts',
-      'Clean design tested across desktop, tablet, and mobile phones',
-      'Fast, dependable website, mobile app, or custom business software build',
-      'Payment, booking, email, or CRM connections tested end to end',
-      'Launch on the client domain and hosting account with 100% ownership',
-      'Post-launch warranty and optional Annual Maintenance Contract (AMC)',
+      {
+        title: 'Clickable Scope & Previews',
+        detail: 'Clear project scope, page plan, and clickable screen previews before build starts',
+      },
+      {
+        title: 'Desktop & Mobile UI QA',
+        detail: 'Clean design tested across desktop, tablet, and mobile phones',
+      },
+      {
+        title: 'Production Platform Build',
+        detail: 'Fast, dependable website, mobile app, or custom business software build',
+      },
+      {
+        title: 'Payment & CRM Connections',
+        detail: 'Payment, booking, email, or CRM connections tested end to end',
+      },
+      {
+        title: '100% Client Account Launch',
+        detail: 'Launch on the client domain and hosting account with 100% ownership',
+      },
+      {
+        title: 'Warranty & Optional AMC',
+        detail: 'Post-launch warranty and optional Annual Maintenance Contract (AMC)',
+      },
     ],
     processSteps: [
       {
@@ -496,22 +650,47 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     tagline: 'Interactive E-Learning, Multilingual Courses & Digital Manuals',
     heroHeadline: 'Interactive E-Learning Courses & Content Digitization Built for High Completion',
     heroSummary:
-      'Turn static slide decks, printed SOP binders, and classroom workshops into engaging, trackable online training courses. Hone ST Digital Solutions handles instructional design, interactive simulations, Hindi and regional Indian language localization, voiceovers, and ready-to-launch LMS delivery so every branch trains consistently.',
-    studioImage: '/images/digital-work/lms-elearning-studio.jpg',
-    overviewTitle: 'Turn Dense Manuals & Classroom Decks Into Practical, Trackable Digital Training',
+      'Turn slide decks, printed SOP binders, and workshops into engaging, trackable online courses in English, Hindi, and regional Indian languages.',
+    studioImage: '/images/digital-work/digital-hero-auditorium.jpg',
+    studioTheme: 'learning',
+    galleryImages: [
+      { src: '/images/digital-work/digital-craft-audio.jpg', label: 'Multilingual Studio Voiceover Production' },
+      { src: '/images/gallery/reliance-workshop-cohort.jpg', label: 'Enterprise Frontline Workforce Rollout' },
+      { src: '/images/gallery/corporate-handbook-session.jpg', label: 'SOPs & Handbooks Digitized for Staff' },
+    ],
+    enquiryImage: {
+      src: '/images/centre/centre-2.png',
+      alt: 'Hone ST Ahmedabad Training Centre learning hall',
+    },
+    overviewTitle: 'Interactive Training Teams Actually Finish',
+    overviewShort:
+      'Convert dense SOPs and classroom decks into bite-sized multilingual courses with verified LMS completion tracking.',
     overviewParagraphs: [
-      'Most online company training falls short when teams simply upload long PDFs or slide decks and hope staff read them. Effective digital learning starts with smart instructional design: turning real workplace procedures into short interactive screens, hands-on practice steps, and quick knowledge checks.',
+      'Most online company training falls short when teams simply upload long PDFs or slide decks and hope staff read them. Effective digital learning turns real workplace procedures into short interactive screens, hands-on practice steps, and quick knowledge checks.',
       'Our team combines instructional design with interactive course production, natural Hindi and regional Indian voiceovers, crisp on-screen language layouts, and full LMS compatibility testing so employees complete courses smoothly on both office computers and mobile phones.',
     ],
     painPointsSolved: [
-      'Static slide decks and thick printed manuals that staff skim without retaining',
-      'Uneven classroom training quality across stores, plants, or regional branches',
-      'Regional language courses with broken fonts, awkward translations, or out-of-sync audio',
-      'Online courses that fail to record employee completion or look cramped on mobile phones',
+      {
+        title: 'Static Slides Staff Skim',
+        detail: 'Static slide decks and thick printed manuals that staff skim without retaining',
+      },
+      {
+        title: 'Uneven Branch Training',
+        detail: 'Uneven classroom training quality across stores, plants, or regional branches',
+      },
+      {
+        title: 'Broken Regional Layouts',
+        detail: 'Regional language courses with broken fonts, awkward translations, or out-of-sync audio',
+      },
+      {
+        title: 'Missing Completion Tracking',
+        detail: 'Online courses that fail to record employee completion or look cramped on mobile phones',
+      },
     ],
     capabilities: [
       {
         title: 'Instructional Course Design',
+        hook: 'SOPs turned into visual storyboards',
         summary: 'Turn raw subject-matter notes, SOP manuals, and workshop slides into clear, engaging course scripts and visual storyboards',
         points: [
           'Practical workplace scenarios, clear learning goals, and crisp on-screen text',
@@ -520,6 +699,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Interactive Hands-On Simulations',
+        hook: 'Practice walkthroughs & graded quizzes',
         summary: 'Build custom interactive training modules, guided software walkthroughs, real-life decision scenarios, and graded quizzes',
         points: [
           'Step-by-step practice simulations for store, plant, billing, and field workflows',
@@ -528,6 +708,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Hindi & Regional Localization',
+        hook: 'Natural voiceovers & crisp native text',
         summary: 'Adapt English training courses into natural Hindi and regional Indian languages with clear voiceovers, captions, and clean native text',
         points: [
           'Natural-sounding voiceover pacing with synchronized on-screen subtitles per screen',
@@ -536,6 +717,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'LMS Portal & Tracking Setup',
+        hook: 'Verified scores & progress tracking',
         summary: 'Deliver ready-to-upload training packages tested on existing company LMS portals, or set up a dedicated online training hub',
         points: [
           'Verified completion status, bookmarking, and quiz score reporting on any standard LMS',
@@ -544,6 +726,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Searchable Digital Handbooks',
+        hook: 'Printed binders converted to digital',
         summary: 'Convert physical books, safety handbooks, and printed SOP binders into clean, searchable digital libraries and interactive handbooks',
         points: [
           'High-clarity digitization with instant text search across English and Indian languages',
@@ -552,6 +735,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Course QA & Policy Updates',
+        hook: 'Bug fixes, audio sync & content refreshes',
         summary: 'Review existing digital training modules, fix broken interactions or audio timing issues, and update screens whenever company policies change',
         points: [
           'Screen-by-screen quality review covering quizzes, clickable steps, audio, and captions',
@@ -560,10 +744,10 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
     ],
     idealFor: [
-      'Retail, Manufacturing & Enterprise L&D Teams Scaling Store or Plant Training',
-      'Compliance, Safety (HSEF) & Operations Teams Needing Trackable Courses',
-      'Training Providers & Education Brands Launching Online Learning Programs',
-      'Organizations Localizing English Courses Into Hindi & Regional Languages',
+      'Retail & Plant L&D Teams',
+      'Safety & Compliance Teams',
+      'Online Training Providers',
+      'Multilingual Course Rollouts',
     ],
     platformsAndFormats: [
       'Interactive Employee Training',
@@ -586,12 +770,30 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     accent: '#0284c7',
     iconName: 'layers',
     deliverables: [
-      'Course blueprint and screen-by-screen storyboard approved before production',
-      'Interactive e-learning modules delivered with both editable master files and LMS-ready packages',
-      'Clear English, Hindi, or regional voiceovers, synced captions, and custom visuals',
-      'Guided hands-on simulations, knowledge checks, and graded end-of-course quizzes',
-      'Full quality checklist confirming smooth playback, scoring, and completion tracking',
-      'Searchable digital manuals or dedicated online LMS portal setup where required',
+      {
+        title: 'Approved Course Storyboard',
+        detail: 'Course blueprint and screen-by-screen storyboard approved before production',
+      },
+      {
+        title: 'Editable & LMS-Ready Files',
+        detail: 'Interactive e-learning modules delivered with both editable master files and LMS-ready packages',
+      },
+      {
+        title: 'Multilingual Voice & Captions',
+        detail: 'Clear English, Hindi, or regional voiceovers, synced captions, and custom visuals',
+      },
+      {
+        title: 'Simulations & Graded Quizzes',
+        detail: 'Guided hands-on simulations, knowledge checks, and graded end-of-course quizzes',
+      },
+      {
+        title: 'Completion & Score QA',
+        detail: 'Full quality checklist confirming smooth playback, scoring, and completion tracking',
+      },
+      {
+        title: 'Digital Handbooks or LMS Hub',
+        detail: 'Searchable digital manuals or dedicated online LMS portal setup where required',
+      },
     ],
     processSteps: [
       {
@@ -653,14 +855,20 @@ export interface DigitalCaseStudy {
   category: string;
   sector: string;
   coverImage: string;
+  secondaryImage: string;
+  secondaryCaption: string;
   accent: '#e16922' | '#0284c7';
   relatedServiceSlug: string;
+  shortSummary: string;
+  objectiveHeadline: string;
   objective: string;
+  challengeHeadline: string;
   challenge: string;
+  solutionHeadline: string;
   solutionSummary: string;
   metrics: { label: string; value: string }[];
-  deliverables: string[];
-  outcomes: string[];
+  deliverables: DigitalExpandablePoint[];
+  outcomes: DigitalExpandablePoint[];
 }
 
 export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
@@ -671,29 +879,56 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     category: 'SEO, AEO & GEO',
     sector: 'Renewable Energy & Engineering',
     coverImage: '/images/digital-work/case-solar-farm.jpg',
+    secondaryImage: '/images/digital-work/digital-hero-skyline.jpg',
+    secondaryCaption: 'National Commercial Search & Regional Discovery',
     accent: '#0284c7',
     relatedServiceSlug: 'seo-aeo-geo',
+    shortSummary: 'Fixed hidden visibility blockers and rebuilt commercial solar pages for steady B2B leads',
+    objectiveHeadline: 'Grow Organic B2B Enquiries',
     objective:
       'Improve organic Google rankings, answer clarity, and search visibility for an industrial renewable energy company competing for commercial B2B engineering enquiries.',
+    challengeHeadline: 'Core Pages Missing From Search',
     challenge:
       'Key solar and engineering capability pages were hard to find on Google and lacked clear buyer-focused answers, making it difficult for commercial and utility clients to discover the company through search.',
+    solutionHeadline: 'Structured Search & Monthly Growth',
     solutionSummary:
       'Hone ST Digital Solutions fixed hidden website visibility blockers, restructured commercial solar service pages around real buyer questions, and executed steady monthly search growth updates.',
     metrics: [
-      { label: 'Focus', value: 'Google & AI Search Growth' },
+      { label: 'Focus', value: 'Google & AI Search' },
       { label: 'Audience', value: 'Industrial B2B Buyers' },
       { label: 'Outcome', value: 'Steady Organic Enquiries' },
     ],
     deliverables: [
-      'Complete website visibility and search health cleanup',
-      'Commercial solar and engineering buyer-search mapping',
-      'Upgraded service page titles, clear buyer answers, and clean internal links',
-      'Monthly ranking checks and ongoing visibility improvements',
+      {
+        title: 'Search Health Cleanup',
+        detail: 'Complete website visibility and search health cleanup',
+      },
+      {
+        title: 'Buyer Search Mapping',
+        detail: 'Commercial solar and engineering buyer-search mapping',
+      },
+      {
+        title: 'Upgraded Service Pages',
+        detail: 'Upgraded service page titles, clear buyer answers, and clean internal links',
+      },
+      {
+        title: 'Monthly Rank Tracking',
+        detail: 'Monthly ranking checks and ongoing visibility improvements',
+      },
     ],
     outcomes: [
-      'Stronger Google rankings across priority solar and engineering search terms',
-      'Higher organic visits from commercial B2B decision-makers',
-      'Clear, structured service pages ready for Google featured answers and AI search tools',
+      {
+        title: 'Stronger Commercial Rankings',
+        detail: 'Stronger Google rankings across priority solar and engineering search terms',
+      },
+      {
+        title: 'Qualified B2B Visits',
+        detail: 'Higher organic visits from commercial B2B decision-makers',
+      },
+      {
+        title: 'AI-Ready Service Structure',
+        detail: 'Clear, structured service pages ready for Google featured answers and AI search tools',
+      },
     ],
   },
   {
@@ -703,12 +938,18 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     category: 'Web, App & Software',
     sector: 'Renewable Energy & Engineering',
     coverImage: '/images/digital-work/case-solar-engineers.jpg',
+    secondaryImage: '/images/digital-work/digital-hero-studio.jpg',
+    secondaryCaption: 'Built for Fast Mobile Speed & Ongoing AMC Care',
     accent: '#e16922',
     relatedServiceSlug: 'web-app-software',
+    shortSummary: 'Fast mobile-friendly web platform showcasing solar projects and direct B2B quote forms',
+    objectiveHeadline: 'Credible B2B Web Presence',
     objective:
       'Design and build a fast, trustworthy corporate website showcasing real solar installations, engineering capabilities, and simple B2B enquiry forms.',
+    challengeHeadline: 'Match On-Ground Project Scale',
     challenge:
       'The company needed a modern online presence that reflected the true scale of its on-ground installations cleanly across desktop and mobile phones.',
+    solutionHeadline: 'Fast Platform & AMC Support',
     solutionSummary:
       'We designed and launched a fast, mobile-friendly corporate website highlighting completed installations, capability credentials, and direct quote forms, backed by reliable ongoing maintenance.',
     metrics: [
@@ -717,15 +958,36 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
       { label: 'Support', value: 'Ongoing AMC Care' },
     ],
     deliverables: [
-      'Mobile-friendly design aligned with company brand standards',
-      'Clear showcase of engineering capabilities and completed installations',
-      'Fast page loading and intuitive buyer navigation',
-      'Direct B2B quote forms and ongoing post-launch maintenance',
+      {
+        title: 'Mobile-First Brand Design',
+        detail: 'Mobile-friendly design aligned with company brand standards',
+      },
+      {
+        title: 'Installation Showcase',
+        detail: 'Clear showcase of engineering capabilities and completed installations',
+      },
+      {
+        title: 'Fast Page Performance',
+        detail: 'Fast page loading and intuitive buyer navigation',
+      },
+      {
+        title: 'Direct Quote Forms & AMC',
+        detail: 'Direct B2B quote forms and ongoing post-launch maintenance',
+      },
     ],
     outcomes: [
-      'Stronger first impression and credibility with prospective enterprise clients',
-      'Smoother enquiry submission across mobile and desktop buyers',
-      'Reliable uptime and quick content updates through ongoing support',
+      {
+        title: 'Higher Enterprise Credibility',
+        detail: 'Stronger first impression and credibility with prospective enterprise clients',
+      },
+      {
+        title: 'Frictionless Mobile Enquiries',
+        detail: 'Smoother enquiry submission across mobile and desktop buyers',
+      },
+      {
+        title: 'Dependable Uptime & Updates',
+        detail: 'Reliable uptime and quick content updates through ongoing support',
+      },
     ],
   },
   {
@@ -734,13 +996,19 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     title: 'Interactive Multilingual LMS Courses for Enterprise Workforce Training',
     category: 'LMS & Content Digitization',
     sector: 'Retail Operations & Corporate L&D',
-    coverImage: '/images/digital-work/archive-digitization.jpg',
+    coverImage: '/images/gallery/omnimd-interactive-qa.jpg',
+    secondaryImage: '/images/digital-work/digital-craft-audio.jpg',
+    secondaryCaption: 'Multilingual Studio Voiceover & Vernacular QA',
     accent: '#0284c7',
     relatedServiceSlug: 'lms-content-digitization',
+    shortSummary: 'Converted store SOPs into interactive multilingual LMS courses with verified completion',
+    objectiveHeadline: 'Scale Frontline Store Training',
     objective:
       'Convert operational SOPs, safety guidelines, and store procedures into engaging, interactive digital training modules localized for pan-India frontline teams.',
+    challengeHeadline: 'Dense Manuals & QA Glitches',
     challenge:
       'Dense text manuals and English-only slide decks were slow to absorb on the floor, while older localized modules suffered from interactive glitches, audio pronunciation gaps, and inconsistent layouts.',
+    solutionHeadline: 'Interactive Multilingual Rebuild',
     solutionSummary:
       'We redesigned the learning flow, built interactive hands-on practice simulations and knowledge checks, refined Hindi and regional voiceovers with crisp on-screen text, and verified smooth LMS completion tracking.',
     metrics: [
@@ -749,15 +1017,36 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
       { label: 'Delivery', value: 'LMS Tracking Verified' },
     ],
     deliverables: [
-      'Clear training storyboards built around real on-floor procedures',
-      'Interactive course screens, hands-on practice exercises, and graded quizzes',
-      'Natural vernacular voiceovers, synced subtitles, and clean native typography',
-      'Screen-by-screen quality check with LMS-ready uploads and editable master files',
+      {
+        title: 'Floor-Ready Storyboards',
+        detail: 'Clear training storyboards built around real on-floor procedures',
+      },
+      {
+        title: 'Simulations & Quizzes',
+        detail: 'Interactive course screens, hands-on practice exercises, and graded quizzes',
+      },
+      {
+        title: 'Vernacular Audio & Subtitles',
+        detail: 'Natural vernacular voiceovers, synced subtitles, and clean native typography',
+      },
+      {
+        title: 'Full QA & Master Handover',
+        detail: 'Screen-by-screen quality check with LMS-ready uploads and editable master files',
+      },
     ],
     outcomes: [
-      'Consistent, self-paced onboarding and safety training across distributed teams',
-      'Eliminated navigation glitches, text-entry bugs, and pronunciation errors during QA',
-      'Clean editable master structure making future policy updates quick and affordable',
+      {
+        title: 'Consistent Pan-India Rollout',
+        detail: 'Consistent, self-paced onboarding and safety training across distributed teams',
+      },
+      {
+        title: 'Zero Interaction or Audio Bugs',
+        detail: 'Eliminated navigation glitches, text-entry bugs, and pronunciation errors during QA',
+      },
+      {
+        title: 'Fast Future Policy Updates',
+        detail: 'Clean editable master structure making future policy updates quick and affordable',
+      },
     ],
   },
   {
@@ -767,12 +1056,18 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     category: 'Web Software & Automation',
     sector: 'Consulting & Corporate Training',
     coverImage: '/images/centre/centre-1.png',
+    secondaryImage: '/images/digital-work/digital-craft-strategy.jpg',
+    secondaryCaption: 'Workflow Mapping & Automated Enquiry Routing',
     accent: '#e16922',
     relatedServiceSlug: 'ai-automation',
+    shortSummary: 'Dual-site web portal with self-serve batch registration popups and instant enquiry routing',
+    objectiveHeadline: 'Unify Verticals & Self-Serve Bookings',
     objective:
       'Unify business consulting, corporate training, Bhagavad Gita programs, and digital services into one seamless platform with automated batch registration and smart enquiry routing.',
+    challengeHeadline: 'Manual Booking Coordination',
     challenge:
       'Multiple visitor groups (corporate HR teams, business owners, parents, and digital buyers) needed quick self-service booking without manual back-and-forth over phone and email.',
+    solutionHeadline: 'Dual-Site Portal & Smart Routing',
     solutionSummary:
       'We built a dedicated dual-site experience featuring smart workshop registration popups with live upcoming dates, automatic enquiry routing by service line, live YouTube channel feeds, and focused landing pages.',
     metrics: [
@@ -781,15 +1076,36 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
       { label: 'Routing', value: 'Instant Team Alerts' },
     ],
     deliverables: [
-      'Dedicated main corporate portal and specialized digital solutions hub',
-      'Interactive seat-booking popup with automatic upcoming batch dates',
-      'Automated enquiry and proposal routing straight to the right team member',
-      'Live YouTube channel showcase and ongoing platform care',
+      {
+        title: 'Dual-Site Architecture',
+        detail: 'Dedicated main corporate portal and specialized digital solutions hub',
+      },
+      {
+        title: 'Smart Booking Popups',
+        detail: 'Interactive seat-booking popup with automatic upcoming batch dates',
+      },
+      {
+        title: 'Automated Lead Routing',
+        detail: 'Automated enquiry and proposal routing straight to the right team member',
+      },
+      {
+        title: 'Live YouTube & AMC Care',
+        detail: 'Live YouTube channel showcase and ongoing platform care',
+      },
     ],
     outcomes: [
-      'Clearer, tailored journeys for both corporate consulting visitors and digital clients',
-      'Faster self-serve workshop registration with far less manual phone coordination',
-      'Ready-to-scale setup prepared for WhatsApp and CRM workflow automation',
+      {
+        title: 'Tailored Buyer Journeys',
+        detail: 'Clearer, tailored journeys for both corporate consulting visitors and digital clients',
+      },
+      {
+        title: 'Faster Self-Serve Registration',
+        detail: 'Faster self-serve workshop registration with far less manual phone coordination',
+      },
+      {
+        title: 'Automation-Ready Foundation',
+        detail: 'Ready-to-scale setup prepared for WhatsApp and CRM workflow automation',
+      },
     ],
   },
 ];

@@ -13,8 +13,7 @@ export default function DigitalCaseStudiesPage() {
   return (
     <div className="bg-white min-h-screen">
       <CinematicBanner
-        image="/images/digital-work/case-b2b-boardroom.jpg"
-        imageAlt="Hone ST Digital client strategy and engineering showcase"
+        variant="studio"
         label="Case Studies"
         labelColor="cyan"
         titlePrefix="Selected"

@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
@@ -98,6 +99,25 @@ export default function ContactPage() {
                   <p>Adults: Monday to Friday, 3:00 PM – 4:00 PM</p>
                   <p>Children: Every Sunday, 11:00 AM – 12:00 PM</p>
                 </div>
+              </div>
+            </div>
+
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs bg-slate-900">
+              <Image
+                src="/images/centre/centre-1.png"
+                alt="Hone ST Solutions Training Centre at Titanium Business Park, Makarba, Ahmedabad"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white space-y-0.5">
+                <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
+                  Ahmedabad Training Centre
+                </span>
+                <p className="text-sm font-display font-bold">
+                  Titanium Business Park, Makarba
+                </p>
               </div>
             </div>
           </div>

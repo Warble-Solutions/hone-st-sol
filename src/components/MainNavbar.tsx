@@ -54,7 +54,7 @@ export default function MainNavbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-200 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80'
           : 'bg-white border-b border-slate-200/70'
@@ -230,59 +230,66 @@ export default function MainNavbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Overlay Drawer (Out of Document Flow -> 0px Layout Shift) */}
       {isOpen && (
-        <div className="xl:hidden border-t border-slate-100 bg-white px-5 pb-6 pt-4 space-y-3 max-h-[80vh] overflow-y-auto">
-          <Link href="/" onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
-            Home
-          </Link>
-
-          <div className="space-y-1">
-            <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-[#e16922]">Services</p>
-            {serviceLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="space-y-1">
-            <Link href="/programs" onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
-              Programs
+        <>
+          <div
+            className="xl:hidden fixed inset-0 top-20 sm:top-22 bg-slate-950/25 backdrop-blur-[1px] z-40"
+            aria-hidden="true"
+            onClick={() => setIsOpen(false)}
+          />
+          <div className="xl:hidden absolute inset-x-0 top-full z-50 border-t border-slate-100 bg-white shadow-2xl px-5 pb-6 pt-4 space-y-3 max-h-[80svh] overflow-y-auto overscroll-contain">
+            <Link href="/" onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
+              Home
             </Link>
-            <Link href="/training-center" onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
-              Training Centre
-            </Link>
-          </div>
 
-          <div className="space-y-1">
-            <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">About &amp; Resources</p>
-            {[...aboutLinks, ...resourceLinks.filter((r) => !r.external)].map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                {link.label}
+            <div className="space-y-1">
+              <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-[#e16922]">Services</p>
+              {serviceLinks.map((link) => (
+                <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="space-y-1">
+              <Link href="/programs" onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
+                Programs
               </Link>
-            ))}
-          </div>
+              <Link href="/training-center" onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50">
+                Training Centre
+              </Link>
+            </div>
 
-          <a
-            href={digitalUrl}
-            className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-[#0284c7] bg-[#eefaff]/70 border border-[#28c2ff]/30"
-          >
-            <span>Digital Solutions</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+            <div className="space-y-1">
+              <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">About &amp; Resources</p>
+              {[...aboutLinks, ...resourceLinks.filter((r) => !r.external)].map((link) => (
+                <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
 
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-[#e16922] rounded-full"
+            <a
+              href={digitalUrl}
+              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-[#0284c7] bg-[#eefaff]/70 border border-[#28c2ff]/30"
             >
-              <span>Contact Us</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              <span>Digital Solutions</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <div className="pt-2">
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-[#e16922] rounded-full"
+              >
+                <span>Contact Us</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

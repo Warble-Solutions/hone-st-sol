@@ -99,7 +99,7 @@ export default function TestimonialsSection() {
           {visible.map((t) => (
             <div
               key={t.id}
-              className="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-8 flex flex-col justify-between space-y-6 card-clean"
+              className="rounded-2xl bg-slate-50/80 border border-slate-200/90 p-8 flex flex-col justify-between space-y-6 min-h-[268px] card-clean"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">

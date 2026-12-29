@@ -286,8 +286,9 @@ function SeoAeoGeoShowcase() {
         </div>
       </div>
 
-      {/* Realistic Buyer Search Result Preview */}
-      <div key={surface} className="studio-panel-swap rounded-2xl bg-[#070C17] border border-white/10 p-4 space-y-3">
+      {/* Realistic Buyer Search Result Preview (Fixed Height, 0px Shift) */}
+      <div className="rounded-2xl bg-[#070C17] border border-white/10 p-4 min-h-[196px] flex flex-col justify-between">
+        <div key={surface} className="swap-fade space-y-3">
         {surface === 'seo' && (
           <>
             <div className="flex items-center justify-between gap-2">
@@ -364,6 +365,7 @@ function SeoAeoGeoShowcase() {
             </div>
           </>
         )}
+        </div>
       </div>
 
       {/* Visibility Growth Curve */}
@@ -466,7 +468,8 @@ function WebAppSoftwareShowcase() {
         </div>
       </div>
 
-      <div key={view} className="studio-panel-swap">
+      <div className="min-h-[304px] flex flex-col justify-center">
+        <div key={view} className="swap-fade">
         {view === 'software' && (
           <div className="space-y-3">
             <div className="grid grid-cols-3 gap-2.5">
@@ -570,6 +573,7 @@ function WebAppSoftwareShowcase() {
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
@@ -808,11 +812,31 @@ export function DigitalHeroShowcase({
         })}
       </div>
 
-      <div key={activeTab} className="studio-panel-swap">
-        {activeTab === 'ai' && <AiAutomationShowcase />}
-        {activeTab === 'seo' && <SeoAeoGeoShowcase />}
-        {activeTab === 'web' && <WebAppSoftwareShowcase />}
-        {activeTab === 'lms' && <LmsElearningShowcase />}
+      {/* Stacked-Grid Container (Mathematically Guaranteed 0px Shift Across All 4 Tabs) */}
+      <div className="grid grid-cols-1 w-full min-w-0">
+        {(
+          [
+            { id: 'ai' as const, node: <AiAutomationShowcase /> },
+            { id: 'seo' as const, node: <SeoAeoGeoShowcase /> },
+            { id: 'web' as const, node: <WebAppSoftwareShowcase /> },
+            { id: 'lms' as const, node: <LmsElearningShowcase /> },
+          ] as const
+        ).map((pane) => {
+          const isCurrent = activeTab === pane.id;
+          return (
+            <div
+              key={pane.id}
+              aria-hidden={!isCurrent}
+              className={`col-start-1 row-start-1 min-w-0 max-w-full transition-opacity duration-200 ${
+                isCurrent
+                  ? 'opacity-100 visible z-10'
+                  : 'opacity-0 invisible pointer-events-none select-none z-0'
+              }`}
+            >
+              {pane.node}
+            </div>
+          );
+        })}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-[11px] text-slate-300">
