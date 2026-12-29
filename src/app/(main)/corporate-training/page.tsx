@@ -10,7 +10,6 @@ import {
   Wifi,
   Mic,
   Clock,
-  FileDown,
 } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
 import ClientTicker from '@/components/ClientTicker';
@@ -19,12 +18,14 @@ import OtherServicesSection from '@/components/OtherServicesSection';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
 import { PROGRAMS_CATALOG } from '@/data/programs';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Corporate Training & Ahmedabad Training Centre',
   description:
     'Customized Corporate Trainings based on Training Need Identification (TNI) by trainers with 100+ years of experience, plus our Training Centre in Makarba, Ahmedabad.',
-};
+  path: '/corporate-training',
+});
 
 const tniSteps = [
   {
@@ -97,10 +98,10 @@ const trainingPillars = [
 ];
 
 const centrePhotos = [
-  { src: '/images/centre/centre-1.png', label: '75" Interactive Smart Board & Main Classroom' },
-  { src: '/images/centre/centre-2.png', label: '25+ Ergonomic Writing-Pad Chairs & Shloka Wall' },
-  { src: '/images/centre/centre-4.png', label: 'Wall of Fame & Quiet Acoustic Interiors' },
-  { src: '/images/centre/centre-7.png', label: 'Air-Conditioned Classroom & Seminar Seating' },
+  { src: '/images/centre/centre-1.jpg', label: '75" Interactive Smart Board & Main Classroom' },
+  { src: '/images/centre/centre-2.jpg', label: '25+ Ergonomic Writing-Pad Chairs & Shloka Wall' },
+  { src: '/images/centre/centre-4.jpg', label: 'Wall of Fame & Quiet Acoustic Interiors' },
+  { src: '/images/centre/centre-7.jpg', label: 'Air-Conditioned Classroom & Seminar Seating' },
 ];
 
 const centreEvents = [
@@ -186,7 +187,7 @@ export default function CorporateTrainingPage() {
             >
               <span
                 className={`inline-block px-3 py-1 rounded-lg text-xs font-mono font-bold ${
-                  idx % 2 === 0 ? 'bg-[#fef4ee] text-[#e16922]' : 'bg-[#eefaff] text-[#0284c7]'
+                  idx % 2 === 0 ? 'bg-[#fef4ee] text-ink-orange' : 'bg-[#eefaff] text-ink-cyan'
                 }`}
               >
                 Step {st.step}
@@ -225,7 +226,7 @@ export default function CorporateTrainingPage() {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-md bg-white/95 text-[11px] font-extrabold uppercase tracking-wider text-slate-900">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-md bg-white/95 text-[12px] font-extrabold uppercase tracking-wider text-slate-900">
                     {pillar.eyebrow}
                   </span>
                 </div>
@@ -246,7 +247,7 @@ export default function CorporateTrainingPage() {
                       >
                         <CheckCircle2
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            idx % 2 === 0 ? 'text-[#e16922]' : 'text-[#0284c7]'
+                            idx % 2 === 0 ? 'text-ink-orange' : 'text-ink-cyan'
                           }`}
                         />
                         <span>{m}</span>
@@ -293,7 +294,7 @@ export default function CorporateTrainingPage() {
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/85 text-white text-[10px] font-bold uppercase tracking-wider">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/85 text-white text-[12px] font-bold uppercase tracking-wider">
                     {prog.badge}
                   </span>
                 </div>
@@ -303,13 +304,13 @@ export default function CorporateTrainingPage() {
                     {prog.title}
                   </h3>
                   <div className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#0284c7] shrink-0" />
+                    <Clock className="w-3.5 h-3.5 text-ink-cyan shrink-0" />
                     <span>{prog.timeSlot}</span>
                   </div>
                   <ul className="space-y-1.5 pt-2 border-t border-slate-100">
                     {prog.highlights.slice(0, 2).map((h) => (
                       <li key={h} className="flex items-start gap-2 text-xs text-slate-700">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#e16922] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-ink-orange shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -352,7 +353,7 @@ export default function CorporateTrainingPage() {
               </Link>
               <Link
                 href="/contact?program=Training%20Centre%20Booking"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Contact for Bookings</span>
                 <ArrowRight className="w-4 h-4" />
@@ -382,19 +383,19 @@ export default function CorporateTrainingPage() {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
-              <Monitor className="w-6 h-6 text-[#e16922] shrink-0" />
+              <Monitor className="w-6 h-6 text-ink-orange shrink-0" />
               <span className="font-display font-bold text-sm text-slate-900">75&Prime; Smart Board</span>
             </div>
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
-              <Users className="w-6 h-6 text-[#0284c7] shrink-0" />
+              <Users className="w-6 h-6 text-ink-cyan shrink-0" />
               <span className="font-display font-bold text-sm text-slate-900">25+ Ergonomic Chairs</span>
             </div>
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
-              <Wifi className="w-6 h-6 text-[#e16922] shrink-0" />
+              <Wifi className="w-6 h-6 text-ink-orange shrink-0" />
               <span className="font-display font-bold text-sm text-slate-900">High-Speed WiFi</span>
             </div>
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
-              <Mic className="w-6 h-6 text-[#0284c7] shrink-0" />
+              <Mic className="w-6 h-6 text-ink-cyan shrink-0" />
               <span className="font-display font-bold text-sm text-slate-900">Video &amp; Podcast Setup</span>
             </div>
           </div>

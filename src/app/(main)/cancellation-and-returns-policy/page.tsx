@@ -2,11 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Cancellation and Returns Policy',
   description: 'Cancellation and Returns Policy of Hone ST Solutions (honestsol.com).',
-};
+  path: '/cancellation-and-returns-policy',
+});
 
 const policyRules = [
   'Order can be cancelled within 2 (two) hours of placing or registration',
@@ -31,7 +33,7 @@ export default function CancellationAndReturnsPage() {
                 key={rule}
                 className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-sm sm:text-base text-slate-700"
               >
-                <CheckCircle2 className="w-5 h-5 text-[#e16922] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-ink-orange shrink-0 mt-0.5" />
                 <span>{rule}</span>
               </li>
             ))}
@@ -41,7 +43,7 @@ export default function CancellationAndReturnsPage() {
             <strong>Contact us:</strong>{' '}
             <a
               href={SITE_CONFIG.contact.emailHref}
-              className="font-bold text-[#e16922] hover:underline"
+              className="font-bold text-ink-orange hover:underline"
             >
               {SITE_CONFIG.contact.email}
             </a>

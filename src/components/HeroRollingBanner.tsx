@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -8,8 +8,12 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { YouTubeIcon } from './SocialIcons';
+import HindiText from './HindiText';
+import { useSlideAutoplay } from '@/hooks/useSlideAutoplay';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 interface Slide {
@@ -60,7 +64,6 @@ const slides: Slide[] = [
 
 export default function HeroRollingBanner() {
   const [current, setCurrent] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = useCallback(() => {
     setCurrent((prev) => (prev + 1) % slides.length);
@@ -70,19 +73,14 @@ export default function HeroRollingBanner() {
     setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(nextSlide, 6500);
-    return () => clearInterval(timer);
-  }, [isPaused, nextSlide]);
+  const { playing, toggle, holdProps } = useSlideAutoplay(nextSlide, 6500);
 
   const slide = slides[current];
 
   return (
     <section
       className="relative w-full bg-[#070B14] text-white overflow-hidden h-[84svh] sm:h-[90svh] min-h-[620px] max-h-[960px] flex items-center justify-center py-28 sm:py-36"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      {...holdProps}
     >
       {/* Full-Bleed Crossfading Photography */}
       <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
@@ -97,7 +95,7 @@ export default function HeroRollingBanner() {
               src={s.image}
               alt={s.titleHighlight}
               fill
-              priority={idx === 0}
+              preload={idx === 0}
               sizes="100vw"
               className="object-cover object-center brightness-[0.60]"
             />
@@ -118,7 +116,7 @@ export default function HeroRollingBanner() {
         className="studio-panel-swap relative z-10 w-full max-w-5xl xl:max-w-6xl mx-auto px-6 sm:px-10 text-center space-y-6"
       >
         <p className="text-xs font-display font-extrabold uppercase tracking-[0.24em] text-[#ff8c42]">
-          {slide.label}
+          <HindiText>{slide.label}</HindiText>
         </p>
 
         <h1 className="text-4xl sm:text-6xl lg:text-[78px] font-display font-black tracking-[-0.03em] leading-[1.04] text-white">
@@ -145,7 +143,7 @@ export default function HeroRollingBanner() {
           ) : (
             <Link
               href={slide.ctaLink}
-              className="btn-press inline-flex items-center gap-2 px-9 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+              className="btn-press inline-flex items-center gap-2 px-9 py-4 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
             >
               <span>{slide.ctaText}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -154,17 +152,30 @@ export default function HeroRollingBanner() {
         </div>
       </div>
 
-      {/* Bottom Minimal Slide Dots */}
-      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      {/* Slide Dots + Pause Control */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+          className="btn-press w-8 h-8 mr-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+        >
+          {playing ? (
+            <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
+        </button>
         {slides.map((s, idx) => (
           <button
             key={s.id}
             type="button"
             onClick={() => setCurrent(idx)}
             aria-label={`Show slide ${s.id}`}
+            aria-current={idx === current}
             className={`h-1.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42] ${
               idx === current
-                ? 'w-9 bg-[#e16922]'
+                ? 'w-9 bg-action-orange'
                 : 'w-2.5 bg-white/35 hover:bg-white/60'
             }`}
           />

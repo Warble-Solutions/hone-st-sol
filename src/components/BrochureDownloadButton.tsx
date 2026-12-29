@@ -20,12 +20,12 @@ export default function BrochureDownloadButton({
 
   const styles =
     variant === 'cyan'
-      ? 'bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold focus-visible:ring-[#0284c7]'
+      ? 'bg-action-cyan hover:bg-[#0369a1] text-white font-bold focus-visible:ring-[#0284c7]'
       : variant === 'white'
       ? 'bg-white hover:bg-slate-100 text-slate-950 font-bold focus-visible:ring-[#28c2ff]'
       : variant === 'ghost-dark'
       ? 'bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold rounded-xl px-4 py-2.5 text-xs focus-visible:ring-[#28c2ff]'
-      : 'bg-[#e16922] hover:bg-[#c95919] text-white font-bold shadow-md shadow-[#e16922]/20 focus-visible:ring-[#e16922]';
+      : 'bg-action-orange hover:bg-action-orange-hover text-white font-bold shadow-md shadow-[#e16922]/20 focus-visible:ring-[#e16922]';
 
   const baseShape =
     variant === 'ghost-dark'
@@ -34,7 +34,7 @@ export default function BrochureDownloadButton({
 
   const iconColor =
     variant === 'white'
-      ? 'text-[#0284c7]'
+      ? 'text-ink-cyan'
       : variant === 'ghost-dark'
       ? 'text-[#28c2ff]'
       : '';

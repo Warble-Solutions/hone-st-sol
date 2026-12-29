@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ];
   }
 
+  // Digital pages are listed only in the digital.* sitemap, matching their canonical URLs
   const base = MAIN_SITE_ORIGIN;
   return [
     { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1 },
@@ -56,21 +57,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
-    { url: `${base}/digital`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    ...DIGITAL_SERVICES.map((svc) => ({
-      url: `${base}/digital/${svc.slug}`,
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    })),
-    { url: `${base}/digital/case-studies`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    ...DIGITAL_CASE_STUDIES.map((cs) => ({
-      url: `${base}/digital/case-studies/${cs.slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
-    { url: `${base}/digital/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/brochure`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
     { url: `${base}/gallery`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },

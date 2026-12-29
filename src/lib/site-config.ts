@@ -85,12 +85,17 @@ const configuredDigitalOrigin = process.env.NEXT_PUBLIC_DIGITAL_SITE_URL?.replac
 export const MAIN_SITE_ORIGIN = configuredMainOrigin || 'https://honestsol.com';
 export const DIGITAL_SITE_ORIGIN = configuredDigitalOrigin || 'https://digital.honestsol.com';
 
+/** Handled in src/proxy.ts */
+export const MAIN_HOME_PATH = '/main-site';
+
 export function getMainSiteUrl(path = '/'): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
   if (configuredMainOrigin) {
     return `${configuredMainOrigin}${normalized === '/' ? '' : normalized}`;
   }
-  return normalized;
+  // Without a configured origin, "/" would loop back to the Digital homepage when
+  // clicked on a digital.* host, so the proxy resolves this path to the main homepage.
+  return normalized === '/' ? MAIN_HOME_PATH : normalized;
 }
 
 export function getDigitalSiteUrl(path = '/'): string {

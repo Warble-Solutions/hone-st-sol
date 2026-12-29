@@ -37,7 +37,7 @@ export default function MainFooter() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm shadow-sm transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm shadow-sm transition-colors shrink-0"
           >
             <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" />
@@ -63,7 +63,7 @@ export default function MainFooter() {
             </Link>
 
             <p className="text-sm text-slate-600 leading-relaxed">
-              Hone ST Solutions strives to equip businesses and individuals with the right systems and training to succeed in today&rsquo;s hyper competitive markets. Our team brings over 50+ years of collective corporate leadership experience.
+              Hone ST Solutions strives to equip businesses and individuals with the right systems and training to succeed in today&rsquo;s hyper competitive markets. Our team brings 100+ years of collective corporate leadership experience.
             </p>
 
             <div className="pt-1 flex items-center gap-2.5 text-slate-600">
@@ -71,7 +71,7 @@ export default function MainFooter() {
                 href={SITE_CONFIG.socials.facebook}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-[#0284c7] hover:text-white transition-colors"
+                className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-action-cyan hover:text-white transition-colors"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-4 h-4" />
@@ -89,7 +89,7 @@ export default function MainFooter() {
                 href={SITE_CONFIG.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-[#e16922] hover:text-white transition-colors"
+                className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-action-orange hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
                 <LinkedInIcon className="w-4 h-4" />
@@ -108,44 +108,44 @@ export default function MainFooter() {
 
           {/* Column 2: Visit */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-display font-extrabold uppercase tracking-wider text-[#e16922]">
+            <h4 className="text-xs font-display font-extrabold uppercase tracking-wider text-ink-orange">
               Visit
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
               <li>
-                <Link href="/bhagavad-gita" className="hover:text-[#e16922] transition-colors">
+                <Link href="/bhagavad-gita" className="hover:text-ink-orange transition-colors">
                   Bhagavad Gita
                 </Link>
               </li>
               <li>
-                <Link href="/business-consulting" className="hover:text-[#e16922] transition-colors">
+                <Link href="/business-consulting" className="hover:text-ink-orange transition-colors">
                   Business Consulting
                 </Link>
               </li>
               <li>
-                <Link href="/corporate-training" className="hover:text-[#e16922] transition-colors">
+                <Link href="/corporate-training" className="hover:text-ink-orange transition-colors">
                   Corporate Training
                 </Link>
               </li>
               <li>
-                <Link href="/programs" className="hover:text-[#e16922] transition-colors">
+                <Link href="/programs" className="hover:text-ink-orange transition-colors">
                   Programs
                 </Link>
               </li>
               <li>
-                <Link href="/our-books" className="hover:text-[#e16922] transition-colors">
+                <Link href="/our-books" className="hover:text-ink-orange transition-colors">
                   Our Books
                 </Link>
               </li>
               <li>
-                <Link href="/training-center" className="hover:text-[#e16922] transition-colors">
+                <Link href="/training-center" className="hover:text-ink-orange transition-colors">
                   Training Centre
                 </Link>
               </li>
               <li>
                 <a
                   href={digitalUrl}
-                  className="inline-flex items-center gap-1 font-semibold text-[#0284c7] hover:text-[#e16922] transition-colors"
+                  className="inline-flex items-center gap-1 font-semibold text-ink-cyan hover:text-ink-orange transition-colors"
                 >
                   <span>Digital Solutions</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -161,32 +161,32 @@ export default function MainFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
               <li>
-                <Link href="/about" className="hover:text-[#e16922] transition-colors">
+                <Link href="/about" className="hover:text-ink-orange transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#e16922] transition-colors">
+                <Link href="/contact" className="hover:text-ink-orange transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/blogs" className="hover:text-[#e16922] transition-colors">
+                <Link href="/blogs" className="hover:text-ink-orange transition-colors">
                   Blogs
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-[#e16922] transition-colors">
+                <Link href="/gallery" className="hover:text-ink-orange transition-colors">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/testimonials" className="hover:text-[#e16922] transition-colors">
+                <Link href="/testimonials" className="hover:text-ink-orange transition-colors">
                   Testimonials
                 </Link>
               </li>
               <li>
-                <Link href="/brochure" className="hover:text-[#e16922] transition-colors">
+                <Link href="/brochure" className="hover:text-ink-orange transition-colors">
                   Brochures
                 </Link>
               </li>
@@ -201,17 +201,17 @@ export default function MainFooter() {
               </h4>
               <ul className="space-y-2 text-sm text-slate-600">
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-[#e16922] transition-colors">
+                  <Link href="/privacy-policy" className="hover:text-ink-orange transition-colors">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms-and-conditions" className="hover:text-[#e16922] transition-colors">
+                  <Link href="/terms-and-conditions" className="hover:text-ink-orange transition-colors">
                     Terms and Conditions
                   </Link>
                 </li>
                 <li>
-                  <Link href="/cancellation-and-returns-policy" className="hover:text-[#e16922] transition-colors">
+                  <Link href="/cancellation-and-returns-policy" className="hover:text-ink-orange transition-colors">
                     Cancellation and Returns Policy
                   </Link>
                 </li>
@@ -220,23 +220,23 @@ export default function MainFooter() {
 
             <div className="pt-2 border-t border-slate-100 space-y-2 text-xs text-slate-600">
               <p className="flex items-start gap-2 leading-relaxed">
-                <MapPin className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-ink-orange shrink-0 mt-0.5" />
                 <span>{SITE_CONFIG.contact.fullAddress}</span>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#0284c7] shrink-0" />
-                <a href={SITE_CONFIG.contact.emailHref} className="hover:text-[#e16922] transition-colors">
+                <Mail className="w-4 h-4 text-ink-cyan shrink-0" />
+                <a href={SITE_CONFIG.contact.emailHref} className="hover:text-ink-orange transition-colors">
                   {SITE_CONFIG.contact.email}
                 </a>
               </p>
               <p className="flex items-center gap-2 font-semibold text-slate-800">
-                <Phone className="w-4 h-4 text-[#e16922] shrink-0" />
+                <Phone className="w-4 h-4 text-ink-orange shrink-0" />
                 <span>
-                  <a href={SITE_CONFIG.contact.phonesHref[0]} className="hover:text-[#e16922]">
+                  <a href={SITE_CONFIG.contact.phonesHref[0]} className="hover:text-ink-orange">
                     {SITE_CONFIG.contact.phones[0]}
                   </a>{' '}
                   /{' '}
-                  <a href={SITE_CONFIG.contact.phonesHref[1]} className="hover:text-[#e16922]">
+                  <a href={SITE_CONFIG.contact.phonesHref[1]} className="hover:text-ink-orange">
                     {SITE_CONFIG.contact.phones[1]}
                   </a>
                 </span>
@@ -250,7 +250,7 @@ export default function MainFooter() {
           <span>
             Copyright &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved. | Powered by
           </span>
-          <Link href="/" className="inline-flex items-center gap-2 font-display font-bold text-slate-950 hover:text-[#e16922] transition-colors">
+          <Link href="/" className="inline-flex items-center gap-2 font-display font-bold text-slate-950 hover:text-ink-orange transition-colors">
             <Image
               src="/logo/honest-footer-round.png"
               alt="Hone ST Solutions Logo"

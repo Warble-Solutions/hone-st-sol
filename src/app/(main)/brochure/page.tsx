@@ -6,12 +6,14 @@ import { CheckCircle2, ArrowRight } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
 import BrochureDownloadButton from '@/components/BrochureDownloadButton';
 import { getDigitalSiteUrl } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Brochures',
   description:
     'Download the official Hone ST Solutions Corporate Brochure and Hone ST Digital Solutions Brochure (PDF).',
-};
+  path: '/brochure',
+});
 
 const brochures = [
   {
@@ -56,7 +58,7 @@ export default function BrochurePage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
       <CinematicBanner
-        image="/images/centre/centre-1.png"
+        image="/images/centre/centre-1.jpg"
         imageAlt="Hone ST Solutions Brochures"
         label="Official Downloads"
         labelColor="orange"
@@ -82,7 +84,7 @@ export default function BrochurePage() {
                       src={b.coverImage}
                       alt={b.coverAlt}
                       fill
-                      priority
+                      preload
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
@@ -90,7 +92,7 @@ export default function BrochurePage() {
                     <span
                       className={`absolute top-5 left-5 px-3.5 py-1 rounded-full text-xs font-display font-extrabold uppercase tracking-wider ${
                         isOrange
-                          ? 'bg-[#e16922] text-white'
+                          ? 'bg-action-orange text-white'
                           : 'bg-[#28c2ff] text-slate-950'
                       }`}
                     >
@@ -119,7 +121,7 @@ export default function BrochurePage() {
                         >
                           <CheckCircle2
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                              isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                             }`}
                             aria-hidden="true"
                           />
@@ -144,8 +146,8 @@ export default function BrochurePage() {
                       href={b.exploreHref}
                       className={`inline-flex items-center gap-1.5 text-xs font-display font-extrabold uppercase tracking-wider transition-colors ${
                         isOrange
-                          ? 'text-[#e16922] hover:text-[#b85016]'
-                          : 'text-[#0284c7] hover:text-[#0369a1]'
+                          ? 'text-ink-orange hover:text-action-orange-hover'
+                          : 'text-ink-cyan hover:text-[#0369a1]'
                       }`}
                     >
                       <span>{b.exploreLabel}</span>

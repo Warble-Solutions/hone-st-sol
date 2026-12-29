@@ -14,7 +14,8 @@ import {
   CaseStudyDeliverablesAndOutcomes,
 } from '@/components/CaseStudyExpandableBreakdown';
 import ContactForm from '@/components/ContactForm';
-import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
+import { getDigitalSiteUrl } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -31,13 +32,14 @@ export async function generateMetadata({
   const cs = getDigitalCaseStudyBySlug(slug);
   if (!cs) return { title: 'Case Study Not Found' };
 
-  return {
+  return pageMetadata({
+    site: 'digital',
     title: cs.title,
     description: cs.objective,
-    alternates: {
-      canonical: `${DIGITAL_SITE_ORIGIN}/case-studies/${cs.slug}`,
-    },
-  };
+    path: `/case-studies/${cs.slug}`,
+    type: 'article',
+    image: { url: cs.coverImage, alt: cs.title },
+  });
 }
 
 export default async function DigitalCaseStudyDetailPage({
@@ -73,7 +75,7 @@ export default async function DigitalCaseStudyDetailPage({
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 rounded-2xl bg-slate-50 border border-slate-200/90 p-5">
           {cs.metrics.map((m, i) => (
             <div key={m.label} className={i > 0 ? 'pt-3 sm:pt-0 sm:pl-6' : 'pb-3 sm:pb-0 sm:pr-6'}>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-slate-500 block">
                 {m.label}
               </span>
               <strong className="text-base sm:text-lg font-display font-black text-slate-950 mt-0.5 block">
@@ -103,7 +105,7 @@ export default async function DigitalCaseStudyDetailPage({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5">
-              <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
+              <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
                 {cs.sector}
               </span>
               <p className="text-sm font-display font-bold text-white leading-snug mt-0.5">
@@ -122,7 +124,7 @@ export default async function DigitalCaseStudyDetailPage({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/80 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5">
-              <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+              <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
                 Execution Visual
               </span>
               <p className="text-sm font-display font-bold text-white leading-snug mt-0.5">
@@ -153,7 +155,7 @@ export default async function DigitalCaseStudyDetailPage({
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/92 via-[#070B14]/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-white space-y-2">
-              <span className="text-[11px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+              <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
                 {cs.category}
               </span>
               <h3 className="text-xl font-display font-black leading-snug">
@@ -203,10 +205,10 @@ export default async function DigitalCaseStudyDetailPage({
                   />
                 </div>
                 <div className="p-5 space-y-1.5">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#e16922] block">
+                  <span className="text-[12px] font-extrabold uppercase tracking-wider text-ink-orange block">
                     {oc.category}
                   </span>
-                  <h4 className="text-sm font-display font-bold text-slate-950 group-hover:text-[#0284c7] leading-snug transition-colors">
+                  <h4 className="text-sm font-display font-bold text-slate-950 group-hover:text-ink-cyan leading-snug transition-colors">
                     {oc.title}
                   </h4>
                 </div>

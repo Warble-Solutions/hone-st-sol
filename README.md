@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hone ST Solutions website
 
-## Getting Started
+One Next.js app that serves two sites:
 
-First, run the development server:
+| Site | Production host | Code |
+| --- | --- | --- |
+| Main | `honestsol.com` | `src/app/(main)` |
+| Digital Solutions | `digital.honestsol.com` | `src/app/(digital)/digital` |
+
+`src/proxy.ts` picks the site from the host name. On `digital.*` hosts, `/contact` serves the `/digital/contact` page, and main-only pages such as `/brochure` redirect to the main site.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Main site: http://localhost:3000
+- Digital site: http://digital.localhost:3000 or http://localhost:3000/digital
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Settings
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in the values.
 
-## Learn More
+- `NEXT_PUBLIC_MAIN_SITE_URL` and `NEXT_PUBLIC_DIGITAL_SITE_URL` control links between the two sites. Set both in production, then rebuild, because they are read at build time.
+- The Supabase and Resend keys are needed to save and email bookings and enquiries. Run `supabase/schema.sql` once to create the tables.
 
-To learn more about Next.js, take a look at the following resources:
+## Where content lives
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Content | File |
+| --- | --- |
+| Phone, email, address, social links | `src/lib/site-config.ts` |
+| Programs, timings, prices | `src/data/programs.ts` |
+| Blog articles | `src/data/blogs.ts` |
+| Testimonials | `src/data/testimonials.ts` |
+| Digital services and case studies | `src/data/digital-services.ts` |
+| Page titles, canonical URLs, social previews | `src/lib/seo.ts` and each page's `metadata` |
+| Accessible brand colours | `@theme` block in `src/app/globals.css` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Checks
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```

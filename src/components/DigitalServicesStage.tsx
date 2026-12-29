@@ -101,8 +101,8 @@ export default function DigitalServicesStage() {
                         className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                           selected
                             ? svcOrange
-                              ? 'bg-[#e16922] text-white shadow-sm'
-                              : 'bg-[#0284c7] text-white shadow-sm'
+                              ? 'bg-action-orange text-white shadow-sm'
+                              : 'bg-action-cyan text-white shadow-sm'
                             : 'bg-slate-100 text-slate-500'
                         }`}
                       >
@@ -122,8 +122,8 @@ export default function DigitalServicesStage() {
                             className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                               selected
                                 ? svcOrange
-                                  ? 'text-[#e16922] translate-x-0.5'
-                                  : 'text-[#0284c7] translate-x-0.5'
+                                  ? 'text-ink-orange translate-x-0.5'
+                                  : 'text-ink-cyan translate-x-0.5'
                                 : 'text-slate-300'
                             }`}
                             aria-hidden="true"
@@ -155,7 +155,7 @@ export default function DigitalServicesStage() {
                 alt={active.title}
                 fill
                 sizes="58vw"
-                priority={activeIdx === 0}
+                preload={activeIdx === 0}
                 className="object-cover swap-fade"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/35 to-transparent" />
@@ -188,7 +188,7 @@ export default function DigitalServicesStage() {
                     >
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 ${
-                          isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                          isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                         }`}
                         aria-hidden="true"
                       />
@@ -204,8 +204,8 @@ export default function DigitalServicesStage() {
               <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3 h-[76px] flex flex-col justify-center overflow-hidden">
                 <div key={`${active.slug}-${activeCap.title}`} className="swap-fade space-y-0.5">
                   <span
-                    className={`text-[11px] font-display font-extrabold uppercase tracking-wider block ${
-                      isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                    className={`text-[12px] font-display font-extrabold uppercase tracking-wider block ${
+                      isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                     }`}
                   >
                     {activeCap.title}
@@ -223,8 +223,8 @@ export default function DigitalServicesStage() {
                 href={getDigitalSiteUrl(`/${active.slug}`)}
                 className={`btn-press inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-display font-bold text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                   isOrange
-                    ? 'bg-[#e16922] hover:bg-[#c95919] focus-visible:ring-[#e16922]'
-                    : 'bg-[#0284c7] hover:bg-[#0369a1] focus-visible:ring-[#0284c7]'
+                    ? 'bg-action-orange hover:bg-action-orange-hover focus-visible:ring-[#e16922]'
+                    : 'bg-action-cyan hover:bg-[#0369a1] focus-visible:ring-[#0284c7]'
                 }`}
               >
                 <span>Explore {active.shortTitle}</span>
@@ -263,8 +263,8 @@ export default function DigitalServicesStage() {
                   className={`btn-press px-3.5 py-3 rounded-xl border text-left flex items-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] ${
                     selected
                       ? svcOrange
-                        ? 'bg-[#e16922] border-[#e16922] text-white'
-                        : 'bg-[#0284c7] border-[#0284c7] text-white'
+                        ? 'bg-action-orange border-[#e16922] text-white'
+                        : 'bg-action-cyan border-[#0284c7] text-white'
                       : 'bg-white border-slate-200 text-slate-800'
                   }`}
                 >
@@ -315,7 +315,7 @@ export default function DigitalServicesStage() {
                     >
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 ${
-                          isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                          isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                         }`}
                         aria-hidden="true"
                       />
@@ -328,8 +328,8 @@ export default function DigitalServicesStage() {
               <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-3 min-h-[82px] flex flex-col justify-center">
                 <div key={`${active.slug}-m-${activeCap.title}`} className="swap-fade space-y-0.5">
                   <span
-                    className={`text-[10px] font-display font-extrabold uppercase tracking-wider block ${
-                      isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                    className={`text-[12px] font-display font-extrabold uppercase tracking-wider block ${
+                      isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                     }`}
                   >
                     {activeCap.title}
@@ -344,7 +344,7 @@ export default function DigitalServicesStage() {
                 <Link
                   href={getDigitalSiteUrl(`/${active.slug}`)}
                   className={`btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-white font-display font-bold text-sm ${
-                    isOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
+                    isOrange ? 'bg-action-orange' : 'bg-action-cyan'
                   }`}
                 >
                   <span>Explore {active.shortTitle}</span>

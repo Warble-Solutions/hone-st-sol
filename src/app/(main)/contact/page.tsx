@@ -5,18 +5,20 @@ import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact Us',
   description:
     'Get in touch with Hone ST Solutions at Titanium Business Park, Makarba, Ahmedabad. Call +91 98240 04696 / +91 96240 04696 or email support@honestsol.com.',
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
       <CinematicBanner
-        image="/images/centre/centre-2.png"
+        image="/images/centre/centre-2.jpg"
         imageAlt="Contact Hone ST Solutions Ahmedabad"
         label="Ahmedabad · India"
         labelColor="orange"
@@ -35,22 +37,22 @@ export default function ContactPage() {
               </h2>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#fef4ee] text-[#e16922] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#fef4ee] text-ink-orange flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                     Mobile Numbers
                   </p>
                   <a
                     href={SITE_CONFIG.contact.phonesHref[0]}
-                    className="block text-base font-display font-bold text-slate-900 hover:text-[#e16922] transition-colors mt-0.5"
+                    className="block text-base font-display font-bold text-slate-900 hover:text-ink-orange transition-colors mt-0.5"
                   >
                     {SITE_CONFIG.contact.phones[0]}
                   </a>
                   <a
                     href={SITE_CONFIG.contact.phonesHref[1]}
-                    className="block text-base font-display font-bold text-slate-900 hover:text-[#e16922] transition-colors"
+                    className="block text-base font-display font-bold text-slate-900 hover:text-ink-orange transition-colors"
                   >
                     {SITE_CONFIG.contact.phones[1]}
                   </a>
@@ -58,16 +60,16 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#eefaff] text-[#0284c7] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#eefaff] text-ink-cyan flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                     Email Address
                   </p>
                   <a
                     href={SITE_CONFIG.contact.emailHref}
-                    className="block text-base font-display font-bold text-slate-900 hover:text-[#0284c7] transition-colors mt-0.5"
+                    className="block text-base font-display font-bold text-slate-900 hover:text-ink-cyan transition-colors mt-0.5"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
@@ -75,11 +77,11 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#fef4ee] text-[#e16922] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#fef4ee] text-ink-orange flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                     Office &amp; State-of-the-Art Training Centre
                   </p>
                   <p className="text-sm text-slate-700 leading-relaxed mt-0.5 font-medium">
@@ -91,7 +93,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4 pt-4 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-xl bg-[#eefaff] text-[#0284c7] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#eefaff] text-ink-cyan flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div className="text-xs text-slate-600 space-y-1">
@@ -104,7 +106,7 @@ export default function ContactPage() {
 
             <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs bg-slate-900">
               <Image
-                src="/images/centre/centre-1.png"
+                src="/images/centre/centre-1.jpg"
                 alt="Hone ST Solutions Training Centre at Titanium Business Park, Makarba, Ahmedabad"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -112,7 +114,7 @@ export default function ContactPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white space-y-0.5">
-                <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
+                <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-[#ff8c42] block">
                   Ahmedabad Training Centre
                 </span>
                 <p className="text-sm font-display font-bold">

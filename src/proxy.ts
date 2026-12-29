@@ -1,5 +1,25 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { MAIN_HOME_PATH, MAIN_SITE_ORIGIN } from '@/lib/site-config';
+
+// Pages that exist only on the main site. On a digital.* host they are sent to the
+// main site instead of being rewritten to a /digital/* page that does not exist.
+const MAIN_ONLY_SECTIONS = new Set([
+  'about',
+  'bhagavad-gita',
+  'blogs',
+  'brochure',
+  'business-consulting',
+  'cancellation-and-returns-policy',
+  'corporate-training',
+  'gallery',
+  'our-books',
+  'privacy-policy',
+  'programs',
+  'terms-and-conditions',
+  'testimonials',
+  'training-center',
+]);
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -21,8 +41,7 @@ export function proxy(request: NextRequest) {
   }
 
   const hostHeader = request.headers.get('host') || '';
-  const [hostnameRaw, port] = hostHeader.split(':');
-  const hostname = hostnameRaw.toLowerCase();
+  const hostname = hostHeader.split(':')[0].toLowerCase();
 
   const isDigitalHost =
     hostname === 'digital.honestsol.com' ||
@@ -36,9 +55,23 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(new URL(`${cleanPath}${search}`, request.url));
     }
 
+    if (pathname === MAIN_HOME_PATH || MAIN_ONLY_SECTIONS.has(pathname.split('/')[1])) {
+      const mainPath = pathname === MAIN_HOME_PATH ? '/' : pathname;
+      if (hostname === 'digital.localhost') {
+        // Next.js shortens a redirect to its own localhost origin to a relative path,
+        // which would loop here, so local development serves the main page in place.
+        return NextResponse.rewrite(new URL(`${mainPath}${search}`, request.url));
+      }
+      return NextResponse.redirect(`${MAIN_SITE_ORIGIN}${mainPath}${search}`);
+    }
+
     const rewriteUrl = request.nextUrl.clone();
     rewriteUrl.pathname = `/digital${pathname === '/' ? '' : pathname}`;
     return NextResponse.rewrite(rewriteUrl);
+  }
+
+  if (pathname === MAIN_HOME_PATH) {
+    return NextResponse.redirect(new URL(`/${search}`, request.url));
   }
 
   // Only redirect /digital/* away from the main host when NEXT_PUBLIC_DIGITAL_SITE_URL is explicitly configured

@@ -24,12 +24,14 @@ import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Bhagavad Gita YouTube Channel (@har_ghar_gita), Free Chanting & Books',
   description:
     'हर घर गीता: Learn daily Shrimad Bhagavad Gita shloka chanting and plain meaning on our @har_ghar_gita YouTube channel, alongside free Ahmedabad classes, corporate workshops, and authored books.',
-};
+  path: '/bhagavad-gita',
+});
 
 const researchStats = [
   { value: '87%', label: 'Indian Households Own a Copy', color: '#0284c7' },
@@ -188,7 +190,7 @@ export default function BhagavadGitaPage() {
                   <span className="text-xs font-extrabold uppercase tracking-widest text-[#ff8c42]">
                     Our Vision
                   </span>
-                  <h2 className="text-3xl sm:text-4xl font-display font-black">हर घर गीता</h2>
+                  <h2 lang="hi" className="text-3xl sm:text-4xl font-display font-black">हर घर गीता</h2>
                   <p className="text-xs sm:text-sm text-slate-200">
                     Making reading and chanting approachable for every household
                   </p>
@@ -207,7 +209,7 @@ export default function BhagavadGitaPage() {
                     >
                       {st.value}
                     </div>
-                    <div className="text-[11px] font-semibold text-slate-600 mt-1.5 leading-snug">
+                    <div className="text-[12px] font-semibold text-slate-600 mt-1.5 leading-snug">
                       {st.label}
                     </div>
                   </div>
@@ -236,7 +238,7 @@ export default function BhagavadGitaPage() {
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 ${
-                            isOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
+                            isOrange ? 'bg-action-orange' : 'bg-action-cyan'
                           }`}
                         >
                           <Icon className="w-4 h-4" />
@@ -288,7 +290,7 @@ export default function BhagavadGitaPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                   Free &bull; Children Batch
                 </span>
               </div>
@@ -301,15 +303,15 @@ export default function BhagavadGitaPage() {
                 </p>
                 <div className="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
                   <div className="flex items-center gap-2.5">
-                    <Users className="w-4 h-4 text-[#e16922] shrink-0" />
+                    <Users className="w-4 h-4 text-ink-orange shrink-0" />
                     <span>Age Group: Below 18 Years (Boys &amp; Girls)</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-[#0284c7] shrink-0" />
+                    <Clock className="w-4 h-4 text-ink-cyan shrink-0" />
                     <span>Timing: Every Sunday &bull; 11:00 AM – 12:00 PM</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-ink-orange shrink-0 mt-0.5" />
                     <span>{SITE_CONFIG.contact.addressLine1}, Makarba, Ahmedabad</span>
                   </div>
                 </div>
@@ -336,7 +338,7 @@ export default function BhagavadGitaPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                <span className="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                   Free &bull; Adults Batch
                 </span>
               </div>
@@ -349,15 +351,15 @@ export default function BhagavadGitaPage() {
                 </p>
                 <div className="space-y-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
                   <div className="flex items-center gap-2.5">
-                    <Users className="w-4 h-4 text-[#e16922] shrink-0" />
+                    <Users className="w-4 h-4 text-ink-orange shrink-0" />
                     <span>Age Group: 18 Years Onwards (No Prior Sanskrit Needed)</span>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-[#0284c7] shrink-0" />
+                    <Clock className="w-4 h-4 text-ink-cyan shrink-0" />
                     <span>Timing: Monday to Friday &bull; 3:00 PM – 4:00 PM</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-ink-orange shrink-0 mt-0.5" />
                     <span>{SITE_CONFIG.contact.addressLine1}, Makarba, Ahmedabad</span>
                   </div>
                 </div>
@@ -388,7 +390,7 @@ export default function BhagavadGitaPage() {
                 key={c.step}
                 className="p-6 rounded-2xl bg-white border border-slate-200/90 space-y-2.5 shadow-2xs"
               >
-                <span className="inline-block px-2.5 py-1 rounded-md bg-[#fef4ee] text-[#e16922] text-xs font-mono font-bold">
+                <span className="inline-block px-2.5 py-1 rounded-md bg-[#fef4ee] text-ink-orange text-xs font-mono font-bold">
                   Part {c.step}
                 </span>
                 <h4 className="text-lg font-display font-bold text-slate-950">{c.title}</h4>
@@ -400,7 +402,7 @@ export default function BhagavadGitaPage() {
 
         {/* 9 Benefits */}
         <div className="p-7 sm:p-9 rounded-3xl bg-[#fef4ee]/60 border border-[#e16922]/20 space-y-5">
-          <h3 className="text-sm sm:text-base font-display font-extrabold uppercase tracking-wider text-[#e16922] text-center">
+          <h3 className="text-sm sm:text-base font-display font-extrabold uppercase tracking-wider text-ink-orange text-center">
             9 Everyday Benefits of Bhagavad Gita Chanting
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -409,7 +411,7 @@ export default function BhagavadGitaPage() {
                 key={b}
                 className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white px-4 py-3 rounded-xl border border-slate-200/80 shadow-2xs"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#e16922] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-ink-orange shrink-0" />
                 <span>{b}</span>
               </div>
             ))}
@@ -457,7 +459,7 @@ export default function BhagavadGitaPage() {
                       className="object-cover"
                     />
                   </div>
-                  <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
+                  <p className="text-[12px] font-display font-bold text-slate-800 leading-snug">
                     A Story (English)
                   </p>
                 </div>
@@ -472,7 +474,7 @@ export default function BhagavadGitaPage() {
                       className="object-cover"
                     />
                   </div>
-                  <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
+                  <p className="text-[12px] font-display font-bold text-slate-800 leading-snug">
                     एक कहानी स्वरूप (Hindi)
                   </p>
                 </div>
@@ -487,7 +489,7 @@ export default function BhagavadGitaPage() {
                       className="object-cover"
                     />
                   </div>
-                  <p className="text-[11px] font-display font-bold text-slate-800 leading-snug">
+                  <p className="text-[12px] font-display font-bold text-slate-800 leading-snug">
                     Corporate Gita · 1st Ed.
                   </p>
                 </div>
@@ -502,7 +504,7 @@ export default function BhagavadGitaPage() {
                       className="object-cover"
                     />
                   </div>
-                  <p className="text-[11px] font-display font-bold text-[#e16922] leading-snug">
+                  <p className="text-[12px] font-display font-bold text-ink-orange leading-snug">
                     Corporate Gita · 2nd Ed.
                   </p>
                 </div>
@@ -525,7 +527,7 @@ export default function BhagavadGitaPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 space-y-2">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#e16922] text-white text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-block px-3 py-1 rounded-full bg-action-orange text-white text-[12px] font-bold uppercase tracking-wider">
                 Conducted at 75+ Organizations
               </span>
               <p className="text-xs text-slate-200 leading-relaxed">

@@ -1,11 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Terms and Conditions',
   description: 'Terms and Conditions of Hone ST Solutions (honestsol.com).',
-};
+  path: '/terms-and-conditions',
+});
 
 export default function TermsAndConditionsPage() {
   return (

@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import OpenProposalButton from './OpenProposalButton';
+import { useSlideAutoplay } from '@/hooks/useSlideAutoplay';
 
 const DIGITAL_SLIDES = [
   {
@@ -50,7 +51,6 @@ const DIGITAL_SLIDES = [
 
 export default function DigitalHeroBanner() {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   const goNext = useCallback(() => {
     setCurrent((prev) => (prev + 1) % DIGITAL_SLIDES.length);
@@ -60,19 +60,14 @@ export default function DigitalHeroBanner() {
     setCurrent((prev) => (prev - 1 + DIGITAL_SLIDES.length) % DIGITAL_SLIDES.length);
   };
 
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(goNext, 6000);
-    return () => clearInterval(timer);
-  }, [paused, goNext]);
+  const { playing, toggle, holdProps } = useSlideAutoplay(goNext, 6000);
 
   const slide = DIGITAL_SLIDES[current];
 
   return (
     <section
       className="relative w-full bg-[#070B14] text-white overflow-hidden h-[84svh] sm:h-[90svh] min-h-[620px] max-h-[960px] flex items-center justify-center py-28 sm:py-36"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      {...holdProps}
     >
       {/* Full-Bleed Crossfading Studio Photography */}
       <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
@@ -87,7 +82,7 @@ export default function DigitalHeroBanner() {
               src={s.image}
               alt={s.alt}
               fill
-              priority={idx === 0}
+              preload={idx === 0}
               sizes="100vw"
               className="object-cover object-center brightness-[0.76]"
             />
@@ -130,17 +125,30 @@ export default function DigitalHeroBanner() {
         </div>
       </div>
 
-      {/* Bottom Minimal Slide Dots */}
-      <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      {/* Slide Dots + Pause Control */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+          className="btn-press w-8 h-8 mr-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
+        >
+          {playing ? (
+            <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <Play className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
+        </button>
         {DIGITAL_SLIDES.map((s, idx) => (
           <button
             key={s.slug}
             type="button"
             onClick={() => setCurrent(idx)}
             aria-label={`Show ${s.titlePrefix} ${s.titleHighlight}`}
+            aria-current={idx === current}
             className={`h-1.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
               idx === current
-                ? 'w-9 bg-[#e16922]'
+                ? 'w-9 bg-action-orange'
                 : 'w-2.5 bg-white/35 hover:bg-white/60'
             }`}
           />

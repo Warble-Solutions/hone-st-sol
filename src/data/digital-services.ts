@@ -59,7 +59,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       { src: '/images/digital-work/svc-ai-desk.jpg', label: 'Approval Rules & Human Handoff' },
     ],
     enquiryImage: {
-      src: '/images/centre/centre-4.png',
+      src: '/images/centre/centre-4.jpg',
       alt: 'Hone ST Solutions Ahmedabad consulting and operations space',
     },
     overviewTitle: 'Cut Manual Work Without Losing Control',
@@ -459,7 +459,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       { src: '/images/curated/business-strategy.jpg', label: 'Direct Ahmedabad Product Delivery' },
     ],
     enquiryImage: {
-      src: '/images/centre/centre-7.png',
+      src: '/images/centre/centre-7.jpg',
       alt: 'Hone ST project scoping and client workshop session',
     },
     overviewTitle: 'Fast Platforms Built Around Real Ops',
@@ -659,7 +659,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       { src: '/images/gallery/corporate-handbook-session.jpg', label: 'SOPs & Handbooks Digitized for Staff' },
     ],
     enquiryImage: {
-      src: '/images/centre/centre-2.png',
+      src: '/images/centre/centre-2.jpg',
       alt: 'Hone ST Ahmedabad Training Centre learning hall',
     },
     overviewTitle: 'Interactive Training Teams Actually Finish',
@@ -1055,7 +1055,7 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     title: 'Multi-Vertical Web Platform & Automated Booking Flow for Consulting & Training',
     category: 'Web Software & Automation',
     sector: 'Consulting & Corporate Training',
-    coverImage: '/images/centre/centre-1.png',
+    coverImage: '/images/centre/centre-1.jpg',
     secondaryImage: '/images/digital-work/digital-craft-strategy.jpg',
     secondaryCaption: 'Workflow Mapping & Automated Enquiry Routing',
     accent: '#e16922',

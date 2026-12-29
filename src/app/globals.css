@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Accessible brand shades: at least 4.5:1 with white text or on light surfaces */
+@theme {
+  --color-action-orange: #c2540f;
+  --color-action-orange-hover: #a8440d;
+  --color-ink-orange: #b84e12;
+  --color-action-cyan: #0275b1;
+  --color-ink-cyan: #0275b1;
+}
+
 @layer base {
   :root {
     --font-display: var(--font-display), 'Outfit', sans-serif;
@@ -74,6 +83,11 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
+/* Letter-spacing breaks the joined headline stroke of Devanagari text */
+:lang(hi) {
+  letter-spacing: normal;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
@@ -106,8 +120,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-marquee {
-    animation-duration: 180s;
+    animation-play-state: paused;
   }
 }
 
@@ -135,7 +152,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #e16922;
+  color: var(--color-ink-orange);
 }
 .eyebrow-orange::before {
   content: '';
@@ -155,7 +172,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #0284c7;
+  color: var(--color-ink-cyan);
 }
 .eyebrow-cyan::before {
   content: '';

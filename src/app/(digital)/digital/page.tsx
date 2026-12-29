@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Phone, Mail } from 'lucide-react';
@@ -12,6 +13,7 @@ import OpenProposalButton from '@/components/OpenProposalButton';
 import BrochureDownloadButton from '@/components/BrochureDownloadButton';
 import ContactForm from '@/components/ContactForm';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 import { DIGITAL_CASE_STUDIES } from '@/data/digital-services';
 
 const digitalFaqs = [
@@ -32,6 +34,13 @@ const digitalFaqs = [
     a: 'We handle full instructional design, interactive e-learning course development, hands-on practice simulations, English and regional Indian language localization, LMS-ready delivery, and digital handbook conversion.',
   },
 ];
+
+export const metadata: Metadata = pageMetadata({
+  site: 'digital',
+  description:
+    'Practical digital solutions by Hone ST Solutions: AI Agents & Workflow Automation, SEO/AEO/GEO Search Visibility, Web, App & Custom Software, and Interactive LMS & Content Digitization.',
+  path: '/',
+});
 
 export default function DigitalHomePage() {
   const [featuredCase, ...otherCases] = DIGITAL_CASE_STUDIES;
@@ -57,7 +66,7 @@ export default function DigitalHomePage() {
                   See Every Digital Practice in Action
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Click through real client outcomes across automated WhatsApp workflows, Google and AI search citations, custom operations portals, and multilingual LMS courses
+                  Click through sample previews of automated WhatsApp workflows, Google and AI search citations, custom operations portals, and multilingual LMS courses
                 </p>
               </div>
 
@@ -156,7 +165,7 @@ export default function DigitalHomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/90 via-[#070B14]/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 space-y-0.5">
                   <span
-                    className="text-[10px] font-display font-extrabold uppercase tracking-wider block"
+                    className="text-[12px] font-display font-extrabold uppercase tracking-wider block"
                     style={{ color: item.accent }}
                   >
                     {item.tag}
@@ -218,7 +227,7 @@ export default function DigitalHomePage() {
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090F1D] via-[#090F1D]/20 to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070B14]/85 border border-white/15 text-[11px] font-semibold text-[#28c2ff]">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070B14]/85 border border-white/15 text-[12px] font-semibold text-[#28c2ff]">
                     {featuredCase.category}
                   </span>
                 </div>
@@ -265,7 +274,7 @@ export default function DigitalHomePage() {
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="text-[11px] font-display font-extrabold uppercase tracking-wider"
+                        className="text-[12px] font-display font-extrabold uppercase tracking-wider"
                         style={{ color: cs.accent === '#e16922' ? '#ff8c42' : '#28c2ff' }}
                       >
                         {cs.category}

@@ -61,7 +61,7 @@ export default function FAQAccordion({
                   <ArrowRight
                     className={`w-4 h-4 shrink-0 transition-[transform,color] duration-150 ${
                       isSelected
-                        ? 'text-[#0284c7] translate-x-0.5'
+                        ? 'text-ink-cyan translate-x-0.5'
                         : 'text-slate-300'
                     }`}
                     aria-hidden="true"
@@ -89,7 +89,7 @@ export default function FAQAccordion({
                         : 'opacity-0 invisible pointer-events-none select-none'
                     }`}
                   >
-                    <div className="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-wider text-[#0284c7]">
+                    <div className="inline-flex items-center gap-2 text-xs font-display font-extrabold uppercase tracking-wider text-ink-cyan">
                       <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Answer</span>
                     </div>

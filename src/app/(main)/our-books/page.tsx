@@ -12,12 +12,14 @@ import {
 import { YouTubeIcon } from '@/components/SocialIcons';
 import CinematicBanner from '@/components/CinematicBanner';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Our Books | Bhagavad Gita – A Story & The Corporate Bhagavad Gita',
   description:
     'Explore books by Mr Prasun Kundu: "Bhagavad Gita – A Story" (English & Hindi) and "The Corporate Bhagavad Gita – Discover the Arjuna in You" (1st & 2nd Editions). 50% of proceeds support education for girls and underprivileged children.',
-};
+  path: '/our-books',
+});
 
 const readerReviews = [
   {
@@ -84,7 +86,7 @@ export default function OurBooksPage() {
     <div className="bg-[#f8fafc] min-h-screen">
       {/* 1. Full-Bleed Cinematic Banner */}
       <CinematicBanner
-        image="/images/books/launch-ama-stage.jpg"
+        image="/images/gallery/workshop-5.jpeg"
         imageAlt="Hone ST Solutions published Bhagavad Gita books"
         label="Our Books"
         labelColor="orange"
@@ -103,7 +105,7 @@ export default function OurBooksPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <h2 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-[1.1]">
-                Bhagavad Gita – A Story &amp; <span className="text-[#e16922]">एक कहानी स्वरूप</span>
+                Bhagavad Gita – A Story &amp; <span className="text-ink-orange">एक कहानी स्वरूप</span>
               </h2>
 
               <p className="text-base text-slate-600 leading-relaxed">
@@ -118,7 +120,7 @@ export default function OurBooksPage() {
               <div className="pt-1 flex flex-wrap gap-3">
                 <Link
                   href="/contact?program=Order%20Book%3A%20Bhagavad%20Gita%20-%20A%20Story"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm transition-colors"
                 >
                   <span>Order a Copy</span>
                   <ArrowRight className="w-4 h-4" />
@@ -141,7 +143,7 @@ export default function OurBooksPage() {
                   src="/images/books/bhagavad-gita-story-en.png"
                   alt="Bhagavad Gita – A Story (English)"
                   fill
-                  priority
+                  preload
                   sizes="176px"
                   className="object-cover"
                 />
@@ -151,7 +153,7 @@ export default function OurBooksPage() {
                   src="/images/books/bhagavad-gita-story-hi.png"
                   alt="भगवद् गीता – एक कहानी स्वरूप (Hindi)"
                   fill
-                  priority
+                  preload
                   sizes="176px"
                   className="object-cover"
                 />
@@ -169,7 +171,7 @@ export default function OurBooksPage() {
               <Image src={SITE_CONFIG.founders.prasun.portrait} alt="Prasun Kundu" fill sizes="80px" className="object-cover object-top" />
             </div>
             <div className="space-y-1">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#e16922]">Author&rsquo;s Note</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-ink-orange">Author&rsquo;s Note</span>
               <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-950">Prasun Kundu</h2>
               <p className="text-xs font-semibold text-slate-500">Founder &bull; Findings from 1,000+ conversations</p>
             </div>
@@ -225,7 +227,7 @@ export default function OurBooksPage() {
                 <div className="pt-1">
                   <Link
                     href="/contact?program=Order%20Book%3A%20The%20Corporate%20Bhagavad%20Gita%20First%20Edition"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-action-cyan hover:bg-[#0369a1] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
                   >
                     <span>Order First Edition</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -258,7 +260,7 @@ export default function OurBooksPage() {
                     href="https://www.amazon.in/Corporate-Bhagavad-Prasun-Kundu-Second/dp/8168596676"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-xs uppercase tracking-wider transition-colors"
                   >
                     <span>Buy on Amazon</span>
                     <ExternalLink className="w-3.5 h-3.5" />

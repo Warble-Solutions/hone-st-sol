@@ -126,7 +126,7 @@ export default function VideoWisdomClient({
                   </div>
                 </div>
                 {vid.publishedAt && (
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/80 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 backdrop-blur-sm">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-950/80 text-white text-[12px] font-semibold inline-flex items-center gap-1.5 backdrop-blur-sm">
                     <Calendar className="w-3 h-3 text-[#28c2ff]" />
                     {formatDate(vid.publishedAt)}
                   </span>
@@ -139,7 +139,7 @@ export default function VideoWisdomClient({
                   onClick={() => setActiveVideo(vid)}
                   className="text-left cursor-pointer"
                 >
-                  <h3 className="text-base font-display font-bold text-slate-950 group-hover:text-[#e16922] transition-colors leading-snug line-clamp-2">
+                  <h3 className="text-base font-display font-bold text-slate-950 group-hover:text-ink-orange transition-colors leading-snug line-clamp-2">
                     {vid.title}
                   </h3>
                 </button>
@@ -147,7 +147,7 @@ export default function VideoWisdomClient({
                   <button
                     type="button"
                     onClick={() => setActiveVideo(vid)}
-                    className="text-xs font-bold text-[#0284c7] hover:text-[#e16922] transition-colors cursor-pointer"
+                    className="text-xs font-bold text-ink-cyan hover:text-ink-orange transition-colors cursor-pointer"
                   >
                     Play Preview &rarr;
                   </button>
@@ -232,7 +232,7 @@ export default function VideoWisdomClient({
           <div className="w-full max-w-4xl bg-slate-900 rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
             <div className="px-6 py-4 flex items-center justify-between gap-4 border-b border-white/10">
               <div className="min-w-0">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#28c2ff] block">
+                <span className="text-[12px] font-bold uppercase tracking-wider text-[#28c2ff] block">
                   @har_ghar_gita &bull; {formatDate(activeVideo.publishedAt)}
                 </span>
                 <h3 className="text-sm sm:text-base font-display font-bold text-white truncate">

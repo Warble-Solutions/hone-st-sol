@@ -26,10 +26,10 @@ const galleryItems: GalleryItem[] = [
   { src: '/images/gallery/nutan-bank-cohort.jpg', caption: 'Leadership training cohort at Nutan Nagarik Sahakari Bank', category: 'Corporate Workshops' },
   { src: '/images/gallery/reliance-workshop-cohort.jpg', caption: 'Corporate workshop cohort with Mr Prasun Kundu and Mrs Sandhya Kundu', category: 'Corporate Workshops' },
   { src: '/images/gallery/live-session-02.jpg', caption: 'Professionals attending an interactive workshop in Makarba', category: 'Corporate Workshops' },
-  { src: '/images/centre/centre-1.png', caption: '75" Interactive Smart Board and classroom seating at Titanium Business Park', category: 'Training Centre' },
-  { src: '/images/centre/centre-2.png', caption: '25+ ergonomic writing-pad chairs and Sanskrit Shloka wall', category: 'Training Centre' },
-  { src: '/images/centre/centre-4.png', caption: 'Wall of Fame and acoustic wood-slat interiors', category: 'Training Centre' },
-  { src: '/images/centre/centre-7.png', caption: 'Bright, air-conditioned seminar setup for corporate batches', category: 'Training Centre' },
+  { src: '/images/centre/centre-1.jpg', caption: '75" Interactive Smart Board and classroom seating at Titanium Business Park', category: 'Training Centre' },
+  { src: '/images/centre/centre-2.jpg', caption: '25+ ergonomic writing-pad chairs and Sanskrit Shloka wall', category: 'Training Centre' },
+  { src: '/images/centre/centre-4.jpg', caption: 'Wall of Fame and acoustic wood-slat interiors', category: 'Training Centre' },
+  { src: '/images/centre/centre-7.jpg', caption: 'Bright, air-conditioned seminar setup for corporate batches', category: 'Training Centre' },
 ];
 
 const filters = ['All', 'Bhagavad Gita', 'Corporate Workshops', 'Training Centre'] as const;
@@ -75,7 +75,7 @@ export default function GalleryPage() {
                 onClick={() => setActiveFilter(f)}
                 className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold border transition-all cursor-pointer ${
                   activeFilter === f
-                    ? 'bg-[#e16922] text-white border-[#e16922]'
+                    ? 'bg-action-orange text-white border-[#e16922]'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -103,7 +103,7 @@ export default function GalleryPage() {
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-              <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-white/95 text-[11px] font-bold text-[#e16922]">
+              <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-white/95 text-[12px] font-bold text-ink-orange">
                 {item.category}
               </span>
               <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/90 text-slate-800 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

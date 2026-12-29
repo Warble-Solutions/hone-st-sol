@@ -25,19 +25,19 @@ export function CaseStudyNarrativeCards({
   const items = [
     {
       label: 'Client Objective',
-      color: '#e16922',
+      color: 'var(--color-ink-orange)',
       headline: objectiveHeadline,
       detail: objective,
     },
     {
       label: 'Key Challenge',
-      color: '#0284c7',
+      color: 'var(--color-ink-cyan)',
       headline: challengeHeadline,
       detail: challenge,
     },
     {
       label: 'Our Execution',
-      color: '#059669',
+      color: '#047857',
       headline: solutionHeadline,
       detail: solutionSummary,
     },
@@ -51,7 +51,7 @@ export function CaseStudyNarrativeCards({
         <h2 className="text-xl sm:text-2xl font-display font-black text-slate-950">
           Engagement Summary
         </h2>
-        <span className="text-xs font-medium text-slate-400">
+        <span className="text-xs font-medium text-slate-500">
           Select a stage to read details
         </span>
       </div>
@@ -79,7 +79,7 @@ export function CaseStudyNarrativeCards({
             >
               <div className="space-y-1.5 min-w-0">
                 <span
-                  className="text-[11px] font-display font-extrabold uppercase tracking-wider block"
+                  className="text-[12px] font-display font-extrabold uppercase tracking-wider block"
                   style={{ color: item.color }}
                 >
                   {item.label}
@@ -106,7 +106,7 @@ export function CaseStudyNarrativeCards({
       >
         <div key={active.label} className="swap-fade space-y-1.5">
           <span
-            className="text-[11px] font-display font-extrabold uppercase tracking-wider block"
+            className="text-[12px] font-display font-extrabold uppercase tracking-wider block"
             style={{ color: active.color }}
           >
             {active.label} &bull; {active.headline}
@@ -146,7 +146,7 @@ export function CaseStudyDeliverablesAndOutcomes({
             <h2 className="text-xl font-display font-black text-slate-950">
               What We Delivered
             </h2>
-            <span className="text-[11px] font-medium text-slate-400">
+            <span className="text-[12px] font-medium text-slate-500">
               Select to inspect
             </span>
           </div>
@@ -168,7 +168,7 @@ export function CaseStudyDeliverablesAndOutcomes({
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <CheckCircle2
-                        className="w-4 h-4 text-[#0284c7] shrink-0"
+                        className="w-4 h-4 text-ink-cyan shrink-0"
                         aria-hidden="true"
                       />
                       <span className="text-sm font-display font-bold truncate">
@@ -177,7 +177,7 @@ export function CaseStudyDeliverablesAndOutcomes({
                     </span>
                     <ArrowRight
                       className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
-                        selected ? 'text-[#0284c7] translate-x-0.5' : 'text-slate-300'
+                        selected ? 'text-ink-cyan translate-x-0.5' : 'text-slate-300'
                       }`}
                       aria-hidden="true"
                     />
@@ -191,7 +191,7 @@ export function CaseStudyDeliverablesAndOutcomes({
         {/* Fixed-Height Detail Box (Zero Shift) */}
         <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3.5 min-h-[82px] flex flex-col justify-center">
           <div key={activeDeliverable.title} className="swap-fade space-y-0.5">
-            <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#0284c7] block">
+            <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-ink-cyan block">
               {activeDeliverable.title}
             </span>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -208,7 +208,7 @@ export function CaseStudyDeliverablesAndOutcomes({
             <h2 className="text-xl font-display font-black text-white">
               Key Outcomes
             </h2>
-            <span className="text-[11px] font-medium text-slate-400">
+            <span className="text-[12px] font-medium text-slate-500">
               Select to inspect
             </span>
           </div>
@@ -254,7 +254,7 @@ export function CaseStudyDeliverablesAndOutcomes({
           {/* Fixed-Height Dark Detail Box (Zero Shift) */}
           <div className="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3.5 min-h-[82px] flex flex-col justify-center">
             <div key={activeOutcome.title} className="swap-fade space-y-0.5">
-              <span className="text-[10px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+              <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
                 {activeOutcome.title}
               </span>
               <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">

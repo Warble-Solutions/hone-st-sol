@@ -31,12 +31,14 @@ import CinematicBanner from '@/components/CinematicBanner';
 import ClientTicker from '@/components/ClientTicker';
 import FAQAccordion from '@/components/FAQAccordion';
 import OtherServicesSection from '@/components/OtherServicesSection';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Business Consulting | From Start Up to Scale Up',
   description:
     'Business Consulting Services by Hone ST Solutions for startups, SMEs, and enterprises (INR 50 Cr. to INR 500 Cr.) covering Strategic Planning, RTM/GTM Execution, Operations, and Team Development.',
-};
+  path: '/business-consulting',
+});
 
 const consultingPillars = [
   {
@@ -184,14 +186,14 @@ export default function BusinessConsultingPage() {
             {/* Stage A: Start Up */}
             <div className="rounded-xl bg-white/5 border border-white/10 p-4 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-amber-300">
                   Stage 1 &bull; Founder-Driven Start Up
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[12px] font-bold">
                   Informal Habits
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-300 font-medium">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[12px] text-slate-300 font-medium">
                 <div className="px-2.5 py-2 rounded-lg bg-white/5 border border-white/5 text-center">
                   Daily Firefighting
                 </div>
@@ -220,7 +222,7 @@ export default function BusinessConsultingPage() {
                     key={node.code}
                     className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800"
                   >
-                    <span className="w-6 h-6 rounded-md bg-[#e16922] text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-md bg-action-orange text-white font-mono font-bold text-[12px] flex items-center justify-center shrink-0">
                       {node.code}
                     </span>
                     <span className="text-xs font-semibold text-slate-100">{node.label}</span>
@@ -228,7 +230,7 @@ export default function BusinessConsultingPage() {
                 ))}
               </div>
               <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-900 border border-[#0284c7]/50">
-                <span className="w-6 h-6 rounded-md bg-[#0284c7] text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-md bg-action-cyan text-white font-mono font-bold text-[12px] flex items-center justify-center shrink-0">
                   05
                 </span>
                 <span className="text-xs font-semibold text-slate-100">
@@ -240,14 +242,14 @@ export default function BusinessConsultingPage() {
             {/* Stage B: Scale Up */}
             <div className="rounded-xl bg-gradient-to-r from-[#e16922]/20 to-[#0284c7]/20 border border-[#28c2ff]/30 p-4 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#28c2ff]">
+                <span className="text-[12px] font-mono font-bold uppercase tracking-wider text-[#28c2ff]">
                   Stage 2 &bull; Process-Driven Scale Up
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#e16922] text-white text-[10px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-action-orange text-white text-[12px] font-bold">
                   INR 50 Cr – 500 Cr
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-white font-semibold">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[12px] text-white font-semibold">
                 <div className="px-2.5 py-2 rounded-lg bg-slate-950/60 border border-white/10 text-center">
                   Clean Data Reviews
                 </div>
@@ -275,7 +277,7 @@ export default function BusinessConsultingPage() {
                   key={item}
                   className="flex items-start gap-3 text-sm sm:text-base font-semibold text-slate-800"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-[#0284c7] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-ink-cyan shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -309,7 +311,7 @@ export default function BusinessConsultingPage() {
                   <div className="space-y-4">
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center text-white ${
-                        isOrange ? 'bg-[#e16922]' : 'bg-[#0284c7]'
+                        isOrange ? 'bg-action-orange' : 'bg-action-cyan'
                       }`}
                     >
                       <Icon className="w-6 h-6" />
@@ -325,7 +327,7 @@ export default function BusinessConsultingPage() {
                       <li key={d} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
                         <CheckCircle2
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                            isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                           }`}
                         />
                         <span>{d}</span>
@@ -339,7 +341,7 @@ export default function BusinessConsultingPage() {
             {/* 6th Card */}
             <div className="bg-slate-900 text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 shadow-lg">
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-[#e16922] flex items-center justify-center text-white">
+                <div className="w-12 h-12 rounded-xl bg-action-orange flex items-center justify-center text-white">
                   <Award className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-extrabold uppercase tracking-widest text-[#28c2ff] block">
@@ -378,7 +380,7 @@ export default function BusinessConsultingPage() {
                   key={st.step}
                   className="p-6 rounded-2xl bg-white border border-slate-200/90 space-y-2.5 shadow-2xs"
                 >
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#e16922]">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-orange">
                     Stage {st.step}
                   </span>
                   <h3 className="text-lg font-display font-black text-slate-950">{st.title}</h3>
@@ -427,7 +429,7 @@ export default function BusinessConsultingPage() {
                 >
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                      i % 2 === 0 ? 'bg-[#fef4ee] text-[#e16922]' : 'bg-[#eefaff] text-[#0284c7]'
+                      i % 2 === 0 ? 'bg-[#fef4ee] text-ink-orange' : 'bg-[#eefaff] text-ink-cyan'
                     }`}
                   >
                     <Icon className="w-5 h-5" />

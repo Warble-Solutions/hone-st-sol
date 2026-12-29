@@ -88,10 +88,10 @@ export function ExpandableOverviewAndProblems({
       {/* Zero-Shift Problems Solved: 2x2 Crisp Chips + Fixed-Height Detail Strip */}
       <div className="pt-5 border-t border-slate-200/90 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xs font-display font-extrabold uppercase tracking-wider text-[#0284c7]">
+          <h3 className="text-xs font-display font-extrabold uppercase tracking-wider text-ink-cyan">
             Problems Solved
           </h3>
-          <span className="text-[11px] font-medium text-slate-400">
+          <span className="text-[12px] font-medium text-slate-500">
             Select to inspect
           </span>
         </div>
@@ -130,8 +130,8 @@ export function ExpandableOverviewAndProblems({
         <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3.5 min-h-[104px] flex flex-col justify-center">
           <div key={activePain.title} className="swap-fade space-y-0.5">
             <span
-              className={`text-[10px] font-display font-extrabold uppercase tracking-wider block ${
-                isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+              className={`text-[12px] font-display font-extrabold uppercase tracking-wider block ${
+                isOrange ? 'text-ink-orange' : 'text-ink-cyan'
               }`}
             >
               {activePain.title}
@@ -157,7 +157,7 @@ export function ExpandableCapabilityCards({
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const active = capabilities[activeIdx] ?? capabilities[0];
-  const accentColor = activeIdx % 2 === 0 ? '#e16922' : '#0284c7';
+  const accentColor = activeIdx % 2 === 0 ? 'var(--color-ink-orange)' : 'var(--color-ink-cyan)';
 
   return (
     <div className="space-y-10">
@@ -240,7 +240,7 @@ export function ExpandableCapabilityCards({
           <div key={active.title} className="swap-fade space-y-5">
             <div className="space-y-2">
               <span
-                className="text-[11px] font-display font-extrabold uppercase tracking-wider block"
+                className="text-[12px] font-display font-extrabold uppercase tracking-wider block"
                 style={{ color: accentColor }}
               >
                 Module Details
@@ -316,7 +316,7 @@ export function ExpandableProcessSteps({
               }`}
             >
               <span
-                className="w-6 h-6 rounded-full border border-white/20 bg-[#0D1424] text-[10px] font-mono font-bold flex items-center justify-center shrink-0 tabular-nums"
+                className="w-6 h-6 rounded-full border border-white/20 bg-[#0D1424] text-[12px] font-mono font-bold flex items-center justify-center shrink-0 tabular-nums"
                 style={{ color: accent }}
               >
                 {st.step}
@@ -332,7 +332,7 @@ export function ExpandableProcessSteps({
       {/* Fixed-Height Step Detail Card (Zero Vertical Shift) */}
       <div className="rounded-2xl border border-white/15 bg-white/[0.05] px-5 py-4 min-h-[92px] flex flex-col justify-center">
         <div key={activeStep.step} className="swap-fade space-y-1">
-          <span className="text-[11px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
+          <span className="text-[12px] font-display font-extrabold uppercase tracking-wider text-[#28c2ff] block">
             Step {activeStep.step} &bull; {activeStep.title}
           </span>
           <p className="text-sm text-slate-200 leading-relaxed">
@@ -393,7 +393,7 @@ export function ExpandableDeliverablesCard({
                     style={{ color: accent }}
                     aria-hidden="true"
                   />
-                  <span className="text-sm font-display font-bold truncate">
+                  <span className="text-sm font-display font-bold">
                     {item.title}
                   </span>
                 </span>
@@ -413,8 +413,8 @@ export function ExpandableDeliverablesCard({
       <div className="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-3 min-h-[96px] flex flex-col justify-center">
         <div key={active.title} className="swap-fade space-y-0.5">
           <span
-            className={`text-[10px] font-display font-extrabold uppercase tracking-wider block ${
-              isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+            className={`text-[12px] font-display font-extrabold uppercase tracking-wider block ${
+              isOrange ? 'text-ink-orange' : 'text-ink-cyan'
             }`}
           >
             {active.title}

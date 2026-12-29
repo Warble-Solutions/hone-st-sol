@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, ArrowUpLeft, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUpLeft } from 'lucide-react';
+import NavDropdown from './NavDropdown';
 import { getMainSiteUrl, getDigitalSiteUrl } from '@/lib/site-config';
 import { DIGITAL_SERVICES } from '@/data/digital-services';
 import { useProposalModal } from './ProposalModalProvider';
@@ -29,9 +30,12 @@ export default function DigitalNavbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
+  // Close the mobile menu whenever the route changes, including browser back/forward
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   const isServiceActive = DIGITAL_SERVICES.some((s) => cleanPathname === `/${s.slug}`);
 
@@ -53,64 +57,58 @@ export default function DigitalNavbar() {
                 alt="Hone ST Digital Solutions"
                 fill
                 sizes="(max-width: 640px) 110px, 145px"
-                priority
+                preload
                 className="object-contain object-left"
               />
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#eefaff] text-[#0284c7] border border-[#28c2ff]/40 text-xs font-display font-extrabold uppercase tracking-wider">
+            <span className="px-2.5 py-1 rounded-full bg-[#eefaff] text-ink-cyan border border-[#28c2ff]/40 text-xs font-display font-extrabold uppercase tracking-wider">
               Digital
             </span>
           </Link>
 
           {/* Desktop Navigation with Dedicated Services Dropdown */}
-          <nav className="hidden lg:flex items-center justify-center gap-1.5">
+          <nav className="hidden xl:flex items-center justify-center gap-1.5">
             <Link
               href={getDigitalSiteUrl('/')}
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
-                cleanPathname === '/' ? 'text-[#0284c7]' : 'text-slate-700 hover:text-[#0284c7]'
+                cleanPathname === '/' ? 'text-ink-cyan' : 'text-slate-700 hover:text-ink-cyan'
               }`}
             >
               Home
             </Link>
 
             {/* 4 Core Service Landing Pages Dropdown */}
-            <div className="relative group">
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
-                  isServiceActive ? 'text-[#0284c7]' : 'text-slate-700 hover:text-[#0284c7]'
-                }`}
-              >
-                <span>Services</span>
-                <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-              </button>
-
-              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150">
-                <div className="w-[540px] rounded-2xl bg-white border border-slate-200/90 shadow-2xl p-3 grid grid-cols-2 gap-2">
-                  {DIGITAL_SERVICES.map((svc) => (
-                    <Link
-                      key={svc.slug}
-                      href={getDigitalSiteUrl(`/${svc.slug}`)}
-                      className={`p-3.5 rounded-xl transition-colors ${
-                        cleanPathname === `/${svc.slug}`
-                          ? 'bg-[#eefaff] text-[#0284c7]'
-                          : 'hover:bg-slate-50 text-slate-800 hover:text-[#0284c7]'
-                      }`}
-                    >
-                      <span className="text-sm font-display font-bold block">{svc.shortTitle}</span>
-                      <span className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">{svc.tagline}</span>
-                    </Link>
-                  ))}
-                </div>
+            <NavDropdown
+              label="Services"
+              buttonClassName={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                isServiceActive ? 'text-ink-cyan' : 'text-slate-700 hover:text-ink-cyan'
+              }`}
+              panelPositionClassName="left-1/2 -translate-x-1/2"
+            >
+              <div className="w-[540px] rounded-2xl bg-white border border-slate-200/90 shadow-2xl p-3 grid grid-cols-2 gap-2">
+                {DIGITAL_SERVICES.map((svc) => (
+                  <Link
+                    key={svc.slug}
+                    href={getDigitalSiteUrl(`/${svc.slug}`)}
+                    className={`p-3.5 rounded-xl transition-colors ${
+                      cleanPathname === `/${svc.slug}`
+                        ? 'bg-[#eefaff] text-ink-cyan'
+                        : 'hover:bg-slate-50 text-slate-800 hover:text-ink-cyan'
+                    }`}
+                  >
+                    <span className="text-sm font-display font-bold block">{svc.shortTitle}</span>
+                    <span className="text-[12px] text-slate-500 line-clamp-2 mt-0.5">{svc.tagline}</span>
+                  </Link>
+                ))}
               </div>
-            </div>
+            </NavDropdown>
 
             <Link
               href={getDigitalSiteUrl('/case-studies')}
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
                 cleanPathname.startsWith('/case-studies')
-                  ? 'text-[#0284c7]'
-                  : 'text-slate-700 hover:text-[#0284c7]'
+                  ? 'text-ink-cyan'
+                  : 'text-slate-700 hover:text-ink-cyan'
               }`}
             >
               Case Studies
@@ -118,14 +116,14 @@ export default function DigitalNavbar() {
 
             <a
               href={getMainSiteUrl('/brochure')}
-              className="px-3.5 py-2 text-[15px] font-semibold text-slate-700 hover:text-[#e16922] rounded-lg transition-colors"
+              className="px-3.5 py-2 text-[15px] font-semibold text-slate-700 hover:text-ink-orange rounded-lg transition-colors"
             >
               Brochures
             </a>
 
             <a
               href={mainUrl}
-              className="ml-2 inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold text-[#e16922] bg-[#fef4ee] hover:bg-orange-100/70 border border-[#e16922]/30 rounded-full transition-colors"
+              className="ml-2 inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold text-ink-orange bg-[#fef4ee] hover:bg-orange-100/70 border border-[#e16922]/30 rounded-full transition-colors"
             >
               <ArrowUpLeft className="w-3.5 h-3.5" />
               <span>Hone ST Main Site</span>
@@ -137,7 +135,7 @@ export default function DigitalNavbar() {
             <button
               type="button"
               onClick={() => openProposalModal()}
-              className="btn-press hidden sm:inline-flex items-center gap-2 px-6 py-3 text-sm lg:text-[15px] font-display font-bold text-white bg-[#e16922] hover:bg-[#c95919] rounded-full shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922] focus-visible:ring-offset-2"
+              className="btn-press hidden sm:inline-flex items-center gap-2 px-6 py-3 text-sm lg:text-[15px] font-display font-bold text-white bg-action-orange hover:bg-action-orange-hover rounded-full shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922] focus-visible:ring-offset-2"
             >
               <span>Get a Proposal</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -145,8 +143,9 @@ export default function DigitalNavbar() {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
-              aria-label="Toggle menu"
+              className="xl:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -158,17 +157,17 @@ export default function DigitalNavbar() {
       {isOpen && (
         <>
           <div
-            className="lg:hidden fixed inset-0 top-20 sm:top-22 bg-slate-950/25 backdrop-blur-[1px] z-40"
+            className="xl:hidden fixed inset-0 top-20 sm:top-22 lg:top-[92px] bg-slate-950/25 backdrop-blur-[1px] z-40"
             aria-hidden="true"
             onClick={() => setIsOpen(false)}
           />
-          <div className="lg:hidden absolute inset-x-0 top-full z-50 border-t border-slate-100 bg-white shadow-2xl px-5 pb-6 pt-4 space-y-2 max-h-[80svh] overflow-y-auto overscroll-contain">
+          <div className="xl:hidden absolute inset-x-0 top-full z-50 border-t border-slate-100 bg-white shadow-2xl px-5 pb-6 pt-4 space-y-2 max-h-[80svh] overflow-y-auto overscroll-contain">
             <Link href={getDigitalSiteUrl('/')} onClick={() => setIsOpen(false)} className="block px-4 py-2.5 rounded-xl text-base font-bold text-slate-900 hover:bg-slate-50">
               Home
             </Link>
 
             <div className="space-y-1">
-              <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
+              <p className="px-4 text-[12px] font-extrabold uppercase tracking-wider text-ink-cyan">
                 Digital Services
               </p>
               {DIGITAL_SERVICES.map((svc) => (
@@ -197,7 +196,7 @@ export default function DigitalNavbar() {
 
             <a
               href={mainUrl}
-              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-[#e16922] bg-[#fef4ee] border border-[#e16922]/30"
+              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-ink-orange bg-[#fef4ee] border border-[#e16922]/30"
             >
               <span>Visit Hone ST Main Site</span>
               <ArrowUpLeft className="w-4 h-4" />
@@ -210,7 +209,7 @@ export default function DigitalNavbar() {
                   setIsOpen(false);
                   openProposalModal();
                 }}
-                className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-[#e16922] rounded-full cursor-pointer"
+                className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-action-orange rounded-full cursor-pointer"
               >
                 <span>Get a Proposal</span>
                 <ArrowRight className="w-4 h-4" />

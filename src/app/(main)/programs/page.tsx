@@ -20,7 +20,7 @@ export default function ProgramsPage() {
   return (
     <div className="bg-[#f8fafc] min-h-screen">
       <CinematicBanner
-        image="/images/gallery/reliance-workshop-cohort.jpg"
+        image="/images/gallery/live-session-07.jpg"
         imageAlt="Hone ST Solutions Programs and Workshops"
         label="100+ Years Collective Faculty"
         labelColor="orange"
@@ -41,7 +41,7 @@ export default function ProgramsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-display font-bold border transition-all cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-[#e16922] text-white border-[#e16922] shadow-xs'
+                    ? 'bg-action-orange text-white border-[#e16922] shadow-xs'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -69,14 +69,14 @@ export default function ProgramsPage() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-md bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                     {prog.badge}
                   </span>
                 </div>
 
                 <div className="p-6 sm:p-7 space-y-4">
                   <div>
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284c7]">
+                    <span className="text-[12px] font-extrabold uppercase tracking-wider text-ink-cyan">
                       {prog.category}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-display font-black text-slate-950 mt-1 leading-snug">
@@ -86,17 +86,17 @@ export default function ProgramsPage() {
 
                   <div className="space-y-2 text-xs font-semibold text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
                     <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-[#0284c7] shrink-0" />
+                      <Clock className="w-4 h-4 text-ink-cyan shrink-0" />
                       <span>
                         {prog.schedule} &bull; {prog.timeSlot}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[#e16922] shrink-0" />
+                      <Users className="w-4 h-4 text-ink-orange shrink-0" />
                       <span>{prog.audience}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-ink-orange shrink-0 mt-0.5" />
                       <span>{prog.venue}</span>
                     </div>
                   </div>
@@ -104,7 +104,7 @@ export default function ProgramsPage() {
                   <ul className="space-y-2 pt-1">
                     {prog.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-ink-orange shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
                     ))}

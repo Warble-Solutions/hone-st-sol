@@ -19,12 +19,14 @@ import CinematicBanner from '@/components/CinematicBanner';
 import { VisionMissionSection, OurValuesSection } from '@/components/HonestBlueprintSection';
 import ClientTicker from '@/components/ClientTicker';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About Us & Founders',
   description:
     'Learn about Hone ST Solutions, founded in 2018 in Ahmedabad by Mr Prasun Kundu and Mrs Sandhya Kundu, serving 75+ organizations and 25,000+ individuals.',
-};
+  path: '/about',
+});
 
 const journeyMilestones = [
   { period: '2018', title: 'Started in Ahmedabad & First Apple Inc Workshops' },
@@ -79,8 +81,8 @@ export default function AboutUsPage() {
     <div className="bg-[#f8fafc] min-h-screen">
       {/* 1. Full-Bleed Cinematic Banner */}
       <CinematicBanner
-        image="/images/gallery/reliance-workshop-cohort.jpg"
-        imageAlt="Hone ST Solutions Founders and Corporate Cohort"
+        image="/images/centre/centre-4.jpg"
+        imageAlt="Hone ST Solutions Training Centre and Wall of Fame"
         label="Founded 2018 · Ahmedabad"
         labelColor="orange"
         titlePrefix="What Mind Can Conceive,"
@@ -111,7 +113,7 @@ export default function AboutUsPage() {
                     <div className="text-lg sm:text-3xl font-display font-black text-slate-950 leading-none tabular-nums">
                       {s.value}
                     </div>
-                    <div className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-1 leading-tight">
+                    <div className="text-[12px] sm:text-xs font-semibold text-slate-500 mt-1 leading-tight">
                       {s.label}
                     </div>
                   </div>
@@ -181,7 +183,7 @@ export default function AboutUsPage() {
               </p>
               <Link
                 href="/our-books"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-action-orange hover:bg-action-orange-hover text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <span>Explore All 4 Books</span>
                 <ArrowRight className="w-4 h-4" />
@@ -234,7 +236,7 @@ export default function AboutUsPage() {
               </div>
               <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  <span className="text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-[#fef4ee] text-[#e16922] inline-block">
+                  <span className="text-[12px] font-extrabold uppercase px-3 py-1 rounded-full bg-[#fef4ee] text-ink-orange inline-block">
                     Founder
                   </span>
                   <h3 className="text-2xl font-display font-black text-slate-950">Prasun Kundu</h3>
@@ -243,7 +245,7 @@ export default function AboutUsPage() {
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {['Nestlé India (12 Yrs)', 'Reliance Retail', 'Idea Cellular', 'McCormick', 'Author & Coach'].map((c) => (
-                      <span key={c} className="px-2.5 py-1 rounded-md bg-slate-100 text-[11px] font-semibold text-slate-700">
+                      <span key={c} className="px-2.5 py-1 rounded-md bg-slate-100 text-[12px] font-semibold text-slate-700">
                         {c}
                       </span>
                     ))}
@@ -251,9 +253,9 @@ export default function AboutUsPage() {
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 flex items-center gap-2.5">
-                  <a href={SITE_CONFIG.founders.prasun.facebook} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-[#0284c7] hover:text-white transition-colors" aria-label="Facebook"><FacebookIcon className="w-4 h-4" /></a>
+                  <a href={SITE_CONFIG.founders.prasun.facebook} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-action-cyan hover:text-white transition-colors" aria-label="Facebook"><FacebookIcon className="w-4 h-4" /></a>
                   <a href={SITE_CONFIG.founders.prasun.instagram} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-pink-600 hover:text-white transition-colors" aria-label="Instagram"><InstagramIcon className="w-4 h-4" /></a>
-                  <a href={SITE_CONFIG.founders.prasun.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-[#e16922] hover:text-white transition-colors" aria-label="LinkedIn"><LinkedInIcon className="w-4 h-4" /></a>
+                  <a href={SITE_CONFIG.founders.prasun.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-action-orange hover:text-white transition-colors" aria-label="LinkedIn"><LinkedInIcon className="w-4 h-4" /></a>
                 </div>
               </div>
             </div>
@@ -271,7 +273,7 @@ export default function AboutUsPage() {
               </div>
               <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  <span className="text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-[#eefaff] text-[#0284c7] inline-block">
+                  <span className="text-[12px] font-extrabold uppercase px-3 py-1 rounded-full bg-[#eefaff] text-ink-cyan inline-block">
                     Co-founder
                   </span>
                   <h3 className="text-2xl font-display font-black text-slate-950">Sandhya Kundu</h3>
@@ -280,7 +282,7 @@ export default function AboutUsPage() {
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {['Applied Biosystems', 'Life Technologies', 'Tulip Software', 'Sora Global', 'IELTS Trainer'].map((c) => (
-                      <span key={c} className="px-2.5 py-1 rounded-md bg-slate-100 text-[11px] font-semibold text-slate-700">
+                      <span key={c} className="px-2.5 py-1 rounded-md bg-slate-100 text-[12px] font-semibold text-slate-700">
                         {c}
                       </span>
                     ))}
@@ -288,9 +290,9 @@ export default function AboutUsPage() {
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 flex items-center gap-2.5">
-                  <a href={SITE_CONFIG.founders.sandhya.facebook} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-[#0284c7] hover:text-white transition-colors" aria-label="Facebook"><FacebookIcon className="w-4 h-4" /></a>
+                  <a href={SITE_CONFIG.founders.sandhya.facebook} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-action-cyan hover:text-white transition-colors" aria-label="Facebook"><FacebookIcon className="w-4 h-4" /></a>
                   <a href={SITE_CONFIG.founders.sandhya.instagram} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-pink-600 hover:text-white transition-colors" aria-label="Instagram"><InstagramIcon className="w-4 h-4" /></a>
-                  <a href={SITE_CONFIG.founders.sandhya.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-[#0284c7] hover:text-white transition-colors" aria-label="LinkedIn"><LinkedInIcon className="w-4 h-4" /></a>
+                  <a href={SITE_CONFIG.founders.sandhya.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 hover:bg-action-cyan hover:text-white transition-colors" aria-label="LinkedIn"><LinkedInIcon className="w-4 h-4" /></a>
                 </div>
               </div>
             </div>
@@ -311,7 +313,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {journeyMilestones.map((m) => (
               <div key={m.period} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                <span className="text-xs font-display font-black uppercase tracking-wider text-[#e16922]">
+                <span className="text-xs font-display font-black uppercase tracking-wider text-ink-orange">
                   {m.period}
                 </span>
                 <h3 className="text-sm font-display font-bold text-slate-900 leading-snug">

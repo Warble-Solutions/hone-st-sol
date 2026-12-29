@@ -33,22 +33,22 @@ function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
           src={cs.coverImage}
           alt={cs.title}
           fill
-          priority
+          preload
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/85 via-[#070B14]/20 to-transparent" />
         <div className="absolute top-5 left-5 flex flex-wrap items-center gap-2">
           <span
-            className={`px-3 py-1 rounded-full text-[11px] font-display font-extrabold uppercase tracking-wider ${
+            className={`px-3 py-1 rounded-full text-[12px] font-display font-extrabold uppercase tracking-wider ${
               isOrange
-                ? 'bg-[#e16922] text-white'
+                ? 'bg-action-orange text-white'
                 : 'bg-[#28c2ff] text-slate-950'
             }`}
           >
             Featured Case
           </span>
-          <span className="px-3 py-1 rounded-full bg-[#070B14]/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white">
+          <span className="px-3 py-1 rounded-full bg-[#070B14]/80 backdrop-blur-md border border-white/15 text-[12px] font-semibold text-white">
             {cs.sector}
           </span>
         </div>
@@ -120,7 +120,7 @@ function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
                           : 'pt-3 sm:pt-0 sm:pl-4'
                       }
                     >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                      <span className="text-[12px] font-bold uppercase tracking-wider text-slate-500 block">
                         {m.label}
                       </span>
                       <strong className="text-xs sm:text-sm font-display font-extrabold text-slate-950 mt-0.5 block">
@@ -143,7 +143,7 @@ function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
                     >
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 ${
-                          isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                          isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                         }`}
                         aria-hidden="true"
                       />
@@ -159,7 +159,7 @@ function FeaturedSpotlight({ cs }: { cs: DigitalCaseStudy }) {
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
             href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
-            className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14] hover:bg-[#e16922] text-white font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922]"
+            className="btn-press inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#070B14] hover:bg-action-orange text-white font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922]"
           >
             <span>Read Full Case Study</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -195,7 +195,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/75 via-transparent to-transparent" />
-        <span className="absolute bottom-3.5 left-4 text-[11px] font-display font-extrabold uppercase tracking-wider text-white">
+        <span className="absolute bottom-3.5 left-4 text-[12px] font-display font-extrabold uppercase tracking-wider text-white">
           {cs.sector}
         </span>
       </Link>
@@ -204,7 +204,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
       <div className="lg:col-span-5 space-y-3.5">
         <span
           className={`text-xs font-display font-extrabold uppercase tracking-wider block ${
-            isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+            isOrange ? 'text-ink-orange' : 'text-ink-cyan'
           }`}
         >
           {cs.category}
@@ -212,7 +212,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
         <h3 className="text-2xl font-display font-black text-slate-950 tracking-tight leading-snug">
           <Link
             href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
-            className="hover:text-[#0284c7] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
+            className="hover:text-ink-cyan transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
           >
             {cs.title}
           </Link>
@@ -266,7 +266,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
                 >
                   <CheckCircle2
                     className={`w-3.5 h-3.5 shrink-0 ${
-                      isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                      isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                     }`}
                     aria-hidden="true"
                   />
@@ -283,7 +283,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
         <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
           {cs.metrics.map((m) => (
             <div key={m.label}>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-slate-500 block">
                 {m.label}
               </span>
               <strong className="text-xs sm:text-sm font-display font-extrabold text-slate-950 block mt-0.5">
@@ -296,7 +296,7 @@ function EditorialCaseRow({ cs }: { cs: DigitalCaseStudy }) {
         <div className="flex flex-wrap lg:flex-col gap-2.5 pt-1">
           <Link
             href={getDigitalSiteUrl(`/case-studies/${cs.slug}`)}
-            className="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#070B14] hover:bg-[#e16922] text-white font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922]"
+            className="btn-press inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#070B14] hover:bg-action-orange text-white font-display font-bold text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e16922]"
           >
             <span>Read Case Study</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -378,7 +378,7 @@ export default function DigitalCaseStudiesGrid() {
         </p>
         <Link
           href={getDigitalSiteUrl('/contact')}
-          className="inline-flex items-center gap-1.5 text-xs font-display font-extrabold uppercase tracking-wider text-[#0284c7] hover:text-[#e16922] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
+          className="inline-flex items-center gap-1.5 text-xs font-display font-extrabold uppercase tracking-wider text-ink-cyan hover:text-ink-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284c7] rounded"
         >
           <span>Schedule a Capabilities Walkthrough</span>
           <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

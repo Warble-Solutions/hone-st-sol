@@ -66,7 +66,7 @@ export default function DigitalFooter() {
                   className="object-contain object-left"
                 />
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#28c2ff]/15 text-[#28c2ff] border border-[#28c2ff]/30 text-[11px] font-display font-extrabold uppercase tracking-wider">
+              <span className="px-2.5 py-1 rounded-full bg-[#28c2ff]/15 text-[#28c2ff] border border-[#28c2ff]/30 text-[12px] font-display font-extrabold uppercase tracking-wider">
                 Digital
               </span>
             </Link>
@@ -86,7 +86,7 @@ export default function DigitalFooter() {
                 href={SITE_CONFIG.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#e16922] hover:border-[#e16922] hover:text-white transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-action-orange hover:border-[#e16922] hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
                 <LinkedInIcon className="w-4 h-4" />
@@ -104,7 +104,7 @@ export default function DigitalFooter() {
                 href={SITE_CONFIG.socials.facebook}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#0284c7] hover:border-[#0284c7] hover:text-white transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-action-cyan hover:border-[#0284c7] hover:text-white transition-colors"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-4 h-4" />
@@ -207,7 +207,7 @@ export default function DigitalFooter() {
 
             <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-slate-400">
               <p className="flex items-start gap-2 leading-relaxed">
-                <MapPin className="w-4 h-4 text-[#e16922] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#ff8c42] shrink-0 mt-0.5" />
                 <span>{SITE_CONFIG.contact.fullAddress}</span>
               </p>
               <p className="flex items-center gap-2">
@@ -217,7 +217,7 @@ export default function DigitalFooter() {
                 </a>
               </p>
               <p className="flex items-center gap-2 font-semibold text-white">
-                <Phone className="w-4 h-4 text-[#e16922] shrink-0" />
+                <Phone className="w-4 h-4 text-[#ff8c42] shrink-0" />
                 <span>
                   <a href={SITE_CONFIG.contact.phonesHref[0]} className="hover:text-[#28c2ff]">
                     {SITE_CONFIG.contact.phones[0]}

@@ -28,7 +28,7 @@ export default function OpenProposalButton({
       ? 'bg-white hover:bg-slate-100 text-slate-950 font-bold focus-visible:ring-slate-900'
       : variant === 'dark'
       ? 'bg-[#070B14] hover:bg-slate-800 text-white font-bold focus-visible:ring-[#0284c7]'
-      : 'bg-[#e16922] hover:bg-[#c95919] text-white font-bold shadow-md shadow-[#e16922]/25 focus-visible:ring-[#ff8c42]';
+      : 'bg-action-orange hover:bg-action-orange-hover text-white font-bold shadow-md shadow-[#e16922]/25 focus-visible:ring-[#ff8c42]';
 
   return (
     <button

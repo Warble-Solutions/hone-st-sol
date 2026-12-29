@@ -12,6 +12,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { YouTubeIcon } from './SocialIcons';
+import HindiText from './HindiText';
 import { SITE_CONFIG, getDigitalSiteUrl } from '@/lib/site-config';
 
 export default function ServicesGrid() {
@@ -83,7 +84,7 @@ export default function ServicesGrid() {
           <div className="space-y-3 max-w-4xl mx-auto">
             <span className="eyebrow-orange justify-center">Since 2018 &bull; One Stop Solution</span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-slate-950 tracking-tight leading-tight">
-              &ldquo;WHAT MIND CAN CONCEIVE, <span className="text-[#e16922]">MAN CAN ACHIEVE</span>&rdquo;
+              &ldquo;WHAT MIND CAN CONCEIVE, <span className="text-ink-orange">MAN CAN ACHIEVE</span>&rdquo;
             </h2>
           </div>
 
@@ -156,7 +157,7 @@ export default function ServicesGrid() {
                     }`}
                   >
                     <span className={isOrange ? 'eyebrow-orange' : 'eyebrow-cyan'}>
-                      {v.eyebrow}
+                      <HindiText>{v.eyebrow}</HindiText>
                     </span>
 
                     <h3 className="text-3xl sm:text-4xl font-display font-black text-slate-950 tracking-tight leading-tight">
@@ -175,7 +176,7 @@ export default function ServicesGrid() {
                         >
                           <CheckCircle2
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              isOrange ? 'text-[#e16922]' : 'text-[#0284c7]'
+                              isOrange ? 'text-ink-orange' : 'text-ink-cyan'
                             }`}
                           />
                           <span>{h}</span>
@@ -188,8 +189,8 @@ export default function ServicesGrid() {
                         href={v.href}
                         className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-display font-bold text-sm text-white transition-colors shadow-sm ${
                           isOrange
-                            ? 'bg-[#e16922] hover:bg-[#c95919]'
-                            : 'bg-[#0284c7] hover:bg-[#0369a1]'
+                            ? 'bg-action-orange hover:bg-action-orange-hover'
+                            : 'bg-action-cyan hover:bg-[#0369a1]'
                         }`}
                       >
                         <span>{v.cta}</span>
@@ -233,7 +234,7 @@ export default function ServicesGrid() {
             <div className="lg:col-span-4 flex lg:justify-end">
               <a
                 href={digitalUrl}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#28c2ff] hover:bg-[#0284c7] text-slate-950 hover:text-white font-display font-black text-sm transition-colors shadow-md"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#28c2ff] hover:bg-action-cyan text-slate-950 hover:text-white font-display font-black text-sm transition-colors shadow-md"
               >
                 <span>Visit Digital Solutions</span>
                 <ArrowUpRight className="w-4 h-4" />

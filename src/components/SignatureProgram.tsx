@@ -27,7 +27,7 @@ export default function SignatureProgram() {
               <span className="eyebrow-orange">Signature Corporate &amp; Individual Program</span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-slate-950 tracking-tight leading-[1.1]">
-                Discover the <span className="text-[#e16922]">Arjuna</span> in You
+                Discover the <span className="text-ink-orange">Arjuna</span> in You
               </h2>
 
               <p className="text-base text-slate-700 leading-relaxed">
@@ -40,7 +40,7 @@ export default function SignatureProgram() {
 
               <div className="space-y-3 pt-1">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#e16922] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-4 h-4 text-ink-orange shrink-0 mt-1" />
                   <div>
                     <strong className="text-slate-900 text-sm block">
                       Conducted Across Leading Companies &amp; Campuses
@@ -52,7 +52,7 @@ export default function SignatureProgram() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#0284c7] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-4 h-4 text-ink-cyan shrink-0 mt-1" />
                   <div>
                     <strong className="text-slate-900 text-sm block">
                       Gita Chanting Is Enchanting (FREE In-Person &amp; Online)
@@ -67,7 +67,7 @@ export default function SignatureProgram() {
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/bhagavad-gita"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm shadow-sm transition-all"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>Explore All Gita Programs</span>
@@ -137,9 +137,9 @@ export default function SignatureProgram() {
                   </p>
 
                   <div className="p-3.5 rounded-xl bg-[#eefaff] border border-[#28c2ff]/30 flex items-center gap-3">
-                    <Heart className="w-4 h-4 text-[#e16922] fill-[#e16922] shrink-0" />
+                    <Heart className="w-4 h-4 text-ink-orange fill-[#e16922] shrink-0" />
                     <p className="text-xs text-slate-800 font-medium leading-snug">
-                      <strong className="text-[#e16922]">50% of all book proceeds</strong> go toward educating girls and underprivileged children
+                      <strong className="text-ink-orange">50% of all book proceeds</strong> go toward educating girls and underprivileged children
                     </p>
                   </div>
 

@@ -1,8 +1,10 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Clock, Users, BookOpen } from 'lucide-react';
 import HeroRollingBanner from '@/components/HeroRollingBanner';
+import HindiText from '@/components/HindiText';
 import ServicesGrid from '@/components/ServicesGrid';
 import { VisionMissionSection, OurValuesSection } from '@/components/HonestBlueprintSection';
 import SignatureProgram from '@/components/SignatureProgram';
@@ -10,7 +12,14 @@ import ClientTicker from '@/components/ClientTicker';
 import VideoWisdom from '@/components/VideoWisdom';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
+import { pageMetadata } from '@/lib/seo';
 import { REAL_BLOG_POSTS } from '@/data/blogs';
+
+export const metadata: Metadata = pageMetadata({
+  description:
+    'Supporting organizations and individuals since 2018 through Bhagavad Gita programs ("Discover the Arjuna in You"), Business Consulting (Start Up to Scale Up), and customized Corporate Trainings in Ahmedabad.',
+  path: '/',
+});
 
 export default function HomePage() {
   const featuredBlogs = REAL_BLOG_POSTS.slice(0, 4);
@@ -57,7 +66,7 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-5 left-5 px-3.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                  <span className="absolute top-5 left-5 px-3.5 py-1 rounded-md bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                     Free &bull; Children
                   </span>
                 </div>
@@ -68,10 +77,10 @@ export default function HomePage() {
                   </h3>
                   <div className="flex flex-wrap gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100">
-                      <Users className="w-4 h-4 text-[#e16922]" /> Below 18 Years
+                      <Users className="w-4 h-4 text-ink-orange" /> Below 18 Years
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100">
-                      <Clock className="w-4 h-4 text-[#0284c7]" /> Sundays &bull; 11:00 AM – 12:00 PM
+                      <Clock className="w-4 h-4 text-ink-cyan" /> Sundays &bull; 11:00 AM – 12:00 PM
                     </span>
                   </div>
                 </div>
@@ -98,7 +107,7 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-5 left-5 px-3.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                  <span className="absolute top-5 left-5 px-3.5 py-1 rounded-md bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
                     Free &bull; Adults
                   </span>
                 </div>
@@ -109,10 +118,10 @@ export default function HomePage() {
                   </h3>
                   <div className="flex flex-wrap gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100">
-                      <Users className="w-4 h-4 text-[#e16922]" /> 18 Years Onwards
+                      <Users className="w-4 h-4 text-ink-orange" /> 18 Years Onwards
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100">
-                      <Clock className="w-4 h-4 text-[#0284c7]" /> Mon – Fri &bull; 3:00 PM – 4:00 PM
+                      <Clock className="w-4 h-4 text-ink-cyan" /> Mon – Fri &bull; 3:00 PM – 4:00 PM
                     </span>
                   </div>
                 </div>
@@ -179,12 +188,12 @@ export default function HomePage() {
                       sizes="(max-width: 768px) 100vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 text-[11px] font-bold text-[#e16922]">
-                      {post.category}
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 text-[12px] font-bold text-ink-orange">
+                      <HindiText>{post.category}</HindiText>
                     </span>
                   </div>
                   <div className="p-6 space-y-2.5">
-                    <h3 className="text-lg font-display font-bold text-slate-950 group-hover:text-[#0284c7] transition-colors leading-snug">
+                    <h3 className="text-lg font-display font-bold text-slate-950 group-hover:text-ink-cyan transition-colors leading-snug">
                       {post.title}
                     </h3>
                     <p className="text-xs text-slate-500 font-medium">
@@ -193,7 +202,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="px-6 pb-6">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0284c7] group-hover:text-[#e16922] transition-colors">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-cyan group-hover:text-ink-orange transition-colors">
                     <span>Read Full Article</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>

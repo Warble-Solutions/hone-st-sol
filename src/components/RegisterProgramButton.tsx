@@ -23,10 +23,10 @@ export default function RegisterProgramButton({
 
   const colorClasses =
     variant === 'cyan'
-      ? 'bg-[#0284c7] hover:bg-[#0369a1] text-white'
+      ? 'bg-action-cyan hover:bg-[#0369a1] text-white'
       : variant === 'dark'
       ? 'bg-slate-900 hover:bg-slate-800 text-white'
-      : 'bg-[#e16922] hover:bg-[#c95919] text-white';
+      : 'bg-action-orange hover:bg-action-orange-hover text-white';
 
   return (
     <button

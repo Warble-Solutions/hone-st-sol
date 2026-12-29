@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react';
+import NavDropdown from './NavDropdown';
 import { getDigitalSiteUrl } from '@/lib/site-config';
 
 interface DropdownLink {
@@ -45,9 +46,12 @@ export default function MainNavbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
+  // Close the mobile menu whenever the route changes, including browser back/forward
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   const isGroupActive = (links: DropdownLink[]) =>
     links.some((l) => !l.external && !l.href.includes('#') && (pathname === l.href || pathname.startsWith(`${l.href}/`)));
@@ -72,7 +76,7 @@ export default function MainNavbar() {
               alt="Hone ST Solutions"
               fill
               sizes="(max-width: 640px) 110px, 145px"
-              priority
+              preload
               className="object-contain object-left"
             />
           </Link>
@@ -82,46 +86,40 @@ export default function MainNavbar() {
             <Link
               href="/"
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
-                pathname === '/' ? 'text-[#e16922]' : 'text-slate-700 hover:text-[#e16922]'
+                pathname === '/' ? 'text-ink-orange' : 'text-slate-700 hover:text-ink-orange'
               }`}
             >
               Home
             </Link>
 
             {/* Services Dropdown */}
-            <div className="relative group">
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
-                  isGroupActive(serviceLinks) ? 'text-[#e16922]' : 'text-slate-700 hover:text-[#e16922]'
-                }`}
-              >
-                <span>Services</span>
-                <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-              </button>
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
-                <div className="w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 space-y-0.5">
-                  {serviceLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                        pathname === item.href
-                          ? 'bg-[#fef4ee] text-[#e16922]'
-                          : 'text-slate-700 hover:bg-slate-50 hover:text-[#e16922]'
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
+            <NavDropdown
+              label="Services"
+              buttonClassName={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                isGroupActive(serviceLinks) ? 'text-ink-orange' : 'text-slate-700 hover:text-ink-orange'
+              }`}
+            >
+              <div className="w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 space-y-0.5">
+                {serviceLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`block px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                      pathname === item.href
+                        ? 'bg-[#fef4ee] text-ink-orange'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-ink-orange'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
-            </div>
+            </NavDropdown>
 
             <Link
               href="/programs"
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
-                pathname === '/programs' ? 'text-[#e16922]' : 'text-slate-700 hover:text-[#e16922]'
+                pathname === '/programs' ? 'text-ink-orange' : 'text-slate-700 hover:text-ink-orange'
               }`}
             >
               Programs
@@ -130,79 +128,67 @@ export default function MainNavbar() {
             <Link
               href="/training-center"
               className={`px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors ${
-                pathname === '/training-center' ? 'text-[#e16922]' : 'text-slate-700 hover:text-[#e16922]'
+                pathname === '/training-center' ? 'text-ink-orange' : 'text-slate-700 hover:text-ink-orange'
               }`}
             >
               Training Centre
             </Link>
 
             {/* About Us Dropdown */}
-            <div className="relative group">
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
-                  isGroupActive(aboutLinks) ? 'text-[#e16922]' : 'text-slate-700 hover:text-[#e16922]'
-                }`}
-              >
-                <span>About Us</span>
-                <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-              </button>
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
-                <div className="w-52 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 space-y-0.5">
-                  {aboutLinks.map((item) => (
+            <NavDropdown
+              label="About Us"
+              buttonClassName={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                isGroupActive(aboutLinks) ? 'text-ink-orange' : 'text-slate-700 hover:text-ink-orange'
+              }`}
+            >
+              <div className="w-52 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 space-y-0.5">
+                {aboutLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-ink-orange transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </NavDropdown>
+
+            {/* Resources Dropdown */}
+            <NavDropdown
+              label="Resources"
+              buttonClassName={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                isGroupActive(resourceLinks) ? 'text-ink-orange' : 'text-slate-700 hover:text-ink-orange'
+              }`}
+            >
+              <div className="w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 space-y-0.5">
+                {resourceLinks.map((item) =>
+                  item.external ? (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-ink-orange transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#e16922] transition-colors"
+                      className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-ink-orange transition-colors"
                     >
                       {item.label}
                     </Link>
-                  ))}
-                </div>
+                  )
+                )}
               </div>
-            </div>
-
-            {/* Resources Dropdown */}
-            <div className="relative group">
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 px-3.5 py-2 text-[15px] font-semibold rounded-lg transition-colors cursor-pointer ${
-                  isGroupActive(resourceLinks) ? 'text-[#e16922]' : 'text-slate-700 hover:text-[#e16922]'
-                }`}
-              >
-                <span>Resources</span>
-                <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-              </button>
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
-                <div className="w-56 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-2 space-y-0.5">
-                  {resourceLinks.map((item) =>
-                    item.external ? (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#e16922] transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#e16922] transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </div>
-            </div>
+            </NavDropdown>
 
             <a
               href={digitalUrl}
-              className="ml-2 inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold text-[#0284c7] bg-[#eefaff] hover:bg-[#dff5ff] border border-[#28c2ff]/40 rounded-full transition-colors"
+              className="ml-2 inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-bold text-ink-cyan bg-[#eefaff] hover:bg-[#dff5ff] border border-[#28c2ff]/40 rounded-full transition-colors"
             >
               <span>Digital Solutions</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -213,7 +199,7 @@ export default function MainNavbar() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 px-6 py-3 text-sm lg:text-[15px] font-display font-bold text-white bg-[#e16922] hover:bg-[#c95919] rounded-full transition-colors shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 px-6 py-3 text-sm lg:text-[15px] font-display font-bold text-white bg-action-orange hover:bg-action-orange-hover rounded-full transition-colors shadow-sm"
             >
               <span>Contact Us</span>
               <ArrowRight className="w-4 h-4" />
@@ -222,7 +208,8 @@ export default function MainNavbar() {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="xl:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
-              aria-label="Toggle menu"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -234,7 +221,7 @@ export default function MainNavbar() {
       {isOpen && (
         <>
           <div
-            className="xl:hidden fixed inset-0 top-20 sm:top-22 bg-slate-950/25 backdrop-blur-[1px] z-40"
+            className="xl:hidden fixed inset-0 top-20 sm:top-22 lg:top-[92px] bg-slate-950/25 backdrop-blur-[1px] z-40"
             aria-hidden="true"
             onClick={() => setIsOpen(false)}
           />
@@ -244,7 +231,7 @@ export default function MainNavbar() {
             </Link>
 
             <div className="space-y-1">
-              <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-[#e16922]">Services</p>
+              <p className="px-4 text-[12px] font-extrabold uppercase tracking-wider text-ink-orange">Services</p>
               {serviceLinks.map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   {link.label}
@@ -262,7 +249,7 @@ export default function MainNavbar() {
             </div>
 
             <div className="space-y-1">
-              <p className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">About &amp; Resources</p>
+              <p className="px-4 text-[12px] font-extrabold uppercase tracking-wider text-slate-500">About &amp; Resources</p>
               {[...aboutLinks, ...resourceLinks.filter((r) => !r.external)].map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="block px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50">
                   {link.label}
@@ -272,7 +259,7 @@ export default function MainNavbar() {
 
             <a
               href={digitalUrl}
-              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-[#0284c7] bg-[#eefaff]/70 border border-[#28c2ff]/30"
+              className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-ink-cyan bg-[#eefaff]/70 border border-[#28c2ff]/30"
             >
               <span>Digital Solutions</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -282,7 +269,7 @@ export default function MainNavbar() {
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-[#e16922] rounded-full"
+                className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-bold text-white bg-action-orange rounded-full"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />

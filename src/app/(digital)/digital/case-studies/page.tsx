@@ -2,12 +2,15 @@ import React from 'react';
 import type { Metadata } from 'next';
 import CinematicBanner from '@/components/CinematicBanner';
 import DigitalCaseStudiesGrid from '@/components/DigitalCaseStudiesGrid';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  site: 'digital',
   title: 'Case Studies',
   description:
     'Explore client work by Hone ST Digital Solutions across AI Automation, SEO/AEO/GEO, Web & Software Platforms, and Interactive LMS Course Digitization.',
-};
+  path: '/case-studies',
+});
 
 export default function DigitalCaseStudiesPage() {
   return (

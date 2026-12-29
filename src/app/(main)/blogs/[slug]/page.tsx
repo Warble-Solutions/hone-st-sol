@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock, CheckCircle2, BookOpen } from 'lucide-react';
 import { REAL_BLOG_POSTS, getBlogBySlug } from '@/data/blogs';
+import HindiText from '@/components/HindiText';
+import { pageMetadata } from '@/lib/seo';
 import RegisterProgramButton from '@/components/RegisterProgramButton';
 
 export const dynamicParams = false;
@@ -22,10 +24,13 @@ export async function generateMetadata({
   const post = getBlogBySlug(slug);
   if (!post) return { title: 'Article Not Found' };
 
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-  };
+    path: `/blogs/${post.slug}`,
+    type: 'article',
+    image: { url: post.coverImage, alt: post.title },
+  });
 }
 
 export default async function BlogDetailPage({
@@ -46,14 +51,14 @@ export default async function BlogDetailPage({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-slate-500 hover:text-[#e16922] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-slate-500 hover:text-ink-orange transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Blogs</span>
           </Link>
 
           <div className="space-y-3">
-            <span className="eyebrow-orange">{post.category}</span>
+            <span className="eyebrow-orange"><HindiText>{post.category}</HindiText></span>
             <h1 className="text-3xl sm:text-5xl font-display font-black text-slate-950 tracking-tight leading-[1.12]">
               {post.title}
             </h1>
@@ -77,7 +82,7 @@ export default async function BlogDetailPage({
             </div>
 
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 text-xs font-bold text-slate-700">
-              <Clock className="w-3.5 h-3.5 text-[#0284c7]" />
+              <Clock className="w-3.5 h-3.5 text-ink-cyan" />
               {post.readTime}
             </span>
           </div>
@@ -87,7 +92,7 @@ export default async function BlogDetailPage({
               src={post.coverImage}
               alt={post.title}
               fill
-              priority
+              preload
               sizes="(max-width: 1024px) 100vw, 850px"
               className="object-cover"
             />
@@ -161,7 +166,7 @@ export default async function BlogDetailPage({
                       key={item}
                       className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#e16922] shrink-0 mt-1" />
+                      <CheckCircle2 className="w-4 h-4 text-ink-orange shrink-0 mt-1" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -178,7 +183,7 @@ export default async function BlogDetailPage({
           {/* Bottom Article CTA */}
           <div className="mt-10 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-6 rounded-2xl">
             <div className="space-y-1 text-center sm:text-left">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#e16922]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-ink-orange">
                 Experience Shrimad Bhagavad Gita
               </p>
               <h3 className="text-lg font-display font-black text-slate-950">
@@ -195,7 +200,7 @@ export default async function BlogDetailPage({
                 href="/our-books"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-slate-300 text-slate-900 font-display font-bold text-sm hover:bg-slate-100 transition-colors"
               >
-                <BookOpen className="w-4 h-4 text-[#0284c7]" />
+                <BookOpen className="w-4 h-4 text-ink-cyan" />
                 <span>Our Books</span>
               </Link>
             </div>
@@ -225,13 +230,13 @@ export default async function BlogDetailPage({
                 />
               </div>
               <div className="p-5 space-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#e16922]">
-                  {r.category}
+                <span className="text-[12px] font-bold uppercase tracking-wider text-ink-orange">
+                  <HindiText>{r.category}</HindiText>
                 </span>
-                <h3 className="text-base font-display font-bold text-slate-950 group-hover:text-[#0284c7] transition-colors">
+                <h3 className="text-base font-display font-bold text-slate-950 group-hover:text-ink-cyan transition-colors">
                   {r.title}
                 </h3>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0284c7] pt-1">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-cyan pt-1">
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

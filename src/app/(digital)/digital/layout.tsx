@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import DigitalNavbar from '@/components/DigitalNavbar';
 import DigitalFooter from '@/components/DigitalFooter';
 import ProposalModalProvider from '@/components/ProposalModalProvider';
+import { DIGITAL_SITE_ORIGIN } from '@/lib/site-config';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(DIGITAL_SITE_ORIGIN),
   title: {
     default: 'Hone ST Digital Solutions | AI Automation, SEO/AEO/GEO, Web Software & LMS',
     template: '%s | Hone ST Digital Solutions',
@@ -18,15 +20,6 @@ export const metadata: Metadata = {
     'Interactive LMS E-Learning Development',
     'Instructional Design & Content Digitization',
   ],
-  openGraph: {
-    title: 'Hone ST Digital Solutions | AI Automation, SEO/AEO/GEO, Web Software & LMS',
-    description:
-      'AI Agents & Automation, SEO/AEO/GEO, Web, App & Custom Software, and Interactive LMS & Content Digitization.',
-    url: 'https://digital.honestsol.com',
-    siteName: 'Hone ST Digital Solutions',
-    locale: 'en_IN',
-    type: 'website',
-  },
 };
 
 export default function DigitalSiteLayout({

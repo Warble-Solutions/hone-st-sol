@@ -25,7 +25,8 @@ import {
 } from '@/components/DigitalServiceInteractiveSections';
 import FAQAccordion from '@/components/FAQAccordion';
 import ContactForm from '@/components/ContactForm';
-import { DIGITAL_SITE_ORIGIN, getDigitalSiteUrl } from '@/lib/site-config';
+import { getDigitalSiteUrl } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -42,14 +43,13 @@ export async function generateMetadata({
   const service = getDigitalServiceBySlug(slug);
   if (!service) return { title: 'Service Not Found' };
 
-  return {
+  return pageMetadata({
+    site: 'digital',
     title: service.metaTitle,
     description: service.metaDescription,
     keywords: service.keywords,
-    alternates: {
-      canonical: `${DIGITAL_SITE_ORIGIN}/${service.slug}`,
-    },
-  };
+    path: `/${service.slug}`,
+  });
 }
 
 export default async function DigitalServiceLandingPage({
@@ -216,7 +216,7 @@ export default async function DigitalServiceLandingPage({
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A101F]/80 via-transparent to-transparent" />
-              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070B14]/85 border border-white/15 text-[11px] font-semibold text-[#ff8c42]">
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#070B14]/85 border border-white/15 text-[12px] font-semibold text-[#ff8c42]">
                 {relatedCase.sector}
               </span>
             </div>
@@ -231,7 +231,7 @@ export default async function DigitalServiceLandingPage({
               <div className="grid grid-cols-3 divide-x divide-white/10 pt-2 border-t border-white/10">
                 {relatedCase.metrics.map((m, idx) => (
                   <div key={m.label} className={idx > 0 ? 'pl-4' : 'pr-4'}>
-                    <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[12px] uppercase tracking-wider text-slate-400 block">
                       {m.label}
                     </span>
                     <strong className="text-xs sm:text-sm font-display font-bold text-[#28c2ff] mt-0.5 block">
@@ -319,7 +319,7 @@ export default async function DigitalServiceLandingPage({
             </h2>
             <Link
               href={getDigitalSiteUrl('/')}
-              className="text-xs font-display font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#e16922] transition-colors"
+              className="text-xs font-display font-bold uppercase tracking-wider text-ink-cyan hover:text-ink-orange transition-colors"
             >
               Back to Digital Overview &rarr;
             </Link>
@@ -344,7 +344,7 @@ export default async function DigitalServiceLandingPage({
                 </div>
                 <div className="p-5 flex items-start justify-between gap-3 flex-1">
                   <div className="min-w-0 space-y-1">
-                    <span className="text-base font-display font-bold text-slate-950 group-hover:text-[#0284c7] transition-colors block leading-snug">
+                    <span className="text-base font-display font-bold text-slate-950 group-hover:text-ink-cyan transition-colors block leading-snug">
                       {item.shortTitle}
                     </span>
                     <span className="text-xs text-slate-500 line-clamp-2 block leading-relaxed">
@@ -352,7 +352,7 @@ export default async function DigitalServiceLandingPage({
                     </span>
                   </div>
                   <ArrowUpRight
-                    className="w-4 h-4 text-slate-400 group-hover:text-[#e16922] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 mt-1"
+                    className="w-4 h-4 text-slate-400 group-hover:text-ink-orange transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 mt-1"
                     aria-hidden="true"
                   />
                 </div>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { YouTubeIcon } from './SocialIcons';
+import HindiText from './HindiText';
 import OpenProposalButton from './OpenProposalButton';
 import BrochureDownloadButton from './BrochureDownloadButton';
 import type { BrochureId } from './BrochureModal';
@@ -97,8 +98,8 @@ export default function CinematicBanner({
     <section
       className={`relative w-full bg-[#070B14] text-white overflow-hidden flex items-center justify-center ${
         tall
-          ? 'min-h-[82svh] sm:min-h-[88svh] max-h-[960px] py-28 sm:py-36'
-          : 'min-h-[60svh] sm:min-h-[70svh] max-h-[750px] py-24 sm:py-32'
+          ? 'min-h-[min(82svh,960px)] sm:min-h-[min(88svh,960px)] py-28 sm:py-36'
+          : 'min-h-[min(60svh,750px)] sm:min-h-[min(70svh,750px)] py-24 sm:py-32'
       }`}
     >
       {/* Background Layer: Either Full-Bleed Photography OR Linear/Stripe-Style Dark Architectural Canvas */}
@@ -189,7 +190,7 @@ export default function CinematicBanner({
               src={image}
               alt={imageAlt}
               fill
-              priority
+              preload
               sizes="100vw"
               className="object-cover object-center brightness-[0.62]"
             />
@@ -222,7 +223,7 @@ export default function CinematicBanner({
           <p
             className={`text-xs font-display font-extrabold uppercase tracking-[0.24em] ${labelClass}`}
           >
-            {label}
+            <HindiText>{label}</HindiText>
           </p>
         )}
 
@@ -279,7 +280,7 @@ export default function CinematicBanner({
                 href={ctaHref}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-press inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+                className="btn-press inline-flex items-center gap-2 px-8 py-4 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
               >
                 <span>{ctaLabel}</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -289,7 +290,7 @@ export default function CinematicBanner({
             {ctaType === 'anchor' && ctaHref && (
               <a
                 href={ctaHref}
-                className="btn-press inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+                className="btn-press inline-flex items-center gap-2 px-8 py-4 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -299,7 +300,7 @@ export default function CinematicBanner({
             {ctaType === 'link' && ctaHref && (
               <Link
                 href={ctaHref}
-                className="btn-press inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#e16922] hover:bg-[#c95919] text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
+                className="btn-press inline-flex items-center gap-2 px-8 py-4 rounded-full bg-action-orange hover:bg-action-orange-hover text-white font-display font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#e16922]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff8c42]"
               >
                 <span>{ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

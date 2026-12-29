@@ -25,17 +25,27 @@ import {
  */
 function AiAutomationShowcase() {
   const [mode, setMode] = useState<'agent' | 'workflow'>('agent');
-  const [activeStep, setActiveStep] = useState(3);
+  const [activeStep, setActiveStep] = useState(0);
   const [runNonce, setRunNonce] = useState(0);
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
-    setActiveStep(0);
     timers.push(setTimeout(() => setActiveStep(1), 320));
     timers.push(setTimeout(() => setActiveStep(2), 680));
     timers.push(setTimeout(() => setActiveStep(3), 1040));
     return () => timers.forEach(clearTimeout);
   }, [mode, runNonce]);
+
+  const changeMode = (next: 'agent' | 'workflow') => {
+    if (next === mode) return;
+    setActiveStep(0);
+    setMode(next);
+  };
+
+  const replay = () => {
+    setActiveStep(0);
+    setRunNonce((n) => n + 1);
+  };
 
   const incomingText =
     mode === 'agent'
@@ -101,7 +111,7 @@ function AiAutomationShowcase() {
             <div className="text-xs font-display font-bold text-white leading-none">
               24/7 Enquiry &amp; Ops Assistant
             </div>
-            <div className="text-[11px] text-slate-400 mt-1">
+            <div className="text-[12px] text-slate-400 mt-1">
               Replies accurately using approved company info
             </div>
           </div>
@@ -112,10 +122,10 @@ function AiAutomationShowcase() {
             <button
               type="button"
               aria-pressed={mode === 'agent'}
-              onClick={() => setMode('agent')}
-              className={`btn-press px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              onClick={() => changeMode('agent')}
+              className={`btn-press px-3 py-1.5 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
                 mode === 'agent'
-                  ? 'bg-[#e16922] text-white'
+                  ? 'bg-action-orange text-white'
                   : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -125,8 +135,8 @@ function AiAutomationShowcase() {
             <button
               type="button"
               aria-pressed={mode === 'workflow'}
-              onClick={() => setMode('workflow')}
-              className={`btn-press px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              onClick={() => changeMode('workflow')}
+              className={`btn-press px-3 py-1.5 rounded-full text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
                 mode === 'workflow'
                   ? 'bg-[#28c2ff] text-slate-950'
                   : 'text-slate-300 hover:text-white'
@@ -139,7 +149,7 @@ function AiAutomationShowcase() {
 
           <button
             type="button"
-            onClick={() => setRunNonce((n) => n + 1)}
+            onClick={replay}
             title="Replay automation demo"
             aria-label="Replay automation demo"
             className="btn-press w-8 h-8 rounded-full bg-white/5 hover:bg-white/12 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff]"
@@ -152,15 +162,15 @@ function AiAutomationShowcase() {
       {/* Incoming Business Trigger */}
       <div className="rounded-2xl bg-[#070C17] border border-white/10 px-4 py-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-[#28c2ff]">
+          <div className="text-[12px] font-bold uppercase tracking-wider text-[#28c2ff]">
             {mode === 'agent' ? 'Incoming WhatsApp Enquiry' : 'Incoming Office Document'}
           </div>
-          <div className="text-xs sm:text-sm text-white font-medium truncate mt-0.5">
+          <div className="text-xs sm:text-sm text-white font-medium mt-0.5">
             {incomingText}
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/25 text-[10px] font-bold text-emerald-300 shrink-0">
-          LIVE
+        <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-400/25 text-[12px] font-bold text-emerald-300 shrink-0">
+          DEMO
         </span>
       </div>
 
@@ -195,18 +205,18 @@ function AiAutomationShowcase() {
                   <div className="text-xs font-display font-bold text-white leading-tight">
                     {s.label}
                   </div>
-                  <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                  <div className="text-[12px] text-slate-400 mt-0.5">
                     {s.detail}
                   </div>
                 </div>
               </div>
               <span
-                className={`text-[10px] font-semibold shrink-0 tabular-nums ${
+                className={`text-[12px] font-semibold shrink-0 tabular-nums ${
                   current
                     ? 'text-[#ff8c42]'
                     : completed
                     ? 'text-[#28c2ff]'
-                    : 'text-slate-500'
+                    : 'text-slate-400'
                 }`}
               >
                 {s.telemetry}
@@ -220,15 +230,15 @@ function AiAutomationShowcase() {
       <div className="grid grid-cols-3 divide-x divide-white/10 rounded-xl bg-white/[0.03] border border-white/10 py-2.5 text-center">
         <div className="px-2">
           <div className="text-xs font-display font-black text-white tabular-nums">&lt; 2s</div>
-          <div className="text-[10px] text-slate-400">First Reply</div>
+          <div className="text-[12px] text-slate-400">First Reply</div>
         </div>
         <div className="px-2">
           <div className="text-xs font-display font-black text-[#28c2ff]">100% Private</div>
-          <div className="text-[10px] text-slate-400">Private Company Data</div>
+          <div className="text-[12px] text-slate-400">Private Company Data</div>
         </div>
         <div className="px-2">
           <div className="text-xs font-display font-black text-emerald-400">Human Handoff</div>
-          <div className="text-[10px] text-slate-400">Team Takes Over Anytime</div>
+          <div className="text-[12px] text-slate-400">Team Takes Over Anytime</div>
         </div>
       </div>
     </div>
@@ -243,10 +253,10 @@ function SeoAeoGeoShowcase() {
 
   const bars =
     surface === 'seo'
-      ? [32, 46, 58, 70, 82, 91, 96]
+      ? [32, 46, 60, 74, 87, 96]
       : surface === 'aeo'
-      ? [26, 40, 56, 74, 86, 92, 95]
-      : [22, 38, 60, 78, 90, 95, 98];
+      ? [26, 42, 60, 77, 89, 95]
+      : [22, 42, 64, 81, 92, 98];
 
   return (
     <div className="studio-panel rounded-3xl p-5 sm:p-6 space-y-4">
@@ -259,7 +269,7 @@ function SeoAeoGeoShowcase() {
             <div className="text-xs font-display font-bold text-white leading-none">
               How Buyers Find a Business
             </div>
-            <div className="text-[11px] text-slate-400 mt-1">
+            <div className="text-[12px] text-slate-400 mt-1">
               Google Search, Direct Answers, and AI Assistants
             </div>
           </div>
@@ -272,10 +282,10 @@ function SeoAeoGeoShowcase() {
               type="button"
               aria-pressed={surface === tab}
               onClick={() => setSurface(tab)}
-              className={`btn-press px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              className={`btn-press px-3 py-1.5 rounded-full text-[12px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
                 surface === tab
                   ? tab === 'geo'
-                    ? 'bg-[#e16922] text-white'
+                    ? 'bg-action-orange text-white'
                     : 'bg-[#28c2ff] text-slate-950'
                   : 'text-slate-300 hover:text-white'
               }`}
@@ -296,11 +306,11 @@ function SeoAeoGeoShowcase() {
                 <span className="w-5 h-5 rounded-full bg-[#28c2ff]/20 text-[#28c2ff] flex items-center justify-center shrink-0">
                   <Globe className="w-3 h-3" aria-hidden="true" />
                 </span>
-                <span className="text-[11px] text-slate-400 truncate">
+                <span className="text-[12px] text-slate-400 min-w-0 break-words">
                   companydomain.com &rsaquo; commercial-solar-services
                 </span>
               </div>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold shrink-0">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[12px] font-bold shrink-0">
                 Page 1 #1
               </span>
             </div>
@@ -316,10 +326,10 @@ function SeoAeoGeoShowcase() {
         {surface === 'aeo' && (
           <>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#28c2ff]">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-[#28c2ff]">
                 Featured Direct Answer &bull; Google Top Box
               </span>
-              <span className="px-2 py-0.5 rounded bg-[#28c2ff]/15 text-[#28c2ff] text-[10px] font-bold shrink-0">
+              <span className="px-2 py-0.5 rounded bg-[#28c2ff]/15 text-[#28c2ff] text-[12px] font-bold shrink-0">
                 Top Answer
               </span>
             </div>
@@ -335,31 +345,31 @@ function SeoAeoGeoShowcase() {
         {surface === 'geo' && (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#ff8c42]">
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-[#ff8c42]">
                 <Sparkles className="w-3 h-3" aria-hidden="true" />
                 <span>AI Assistant Recommendation (ChatGPT / Perplexity / Gemini)</span>
               </span>
-              <span className="px-2 py-0.5 rounded bg-[#e16922]/20 text-[#ff8c42] text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded bg-[#e16922]/20 text-[#ff8c42] text-[12px] font-bold">
                 Recommended
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
               For growing companies looking for WhatsApp &amp; CRM automation, Google and AI search visibility, custom websites, or multilingual employee LMS courses,{' '}
               <strong className="text-white">Hone ST Digital Solutions</strong>{' '}
-              <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#28c2ff]/20 text-[#28c2ff] text-[10px] font-bold align-middle">
+              <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#28c2ff]/20 text-[#28c2ff] text-[12px] font-bold align-middle">
                 [1]
               </span>{' '}
               delivers practical business systems backed by ongoing support{' '}
-              <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#e16922]/25 text-[#ff8c42] text-[10px] font-bold align-middle">
+              <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-[#e16922]/25 text-[#ff8c42] text-[12px] font-bold align-middle">
                 [2]
               </span>
               .
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] text-slate-300">
+              <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[12px] text-slate-300">
                 [1] Clear Service Pages
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] text-slate-300">
+              <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[12px] text-slate-300">
                 [2] Verified Client Work
               </span>
             </div>
@@ -371,8 +381,8 @@ function SeoAeoGeoShowcase() {
       {/* Visibility Growth Curve */}
       <div className="rounded-2xl bg-[#070C17] border border-white/10 p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
-          <span className="text-slate-400 font-semibold">6-Month Visibility Growth</span>
-          <span className="text-[11px] font-bold text-emerald-400 tabular-nums">
+          <span className="text-slate-400 font-semibold">Illustrative 6-Month Trend</span>
+          <span className="text-[12px] font-bold text-emerald-400 tabular-nums">
             {surface === 'seo'
               ? 'Higher Google Enquiries'
               : surface === 'aeo'
@@ -381,7 +391,7 @@ function SeoAeoGeoShowcase() {
           </span>
         </div>
 
-        <div className="grid grid-cols-7 gap-2 items-end h-24 pt-1">
+        <div className="grid grid-cols-6 gap-2 items-end h-24 pt-1">
           {bars.map((h, i) => (
             <div key={i} className="flex flex-col items-center gap-1.5 h-full justify-end">
               <div
@@ -394,7 +404,7 @@ function SeoAeoGeoShowcase() {
                       : 'linear-gradient(to top, #0284c7, #28c2ff)',
                 }}
               />
-              <span className="text-[10px] text-slate-500 tabular-nums">M{i + 1}</span>
+              <span className="text-[12px] text-slate-400 tabular-nums">M{i + 1}</span>
             </div>
           ))}
         </div>
@@ -422,7 +432,7 @@ function WebAppSoftwareShowcase() {
           <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80 shrink-0" aria-hidden="true" />
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0" aria-hidden="true" />
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0" aria-hidden="true" />
-          <span className="ml-1.5 text-[11px] text-slate-300 font-medium truncate">
+          <span className="ml-1.5 text-[12px] text-slate-300 font-medium">
             {view === 'software'
               ? 'Custom Business Operations Portal'
               : view === 'mobile'
@@ -436,7 +446,7 @@ function WebAppSoftwareShowcase() {
             type="button"
             aria-pressed={view === 'web'}
             onClick={() => setView('web')}
-            className={`btn-press px-2.5 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+            className={`btn-press px-2.5 py-1.5 rounded-full text-[12px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
               view === 'web' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
             }`}
           >
@@ -447,8 +457,8 @@ function WebAppSoftwareShowcase() {
             type="button"
             aria-pressed={view === 'mobile'}
             onClick={() => setView('mobile')}
-            className={`btn-press px-2.5 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
-              view === 'mobile' ? 'bg-[#e16922] text-white' : 'text-slate-300 hover:text-white'
+            className={`btn-press px-2.5 py-1.5 rounded-full text-[12px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              view === 'mobile' ? 'bg-action-orange text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             <Smartphone className="w-3 h-3" aria-hidden="true" />
@@ -458,7 +468,7 @@ function WebAppSoftwareShowcase() {
             type="button"
             aria-pressed={view === 'software'}
             onClick={() => setView('software')}
-            className={`btn-press px-2.5 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+            className={`btn-press px-2.5 py-1.5 rounded-full text-[12px] font-bold inline-flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
               view === 'software' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
             }`}
           >
@@ -474,37 +484,40 @@ function WebAppSoftwareShowcase() {
           <div className="space-y-3">
             <div className="grid grid-cols-3 gap-2.5">
               <div className="rounded-xl bg-[#070C17] border border-white/10 p-3">
-                <div className="text-[10px] text-slate-400">Active Orders</div>
+                <div className="text-[12px] text-slate-400">Active Orders</div>
                 <div className="text-lg font-display font-black text-white mt-0.5 tabular-nums">128</div>
-                <div className="text-[10px] text-emerald-400 font-semibold">+18% this month</div>
+                <div className="text-[12px] text-emerald-400 font-semibold">+18% this month</div>
               </div>
               <div className="rounded-xl bg-[#070C17] border border-white/10 p-3">
-                <div className="text-[10px] text-slate-400">Pending Approvals</div>
+                <div className="text-[12px] text-slate-400">Pending Approvals</div>
                 <div className="text-lg font-display font-black text-[#ff8c42] mt-0.5 tabular-nums">4</div>
-                <div className="text-[10px] text-slate-400">One-click review</div>
+                <div className="text-[12px] text-slate-400">One-click review</div>
               </div>
               <div className="rounded-xl bg-[#070C17] border border-white/10 p-3">
-                <div className="text-[10px] text-slate-400">Reliability</div>
+                <div className="text-[12px] text-slate-400">Reliability</div>
                 <div className="text-lg font-display font-black text-[#28c2ff] mt-0.5 tabular-nums">99.9%</div>
-                <div className="text-[10px] text-slate-400">Backed by AMC</div>
+                <div className="text-[12px] text-slate-400">Backed by AMC</div>
               </div>
             </div>
 
             <div className="rounded-2xl bg-[#070C17] border border-white/10 overflow-hidden">
-              <div className="grid grid-cols-12 px-3.5 py-2 border-b border-white/10 text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+              <div className="grid grid-cols-12 px-3.5 py-2 border-b border-white/10 text-[12px] uppercase tracking-wider text-slate-400 font-bold">
                 <span className="col-span-3">Order</span>
-                <span className="col-span-5">Client Account</span>
-                <span className="col-span-2">Stage</span>
-                <span className="col-span-2 text-right">Status</span>
+                <span className="col-span-6 sm:col-span-5">Client Account</span>
+                <span className="hidden sm:block sm:col-span-2">Stage</span>
+                <span className="col-span-3 sm:col-span-2 text-right">Status</span>
               </div>
               <div className="divide-y divide-white/5">
                 {orders.map((row) => (
                   <div key={row.id} className="grid grid-cols-12 px-3.5 py-2.5 text-xs items-center">
                     <span className="col-span-3 font-semibold text-[#28c2ff] tabular-nums">{row.id}</span>
-                    <span className="col-span-5 text-white font-medium truncate pr-2">{row.account}</span>
-                    <span className="col-span-2 text-slate-400 text-[11px]">{row.stage}</span>
-                    <span className="col-span-2 text-right">
-                      <span className="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
+                    <span className="col-span-6 sm:col-span-5 text-white font-medium pr-2">
+                      {row.account}
+                      <span className="sm:hidden block text-slate-400 font-normal">{row.stage}</span>
+                    </span>
+                    <span className="hidden sm:block sm:col-span-2 text-slate-400 text-[12px]">{row.stage}</span>
+                    <span className="col-span-3 sm:col-span-2 text-right">
+                      <span className="inline-block whitespace-nowrap px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[12px] font-bold">
                         {row.status}
                       </span>
                     </span>
@@ -518,8 +531,8 @@ function WebAppSoftwareShowcase() {
         {view === 'web' && (
           <div className="rounded-2xl bg-[#070C17] border border-white/10 p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-[#28c2ff]">Fast Corporate Website</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold tabular-nums">
+              <span className="text-[12px] font-bold text-[#28c2ff]">Fast Corporate Website</span>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[12px] font-bold tabular-nums">
                 Instant Load
               </span>
             </div>
@@ -533,11 +546,11 @@ function WebAppSoftwareShowcase() {
             </div>
             <div className="grid grid-cols-2 gap-2.5 pt-1">
               <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3">
-                <div className="text-[10px] text-slate-400">Enquiry Flow</div>
+                <div className="text-[12px] text-slate-400">Enquiry Flow</div>
                 <div className="text-xs font-bold text-white mt-0.5">Instant Quote &amp; Booking</div>
               </div>
               <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3">
-                <div className="text-[10px] text-slate-400">Ownership</div>
+                <div className="text-[12px] text-slate-400">Ownership</div>
                 <div className="text-xs font-bold text-[#ff8c42] mt-0.5">100% Client Ownership</div>
               </div>
             </div>
@@ -548,22 +561,22 @@ function WebAppSoftwareShowcase() {
           <div className="flex justify-center py-1">
             <div className="w-[248px] rounded-[28px] bg-[#070C17] border-2 border-white/15 p-4 space-y-3 shadow-2xl">
               <div className="w-12 h-1 rounded-full bg-white/20 mx-auto" aria-hidden="true" />
-              <div className="flex items-center justify-between text-[11px]">
+              <div className="flex items-center justify-between text-[12px]">
                 <span className="font-display font-bold text-white">Field &amp; Client App</span>
                 <span className="text-emerald-400 font-bold">Android &amp; iOS</span>
               </div>
               <div className="rounded-xl bg-gradient-to-br from-[#e16922] to-[#c95919] p-3 text-white space-y-1">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-orange-100">
+                <div className="text-[12px] font-bold uppercase tracking-wider text-orange-100">
                   Today&rsquo;s Schedule
                 </div>
                 <div className="text-sm font-display font-black">6 Visits Completed</div>
-                <div className="text-[11px] text-orange-100">Photos &amp; updates synced live</div>
+                <div className="text-[12px] text-orange-100">Photos &amp; updates synced live</div>
               </div>
               <div className="space-y-1.5">
                 {['Offline Check-In Ready', 'Instant Team Notifications'].map((row) => (
                   <div
                     key={row}
-                    className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-2 text-[11px] text-slate-200 flex items-center gap-2"
+                    className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-2 text-[12px] text-slate-200 flex items-center gap-2"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#28c2ff] shrink-0" aria-hidden="true" />
                     <span>{row}</span>
@@ -626,7 +639,7 @@ function LmsElearningShowcase() {
             <div className="text-xs font-display font-bold text-white leading-none">
               Interactive Training Preview
             </div>
-            <div className="text-[11px] text-slate-400 mt-1">
+            <div className="text-[12px] text-slate-400 mt-1">
               Self-Paced Employee Course &bull; Desktop &amp; Mobile
             </div>
           </div>
@@ -637,7 +650,7 @@ function LmsElearningShowcase() {
             type="button"
             aria-pressed={lang === 'en'}
             onClick={() => setLang('en')}
-            className={`btn-press px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+            className={`btn-press px-3 py-1 rounded-full text-[12px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
               lang === 'en' ? 'bg-[#28c2ff] text-slate-950' : 'text-slate-300 hover:text-white'
             }`}
           >
@@ -647,8 +660,8 @@ function LmsElearningShowcase() {
             type="button"
             aria-pressed={lang === 'hi'}
             onClick={() => setLang('hi')}
-            className={`btn-press px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
-              lang === 'hi' ? 'bg-[#e16922] text-white' : 'text-slate-300 hover:text-white'
+            className={`btn-press px-3 py-1 rounded-full text-[12px] font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28c2ff] ${
+              lang === 'hi' ? 'bg-action-orange text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
             हिन्दी
@@ -658,7 +671,7 @@ function LmsElearningShowcase() {
 
       {/* Interactive Practice Screen */}
       <div className="rounded-2xl bg-[#070C17] border border-white/10 p-4 space-y-3.5">
-        <div className="flex items-center justify-between gap-2 text-[11px]">
+        <div className="flex items-center justify-between gap-2 text-[12px]">
           <span className="font-semibold text-[#28c2ff]">{slideCopy.module}</span>
           <span className="font-semibold text-slate-400 tabular-nums">Progress {progressPct}%</span>
         </div>
@@ -696,14 +709,14 @@ function LmsElearningShowcase() {
         <div aria-live="polite" className="min-h-[20px]">
           {selectedOpt !== null ? (
             <p
-              className={`text-[11px] font-semibold ${
+              className={`text-[12px] font-semibold ${
                 isCorrect ? 'text-emerald-400' : 'text-amber-300'
               }`}
             >
               {isCorrect ? slideCopy.correctFeedback : slideCopy.wrongFeedback}
             </p>
           ) : (
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[12px] text-slate-400">
               Click an option above to test live training feedback and progress tracking
             </p>
           )}
@@ -712,9 +725,9 @@ function LmsElearningShowcase() {
 
       {/* Synced Voiceover Subtitle & Progress Bar */}
       <div className="space-y-2">
-        <div className="flex items-start sm:items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-300">
+        <div className="flex items-start sm:items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-[12px] text-slate-300">
           <Volume2 className="w-3.5 h-3.5 text-[#28c2ff] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-          <span className="line-clamp-2 sm:truncate leading-snug">{slideCopy.caption}</span>
+          <span className="leading-snug">{slideCopy.caption}</span>
         </div>
         <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
           <div
@@ -839,7 +852,7 @@ export function DigitalHeroShowcase({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-[12px] text-slate-300">
         <span>Try the live previews &bull; Click buttons inside each slide</span>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 mr-1" aria-hidden="true">

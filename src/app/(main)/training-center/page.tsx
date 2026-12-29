@@ -1,38 +1,28 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Monitor, Users, Wifi, Mic, CheckCircle2, MapPin } from 'lucide-react';
+import { Monitor, Users, Wifi, Mic, MapPin } from 'lucide-react';
 import CinematicBanner from '@/components/CinematicBanner';
 import ContactForm from '@/components/ContactForm';
 import { SITE_CONFIG } from '@/lib/site-config';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'State-of-the-Art Training Centre in Ahmedabad',
   description:
     'Book Hone ST Solutions Training Centre at Titanium Business Park, Makarba, Ahmedabad. Includes a 75" Smart Board, 25+ ergonomic chairs, and podcast/video acoustics, available hourly to full day.',
-};
+  path: '/training-center',
+});
 
 const centrePhotos = [
-  { src: '/images/centre/centre-1.png', label: '75" Interactive HD Smart Board & Main Classroom' },
-  { src: '/images/centre/centre-2.png', label: '25+ Ergonomic Writing-Pad Chairs & Shloka Wall' },
-  { src: '/images/centre/centre-4.png', label: 'Wall of Fame & Acoustic Wood Interiors' },
-  { src: '/images/centre/centre-7.png', label: 'Interactive Group Discussion & Seminar Setup' },
+  { src: '/images/centre/centre-1.jpg', label: '75" Interactive HD Smart Board & Main Classroom' },
+  { src: '/images/centre/centre-2.jpg', label: '25+ Ergonomic Writing-Pad Chairs & Shloka Wall' },
+  { src: '/images/centre/centre-4.jpg', label: 'Wall of Fame & Acoustic Wood Interiors' },
+  { src: '/images/centre/centre-7.jpg', label: 'Interactive Group Discussion & Seminar Setup' },
   { src: '/images/gallery/live-session-02.jpg', label: 'Corporate Batch Seated at Our Makarba Hall' },
-  { src: '/images/centre/centre-3.png', label: 'Visiting Advisory Seminar Hosted at the Centre' },
-  { src: '/images/centre/centre-6.png', label: 'Investor Education Session on the 75" Smart Board' },
-  { src: '/images/centre/centre-8.png', label: 'External Financial Literacy Batch Venue Booking' },
-];
-
-const eventTypes = [
-  'Corporate Training',
-  'Workshops & Skill India',
-  'Business / Sales Reviews',
-  'Month-End Meetings',
-  'Panel Discussions',
-  'Podcasts & Interviews',
-  'Video & Reels Shoots',
-  'Product Launches',
-  'Investor Education Programs',
+  { src: '/images/centre/centre-3.jpg', label: 'Visiting Advisory Seminar Hosted at the Centre' },
+  { src: '/images/centre/centre-6.jpg', label: 'Investor Education Session on the 75" Smart Board' },
+  { src: '/images/centre/centre-8.jpg', label: 'External Financial Literacy Batch Venue Booking' },
 ];
 
 const eventCards = [
@@ -59,7 +49,7 @@ export default function TrainingCenterPage() {
     <div className="bg-[#f8fafc] min-h-screen">
       {/* Full-Bleed Cinematic Banner */}
       <CinematicBanner
-        image="/images/centre/centre-1.png"
+        image="/images/centre/centre-1.jpg"
         imageAlt="Hone ST Solutions Training Centre in Ahmedabad"
         label="Makarba · Ahmedabad"
         labelColor="orange"
@@ -98,22 +88,22 @@ export default function TrainingCenterPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="p-6 rounded-2xl bg-white border border-slate-200/90 space-y-2 shadow-2xs">
-              <Monitor className="w-7 h-7 text-[#e16922]" />
+              <Monitor className="w-7 h-7 text-ink-orange" />
               <h3 className="text-lg font-display font-bold text-slate-950">75&Prime; Smart Board</h3>
               <p className="text-xs sm:text-sm text-slate-600">Interactive HD display for presentations, teaching, and video</p>
             </div>
             <div className="p-6 rounded-2xl bg-white border border-slate-200/90 space-y-2 shadow-2xs">
-              <Users className="w-7 h-7 text-[#0284c7]" />
+              <Users className="w-7 h-7 text-ink-cyan" />
               <h3 className="text-lg font-display font-bold text-slate-950">25+ Ergonomic Chairs</h3>
               <p className="text-xs sm:text-sm text-slate-600">Comfortable seating with fold-out writing pads</p>
             </div>
             <div className="p-6 rounded-2xl bg-white border border-slate-200/90 space-y-2 shadow-2xs">
-              <Wifi className="w-7 h-7 text-[#e16922]" />
+              <Wifi className="w-7 h-7 text-ink-orange" />
               <h3 className="text-lg font-display font-bold text-slate-950">High-Speed WiFi</h3>
               <p className="text-xs sm:text-sm text-slate-600">Dependable internet for hybrid sessions and live streaming</p>
             </div>
             <div className="p-6 rounded-2xl bg-white border border-slate-200/90 space-y-2 shadow-2xs">
-              <Mic className="w-7 h-7 text-[#0284c7]" />
+              <Mic className="w-7 h-7 text-ink-cyan" />
               <h3 className="text-lg font-display font-bold text-slate-950">Video &amp; Podcast Ready</h3>
               <p className="text-xs sm:text-sm text-slate-600">Well-lit, quiet room for reels, shoots, and interviews</p>
             </div>
@@ -142,7 +132,7 @@ export default function TrainingCenterPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-sm">
               <Image
-                src="/images/centre/centre-4.png"
+                src="/images/centre/centre-4.jpg"
                 alt="Hone ST Solutions Ahmedabad Training Centre Interior"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"

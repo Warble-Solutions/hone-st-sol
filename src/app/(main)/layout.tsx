@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import MainNavbar from '@/components/MainNavbar';
 import MainFooter from '@/components/MainFooter';
 import BookingModalProvider from '@/components/BookingModalProvider';
-import { SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG, MAIN_SITE_ORIGIN } from '@/lib/site-config';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(MAIN_SITE_ORIGIN),
   title: {
     default: 'Hone ST Solutions | Bhagavad Gita, Business Consulting & Corporate Training',
     template: '%s | Hone ST Solutions',
@@ -22,15 +23,6 @@ export const metadata: Metadata = {
     'Sandhya Kundu',
   ],
   authors: [{ name: 'Prasun Kundu' }],
-  openGraph: {
-    title: 'Hone ST Solutions | What Mind Can Conceive, Man Can Achieve',
-    description:
-      'Harmonizing Opportunities to Enhance productivity by Nurturing Synergies to Transform organizations and Individuals.',
-    url: 'https://honestsol.com',
-    siteName: 'Hone ST Solutions',
-    locale: 'en_IN',
-    type: 'website',
-  },
 };
 
 export default function MainSiteLayout({
