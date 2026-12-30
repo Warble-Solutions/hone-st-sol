@@ -40,11 +40,11 @@ const DIGITAL_SLIDES = [
   {
     slug: 'lms-content-digitization',
     label: 'Workforce Learning',
-    titlePrefix: 'Interactive LMS &',
-    titleHighlight: 'E-Learning',
+    titlePrefix: 'Corporate E-Training and',
+    titleHighlight: 'Content Digitization',
     subtitle: 'Multilingual employee training courses with hands-on practice and completion tracking',
-    image: '/images/digital-work/digital-hero-auditorium.jpg',
-    alt: 'Modern executive learning auditorium with acoustic oak walls',
+    image: '/images/digital-work/etraining-hero-devices.jpg',
+    alt: 'Online training course open on a monitor, laptop and tablet',
     highlightColor: 'text-[#28c2ff]',
   },
 ] as const;

@@ -647,20 +647,20 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     num: '04',
     title: 'LMS & Content Digitization',
     shortTitle: 'LMS & Content Digitization',
-    tagline: 'Interactive E-Learning, Multilingual Courses & Digital Manuals',
-    heroHeadline: 'Interactive E-Learning Courses & Content Digitization Built for High Completion',
+    tagline: 'Interactive E-Training, Multilingual Courses & Digital Manuals',
+    heroHeadline: 'Interactive E-Training Courses & Content Digitization Built for High Completion',
     heroSummary:
       'Turn slide decks, printed SOP binders, and workshops into engaging, trackable online courses in English, Hindi, and regional Indian languages.',
-    studioImage: '/images/digital-work/digital-hero-auditorium.jpg',
+    studioImage: '/images/digital-work/etraining-hero-devices.jpg',
     studioTheme: 'learning',
     galleryImages: [
       { src: '/images/digital-work/digital-craft-audio.jpg', label: 'Multilingual Studio Voiceover Production' },
-      { src: '/images/gallery/reliance-workshop-cohort.jpg', label: 'Enterprise Frontline Workforce Rollout' },
-      { src: '/images/gallery/corporate-handbook-session.jpg', label: 'SOPs & Handbooks Digitized for Staff' },
+      { src: '/images/digital-work/etraining-mobile-learner.jpg', label: 'Mobile Training for Frontline Staff' },
+      { src: '/images/digital-work/etraining-digital-handbook.jpg', label: 'SOPs & Handbooks Digitized for Staff' },
     ],
     enquiryImage: {
-      src: '/images/centre/centre-2.jpg',
-      alt: 'Hone ST Ahmedabad Training Centre learning hall',
+      src: '/images/digital-work/etraining-laptop-learner.jpg',
+      alt: 'Employee taking an interactive online training course on a laptop',
     },
     overviewTitle: 'Interactive Training Teams Actually Finish',
     overviewShort:
@@ -757,10 +757,11 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       'Completion & Quiz Score Tracking',
       'Searchable Digital Handbooks',
     ],
-    metaTitle: 'LMS Course Design, E-Learning & Content Digitization Services',
+    metaTitle: 'Corporate E-Training, LMS & Content Digitization Services',
     metaDescription:
-      'Instructional design, interactive e-learning courses, Hindi and regional language localization, LMS delivery, and manual digitization by Hone ST Digital Solutions.',
+      'Instructional design, interactive e-training (e-learning) courses, Hindi and regional language localization, LMS delivery, and manual digitization by Hone ST Digital Solutions.',
     keywords: [
+      'Corporate E-Training Development',
       'Interactive E-Learning Development India',
       'Instructional Design Services Ahmedabad',
       'LMS Content Digitization',
@@ -776,7 +777,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
       },
       {
         title: 'Editable & LMS-Ready Files',
-        detail: 'Interactive e-learning modules delivered with both editable master files and LMS-ready packages',
+        detail: 'Interactive e-training modules delivered with both editable master files and LMS-ready packages',
       },
       {
         title: 'Multilingual Voice & Captions',
@@ -824,7 +825,7 @@ export const DIGITAL_SERVICES: DigitalServiceItem[] = [
     ],
     faqs: [
       {
-        q: 'Can existing e-learning courses be updated or localized into new languages?',
+        q: 'Can existing e-training courses be updated or localized into new languages?',
         a: 'Yes. Courses can be built from scratch or updated from existing course master files to localize them into Hindi and regional languages, fix navigation or quiz bugs, refresh voiceovers, or update company policies.',
       },
       {
@@ -996,7 +997,7 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     title: 'Interactive Multilingual LMS Courses for Enterprise Workforce Training',
     category: 'LMS & Content Digitization',
     sector: 'Retail Operations & Corporate L&D',
-    coverImage: '/images/gallery/omnimd-interactive-qa.jpg',
+    coverImage: '/images/digital-work/etraining-course-screens.jpg',
     secondaryImage: '/images/digital-work/digital-craft-audio.jpg',
     secondaryCaption: 'Multilingual Studio Voiceover & Vernacular QA',
     accent: '#0284c7',
@@ -1012,7 +1013,7 @@ export const DIGITAL_CASE_STUDIES: DigitalCaseStudy[] = [
     solutionSummary:
       'We redesigned the learning flow, built interactive hands-on practice simulations and knowledge checks, refined Hindi and regional voiceovers with crisp on-screen text, and verified smooth LMS completion tracking.',
     metrics: [
-      { label: 'Format', value: 'Interactive E-Learning' },
+      { label: 'Format', value: 'Interactive E-Training' },
       { label: 'Languages', value: 'English & Indian Languages' },
       { label: 'Delivery', value: 'LMS Tracking Verified' },
     ],

@@ -337,7 +337,7 @@ function SeoAeoGeoShowcase() {
               How do companies convert printed training manuals into trackable online courses?
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Effective corporate e-learning turns SOPs into short interactive screens with hands-on practice, local-language voiceovers, and clear employee completion tracking across desktop and mobile.
+              Effective corporate e-training turns SOPs into short interactive screens with hands-on practice, local-language voiceovers, and clear employee completion tracking across desktop and mobile.
             </p>
           </>
         )}
@@ -593,7 +593,7 @@ function WebAppSoftwareShowcase() {
 }
 
 /**
- * 4. LMS & Content Digitization: Interactive Multilingual E-Learning Course Preview
+ * 4. LMS & Content Digitization: Interactive Multilingual E-Training Course Preview
  */
 function LmsElearningShowcase() {
   const [lang, setLang] = useState<'en' | 'hi'>('en');
@@ -764,7 +764,7 @@ const HERO_TABS = [
   { id: 'ai' as const, label: 'AI Automation', icon: Bot },
   { id: 'seo' as const, label: 'SEO / AEO / GEO', icon: Sparkles },
   { id: 'web' as const, label: 'Web & Software', icon: Monitor },
-  { id: 'lms' as const, label: 'LMS & E-Learning', icon: ShieldCheck },
+  { id: 'lms' as const, label: 'LMS & E-Training', icon: ShieldCheck },
 ];
 
 /**

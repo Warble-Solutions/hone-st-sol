@@ -31,7 +31,7 @@ const digitalFaqs = [
   },
   {
     q: 'What does LMS & Content Digitization cover?',
-    a: 'We handle full instructional design, interactive e-learning course development, hands-on practice simulations, English and regional Indian language localization, LMS-ready delivery, and digital handbook conversion.',
+    a: 'We handle full instructional design, interactive e-training course development, hands-on practice simulations, English and regional Indian language localization, LMS-ready delivery, and digital handbook conversion.',
   },
 ];
 
@@ -144,7 +144,7 @@ export default function DigitalHomePage() {
               },
               {
                 src: '/images/digital-work/digital-craft-audio.jpg',
-                tag: 'LMS & E-Learning',
+                tag: 'LMS & E-Training',
                 title: 'Multilingual Voiceover Studio',
                 href: getDigitalSiteUrl('/lms-content-digitization'),
                 accent: '#28c2ff',

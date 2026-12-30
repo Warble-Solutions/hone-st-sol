@@ -16,7 +16,7 @@ const FILTER_OPTIONS = [
   { id: 'ai-automation', label: 'AI Automation' },
   { id: 'seo-aeo-geo', label: 'SEO, AEO & GEO' },
   { id: 'web-app-software', label: 'Web & Software' },
-  { id: 'lms-content-digitization', label: 'LMS & E-Learning' },
+  { id: 'lms-content-digitization', label: 'LMS & E-Training' },
 ] as const;
 
 type FilterId = (typeof FILTER_OPTIONS)[number]['id'];

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     'AI Agents & Workflow Automation',
     'SEO AEO GEO Services',
     'Web App & Custom Software Development',
+    'Corporate E-Training Development',
     'Interactive LMS E-Learning Development',
     'Instructional Design & Content Digitization',
   ],
